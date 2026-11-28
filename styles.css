@@ -1237,6 +1237,14 @@ button:focus-visible {
     transform: none;
 }
 
+/* La captura de BookAF es 1440x900 (16/10): mismo arreglo que FinanX. */
+#bookaf .case-browser img {
+    height: auto;
+    aspect-ratio: 1440 / 900;
+    object-fit: contain;
+    transform: none;
+}
+
 .case-index {
     margin-bottom: 1.3rem;
     color: var(--text-tertiary);
