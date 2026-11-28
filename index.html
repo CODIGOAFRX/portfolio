@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261128-bookaf">
+    <link rel="stylesheet" href="styles.css?v=20261128-bookaf-2">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -45,6 +45,7 @@
             <a href="#horizonte">Horizonte</a>
             <a href="#pera">PERA ERP</a>
             <a href="#payaf">PayAF</a>
+            <a href="#bookaf">BookAF</a>
             <a href="#about">Perfil</a>
             <a href="#timeline">Trayectoria</a>
             <a href="#production">Productos</a>
@@ -595,22 +596,257 @@
                             </div>
                         </article>
 
-                        <article id="bookaf" class="case-study case-study-reverse hidden-element">
-                            <a class="case-browser" href="/proyecto/bookaf/" aria-label="Probar BookAF">
-                                <span class="case-browser-bar"><span>pedrogomez.dev/proyecto/bookaf</span><strong>Demo en vivo</strong></span>
-                                <img src="/case-bookaf.png" alt="BookAF: ficha de orden, libro de BKAF, el corro con la traza de una orden por los puertos del hexágono y el ledger de doble partida cuadrado" loading="lazy" width="1440" height="900">
-                            </a>
-                            <div class="case-copy">
-                                <p class="case-index">Nuevo / Motor de órdenes · Arquitectura hexagonal</p>
-                                <h3>BookAF</h3>
-                                <p class="case-lead">Un motor de órdenes bursátiles donde cada orden pasa el control de riesgo, casa en el libro y deja asientos que siempre cuadran. Mientras tanto, ves en vivo por qué puertos del hexágono va pasando.</p>
-                                <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>Dominio, puertos y adaptadores, ADRs, interfaz y despliegue.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Órdenes LIMIT, MARKET, IOC y FOK con prioridad precio-tiempo; riesgo pre-trade y bloqueo fat-finger; circuit breaker LULD; ledger de doble partida encadenado con SHA-256; panel de caos con flash crash.</dd></div>
-                                    <div><dt>Stack</dt><dd>Java 21 · Spring Boot 4 · Maven multimódulo · PostgreSQL y Flyway · SSE y WebSocket · ArchUnit · jqwik · Testcontainers · Cloudflare Containers.</dd></div>
-                                </dl>
-                                <div class="case-links">
-                                    <a href="/proyecto/bookaf/">Probar BookAF</a>
+                        <!-- BookAF: tercer bloque destacado de «Productos y aplicaciones», con su mundo de parqué
+                             de corros (#EDEBE6 suelo, #16181D tinta y #F2C230 amarillo de señal) y recorrido paso a
+                             paso ligado al scroll (scenes.js). Caso de estudio completo en /proyecto/caso-bookaf/. -->
+                        <article id="bookaf" class="bookaf" aria-labelledby="bookaf-title">
+                            <div class="bookaf-heading hidden-element">
+                                <p class="case-index bookaf-index">Proyecto destacado / Motor de órdenes · Arquitectura hexagonal</p>
+                                <div class="bookaf-title-row">
+                                    <img class="bookaf-mark" src="/media/bookaf/favicon.svg" alt="" width="88" height="88">
+                                    <h3 id="bookaf-title" class="bookaf-title">Book<span>AF</span></h3>
+                                    <span class="bookaf-live-pill" aria-label="Demo en vivo con ledger cuadrado"><i aria-hidden="true"></i>EN VIVO · ΣD − ΣC = 0,00</span>
+                                </div>
+                                <div class="bookaf-row">
+                                    <p class="bookaf-sub">Cada orden pasa el riesgo, casa en el libro y deja un asiento que siempre cuadra — mientras ves qué puertos toca el hexágono.</p>
+                                    <div class="bookaf-intro">
+                                        <p>Motor de órdenes bursátiles en <strong>Java 21</strong> y <strong>Spring Boot 4</strong> con prioridad
+                                            precio-tiempo (<code>LIMIT</code>, <code>MARKET</code>, <code>IOC</code> y <code>FOK</code>), riesgo pre-trade,
+                                            <em>circuit breaker</em> LULD y contabilidad de doble partida encadenada con <strong>SHA-256</strong>.
+                                            <code>bookaf-domain</code> tiene cero dependencias de framework, vigilado por <strong>ArchUnit</strong>.</p>
+                                        <p>Corre en vivo en <strong>Cloudflare Containers</strong>: lanza una orden que barra tres niveles, prueba un
+                                            bloqueo <em>fat-finger</em> o provoca un <strong>Flash Crash −12 %</strong> para ver saltar la banda LULD y
+                                            bajarse cada traza por El Corro en tiempo real.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Escaparate: capturas reales de la demo pública en /proyecto/bookaf/ -->
+                            <div class="bookaf-showcase hidden-element" aria-label="Pantallas en vivo de BookAF">
+                                <a class="bookaf-browser" href="/proyecto/bookaf/" aria-label="Probar la demo en vivo de BookAF">
+                                    <span class="bookaf-bar"><span>pedrogomez.dev/proyecto/bookaf</span><strong>Demo en vivo · Probar</strong></span>
+                                    <span class="bookaf-screen">
+                                        <img src="/media/bookaf/panel-casado.webp" width="1440" height="900" loading="lazy" alt="BookAF en escritorio: orden MARKET barriendo tres niveles de BKAF, El Corro iluminado en amarillo con sus cinco sellos y el ledger cuadrado con Δ 0,00">
+                                        <img src="/media/bookaf/panel-rechazo.webp" width="1440" height="900" loading="lazy" alt="Riesgo pre-trade en BookAF: orden bloqueada con HTTP 422 FAT_FINGER y el motivo señalado en el dominio del corro">
+                                        <img src="/media/bookaf/panel-halt.webp" width="1440" height="900" loading="lazy" alt="Flash Crash −12 % en BookAF: la banda LULD detiene BKAF en HALTED con cuenta atrás y el corro registra las 110 llamadas de la traza">
+                                    </span>
+                                </a>
+                                <div class="bookaf-phone">
+                                    <img src="/media/bookaf/panel-movil.webp" width="390" height="844" loading="lazy" alt="BookAF en móvil: barra de tickers, presets de un clic y ficha de orden">
+                                </div>
+                            </div>
+
+                            <!-- Cómo funciona: recorrido paso a paso en El Corro ligado al scroll (y clicable) -->
+                            <div class="bookaf-flow" data-bookaf-flow data-step="0">
+                                <div class="bookaf-flow-head hidden-element">
+                                    <p class="bookaf-flow-eyebrow">Cómo funciona · paso a paso</p>
+                                    <h4 class="bookaf-flow-title">Qué ocurre por dentro cuando entra una orden.</h4>
+                                    <p class="bookaf-flow-hint">Desliza para seguir la orden por los anillos del corro, o pulsa cualquier paso.</p>
+                                </div>
+                                <div class="bookaf-flow-grid">
+                                    <div class="bookaf-stage">
+                                        <div class="bookaf-board-bar">
+                                            <span class="bookaf-lamp" aria-hidden="true"></span>
+                                            <span class="bookaf-board-label" data-bookaf-board>01 / 05 · ENTRADA E IDEMPOTENCIA</span>
+                                            <span class="bookaf-board-state" data-bookaf-state>REST / CLAIM</span>
+                                        </div>
+                                        <svg class="bookaf-corro-svg" viewBox="0 0 660 400" role="img" aria-label="Diagrama hexagonal de El Corro de BookAF: adaptadores de entrada a la izquierda, puertos y dominio puro en el centro y persistencia, ledger y outbox a la derecha">
+                                            <!-- Tres octógonos concéntricos del corro -->
+                                            <polygon class="bk-ring-outer" points="48,12 612,12 650,50 650,350 612,388 48,388 10,350 10,50"/>
+                                            <polygon class="bk-ring-mid" points="184,42 476,42 508,74 508,326 476,358 184,358 152,326 152,74"/>
+                                            <line class="bk-divider" x1="330" y1="12" x2="330" y2="42"/>
+                                            <line class="bk-divider" x1="330" y1="358" x2="330" y2="388"/>
+
+                                            <text class="bk-cap" x="320" y="31" text-anchor="end">ENTRADA · DRIVING</text>
+                                            <text class="bk-cap" x="340" y="31">SALIDA · DRIVEN</text>
+                                            <text class="bk-cap" x="330" y="64" text-anchor="middle">APLICACIÓN · PUERTOS</text>
+
+                                            <!-- Trazas ortogonales de entrada -->
+                                            <polyline class="bk-wire w-rest" points="134,104 176,104 176,192 254,192"/>
+                                            <polyline class="bk-wire w-ws" points="134,168 184,168 184,200 254,200"/>
+                                            <polyline class="bk-wire w-cli" points="134,232 184,232 184,208 254,208"/>
+                                            <polyline class="bk-wire w-sim" points="134,296 176,296 176,216 254,216"/>
+
+                                            <!-- Trazas ortogonales de salida -->
+                                            <polyline class="bk-wire w-book" points="406,184 448,184 448,80 510,80"/>
+                                            <polyline class="bk-wire w-acc" points="406,192 456,192 456,136 510,136"/>
+                                            <polyline class="bk-wire w-ledger" points="406,200 464,200 464,192 510,192"/>
+                                            <polyline class="bk-wire w-idem" points="406,208 464,208 464,248 510,248"/>
+                                            <polyline class="bk-wire w-db" points="406,216 456,216 456,304 510,304"/>
+                                            <polyline class="bk-wire w-sse" points="406,224 448,224 448,354 510,354"/>
+
+                                            <!-- Dominio puro (octógono oscuro central) -->
+                                            <polygon class="bk-dom" points="282,126 378,126 406,154 406,246 378,274 282,274 254,246 254,154"/>
+                                            <polygon class="bk-dom-ring" points="286,133 374,133 399,158 399,242 374,267 286,267 261,242 261,158"/>
+                                            <text class="bk-dom-title" x="330" y="178" text-anchor="middle">DOMINIO</text>
+                                            <text class="bk-dom-sub" x="330" y="198" text-anchor="middle">OrderBook · Risk</text>
+                                            <text class="bk-dom-sub" x="330" y="214" text-anchor="middle">LULD · DoubleEntry</text>
+                                            <text class="bk-dom-note" x="330" y="244" text-anchor="middle" data-bookaf-dom>0 dependencias</text>
+
+                                            <!-- Nodos de puerto IN / OUT -->
+                                            <rect class="bk-port p-in" x="172" y="186" width="8" height="28" rx="1"/>
+                                            <rect class="bk-port p-out-book" x="444" y="75" width="8" height="10" rx="1"/>
+                                            <rect class="bk-port p-out-acc" x="452" y="131" width="8" height="10" rx="1"/>
+                                            <rect class="bk-port p-out-ledger" x="460" y="187" width="8" height="10" rx="1"/>
+                                            <rect class="bk-port p-out-idem" x="460" y="243" width="8" height="10" rx="1"/>
+                                            <rect class="bk-port p-out-db" x="452" y="299" width="8" height="10" rx="1"/>
+                                            <rect class="bk-port p-out-sse" x="444" y="349" width="8" height="10" rx="1"/>
+
+                                            <!-- Adaptadores driving (izquierda) -->
+                                            <g class="bk-node n-rest">
+                                                <rect x="20" y="82" width="114" height="44" rx="2"/>
+                                                <text class="bk-nt" x="30" y="100">REST</text>
+                                                <text class="bk-ns" x="30" y="116">POST /api/orders</text>
+                                            </g>
+                                            <g class="bk-node n-ws">
+                                                <rect x="20" y="146" width="114" height="44" rx="2"/>
+                                                <text class="bk-nt" x="30" y="164">WebSocket</text>
+                                                <text class="bk-ns" x="30" y="180">/ws/market</text>
+                                            </g>
+                                            <g class="bk-node n-cli">
+                                                <rect x="20" y="210" width="114" height="44" rx="2"/>
+                                                <text class="bk-nt" x="30" y="228">CLI</text>
+                                                <text class="bk-ns" x="30" y="244">picocli · terminal</text>
+                                            </g>
+                                            <g class="bk-node n-sim">
+                                                <rect x="20" y="274" width="114" height="44" rx="2"/>
+                                                <text class="bk-nt" x="30" y="292">SIM / CAOS</text>
+                                                <text class="bk-ns" x="30" y="308">MM + Flash Crash</text>
+                                            </g>
+
+                                            <!-- Adaptadores driven (derecha) -->
+                                            <g class="bk-node n-book">
+                                                <rect x="510" y="58" width="130" height="44" rx="2"/>
+                                                <text class="bk-nt" x="520" y="76">LIBRO</text>
+                                                <text class="bk-ns" x="520" y="92">FIFO · LULD ±10 %</text>
+                                            </g>
+                                            <g class="bk-node n-acc">
+                                                <rect x="510" y="114" width="130" height="44" rx="2"/>
+                                                <text class="bk-nt" x="520" y="132">CUENTAS</text>
+                                                <text class="bk-ns" x="520" y="148">saldos · riesgo</text>
+                                            </g>
+                                            <g class="bk-node n-ledger">
+                                                <rect x="510" y="170" width="130" height="44" rx="2"/>
+                                                <text class="bk-nt" x="520" y="188">LEDGER</text>
+                                                <text class="bk-ns" x="520" y="204">SHA-256 · Δ 0,00</text>
+                                            </g>
+                                            <g class="bk-node n-idem">
+                                                <rect x="510" y="226" width="130" height="44" rx="2"/>
+                                                <text class="bk-nt" x="520" y="244">IDEMPOTENCIA</text>
+                                                <text class="bk-ns" x="520" y="260">Idempotency-Key</text>
+                                            </g>
+                                            <g class="bk-node n-db">
+                                                <rect x="510" y="282" width="130" height="44" rx="2"/>
+                                                <text class="bk-nt" x="520" y="300">POSTGRES / MEM</text>
+                                                <text class="bk-ns" x="520" y="316">JPA · Flyway</text>
+                                            </g>
+                                            <g class="bk-node n-sse">
+                                                <rect x="510" y="334" width="130" height="40" rx="2"/>
+                                                <text class="bk-nt" x="520" y="351">OUTBOX / SSE</text>
+                                                <text class="bk-ns" x="520" y="366">port.touched</text>
+                                            </g>
+                                        </svg>
+
+                                        <!-- Cinco sellos de reloj del parqué -->
+                                        <ol class="bookaf-stamps" aria-label="Sellos de reloj por capa">
+                                            <li class="bk-stamp is-on" data-bk-st="0"><span>1 · Entrada</span><b data-bk-st-v="0">REST</b></li>
+                                            <li class="bk-stamp is-on" data-bk-st="1"><span>2 · Puerto IN</span><b data-bk-st-v="1">SubmitOrder</b></li>
+                                            <li class="bk-stamp" data-bk-st="2"><span>3 · Dominio</span><b data-bk-st-v="2">en espera</b></li>
+                                            <li class="bk-stamp is-on" data-bk-st="3"><span>4 · Puerto OUT</span><b data-bk-st-v="3">Idempotency</b></li>
+                                            <li class="bk-stamp is-on" data-bk-st="4"><span>5 · Driven</span><b data-bk-st-v="4">Store · OK</b></li>
+                                        </ol>
+
+                                        <p class="bookaf-trace-line"><code data-bookaf-trace>REST &gt; SubmitOrderUseCase &gt; IdempotencyStore.claim · OK</code></p>
+                                    </div>
+
+                                    <ol class="bookaf-steps">
+                                        <li class="bookaf-step is-active" data-bookaf-step="0">
+                                            <button type="button" class="bookaf-step-btn" aria-pressed="true">
+                                                <span class="bookaf-step-num">01</span>
+                                                <span class="bookaf-step-body">
+                                                    <strong>Entrada e idempotencia</strong>
+                                                    <span>La orden entra por <code>POST /api/orders</code> con <code>Idempotency-Key</code> (el mismo puerto sirve para WebSocket y CLI picocli). Si se reenvía la misma clave, devuelve <code>200</code> con <code>Idempotent-Replayed: true</code> sin duplicar la orden.</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li class="bookaf-step" data-bookaf-step="1">
+                                            <button type="button" class="bookaf-step-btn" aria-pressed="false">
+                                                <span class="bookaf-step-num">02</span>
+                                                <span class="bookaf-step-body">
+                                                    <strong>Riesgo pre-trade y fat-finger</strong>
+                                                    <span>Antes de tocar el libro, <code>PreTradeRiskPolicy</code> (Java puro, sin Spring) valida poder de compra, títulos disponibles, exposición máxima y desviación <em>fat-finger</em> (±5 % en <code>DEMO-1</code>). Si falla, rechaza con <code>422 FAT_FINGER</code> en formato RFC 9457.</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li class="bookaf-step" data-bookaf-step="2">
+                                            <button type="button" class="bookaf-step-btn" aria-pressed="false">
+                                                <span class="bookaf-step-num">03</span>
+                                                <span class="bookaf-step-body">
+                                                    <strong>Casación precio-tiempo y banda LULD</strong>
+                                                    <span><code>OrderBook</code> casa <code>LIMIT</code>, <code>MARKET</code>, <code>IOC</code> y <code>FOK</code> en colas FIFO evitando auto-cruces. Durante el casado, el <em>circuit breaker</em> exige entrar en ±10 % sobre los últimos 30 s; si no cabe, frena el trade y pasa a <code>HALTED</code> 15 s.</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li class="bookaf-step" data-bookaf-step="3">
+                                            <button type="button" class="bookaf-step-btn" aria-pressed="false">
+                                                <span class="bookaf-step-num">04</span>
+                                                <span class="bookaf-step-body">
+                                                    <strong>Doble partida y cadena SHA-256</strong>
+                                                    <span>Cada trade genera un asiento multi-activo (EUR, títulos y comisión de 5 pb) donde <code>ΣDébito − ΣCrédito = 0</code> por activo. Cada fila encadena el hash SHA-256 de la anterior y en PostgreSQL un trigger impide <code>UPDATE</code> y <code>DELETE</code>.</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li class="bookaf-step" data-bookaf-step="4">
+                                            <button type="button" class="bookaf-step-btn" aria-pressed="false">
+                                                <span class="bookaf-step-num">05</span>
+                                                <span class="bookaf-step-body">
+                                                    <strong>Outbox tras commit, SSE y trazado real</strong>
+                                                    <span>Ningún evento sale de una transacción sin confirmar. Proxies transparentes en <code>bookaf-bootstrap</code> emiten <code>port.touched</code> con los milisegundos de cada puerto por <strong>SSE</strong> sin ensuciar el dominio ni la aplicación.</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <ul class="bookaf-modules hidden-element">
+                                <li>
+                                    <span class="bookaf-mod-tag">ArchUnit</span>
+                                    <h4>Dominio con cero frameworks</h4>
+                                    <p><code>bookaf-domain</code> no importa Spring, JPA, Jackson ni Lombok. Si un adaptador cruza la frontera, el build falla.</p>
+                                </li>
+                                <li>
+                                    <span class="bookaf-mod-tag">jqwik</span>
+                                    <h4>Propiedades e invariantes</h4>
+                                    <p>Secuencias aleatorias comprueban siempre que <code>ΣD = ΣC</code> por activo, el libro no queda cruzado y las cantidades cuadran.</p>
+                                </li>
+                                <li>
+                                    <span class="bookaf-mod-tag">Doble partida</span>
+                                    <h4>Ledger inmutable SHA-256</h4>
+                                    <p>Aritmética exacta con <code>BigDecimal</code> (nunca <code>double</code>), cadena criptográfica verificable y triggers anti-edición en PostgreSQL.</p>
+                                </li>
+                                <li>
+                                    <span class="bookaf-mod-tag">Caos en vivo</span>
+                                    <h4>Flash Crash y ráfagas</h4>
+                                    <p>Inyecta un desplome del −12 %, ráfagas de 50 órdenes o pausa los market makers y comprueba cada defensa en directo.</p>
+                                </li>
+                            </ul>
+
+                            <div class="bookaf-grid hidden-element">
+                                <div>
+                                    <ul class="bookaf-figures">
+                                        <li><strong>11</strong><span>módulos Maven: dominio, aplicación, siete adaptadores, bootstrap y ArchUnit</span></li>
+                                        <li><strong>305</strong><span>tests automáticos (269 en memoria + 36 con PostgreSQL / Testcontainers) y jqwik</span></li>
+                                        <li><strong>0</strong><span>dependencias de framework en <code>bookaf-domain</code>, vigilado en cada compilación</span></li>
+                                    </ul>
+                                    <dl class="case-facts bookaf-facts">
+                                        <div><dt>Sistema</dt><dd>Casación LIMIT, MARKET, IOC y FOK con prioridad precio-tiempo y anti auto-cruce; riesgo pre-trade y fat-finger; banda LULD (±10 % / 30 s, halt 15 s); doble partida multi-activo con SHA-256; REST, WebSocket, CLI picocli y trazado de puertos en vivo por SSE.</dd></div>
+                                        <div><dt>Stack</dt><dd>Java 21 · Spring Boot 4.2 · Arquitectura hexagonal · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · picocli · SSE · WebSocket · Cloudflare Containers</dd></div>
+                                    </dl>
+                                </div>
+                                <div class="case-links bookaf-links">
+                                    <a href="/proyecto/bookaf/">Probar la demo en vivo</a>
+                                    <a href="/proyecto/caso-bookaf/">Ver cómo está construido</a>
                                     <a href="https://github.com/CODIGOAFRX/bookaf" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
                             </div>
@@ -1473,7 +1709,7 @@
 
     <script src="script.js?v=20261127-orden"></script>
     <script src="net.js?v=20261111-quieta" defer></script>
-    <script src="scenes.js?v=20261127-payaf" defer></script>
+    <script src="scenes.js?v=20261128-bookaf" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
     <script src="intro.js?v=20261020-corte" defer></script>
     <script src="malla.js?v=20261115-malla" defer></script>
