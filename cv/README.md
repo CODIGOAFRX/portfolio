@@ -21,5 +21,5 @@ Cópiala desde la carpeta `cv-assets` de `encontrar-trabajo-tech` antes de impri
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="%CD%\cv\CV_Pedro_Java.pdf" "file:///%CD:\=/%/cv/cv-java.html"
 ```
 
-Comprobar después: los CV tienen 3 páginas y la página 2 empieza por «Proyectos»; la carta, 1 página.
+Comprobar después: los CV tienen 2 páginas y la página 2 empieza por «Proyectos»; la carta, 1 página.
 Asap (Omnibus-Type) se distribuye con licencia SIL Open Font License 1.1.

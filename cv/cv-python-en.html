@@ -28,16 +28,16 @@
   /* El texto de la cabecera va en flujo normal para que el PDF lo lea primero (nombre > contacto > resumen).
      Solo la foto y los cuadrados decorativos van en posición absoluta. */
   /* Sin position en header/head-main: los elementos posicionados se pintan (y se leen) después del resto. */
-  header { background: var(--band); min-height: 92mm; padding: 11mm 10mm 4mm 66.5mm; }
-  .photo-box { position: absolute; left: 8.5mm; top: 12.6mm; width: 50mm; height: 67mm; overflow: hidden; background: #000; }
+  header { background: var(--band); min-height: 83mm; padding: 8mm 10mm 3mm 66.5mm; }
+  .photo-box { position: absolute; left: 8.5mm; top: 9mm; width: 50mm; height: 67mm; overflow: hidden; background: #000; }
   .photo-box img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
   .sq-top { position: absolute; left: 66.6mm; top: 0; width: 15.4mm; height: 7.7mm; background: var(--square); }
-  .sq-photo { position: absolute; left: 48.7mm; top: 73.6mm; width: 15.5mm; height: 15.5mm; background: var(--square); opacity: .92; }
+  .sq-photo { position: absolute; left: 48.7mm; top: 67.5mm; width: 15.5mm; height: 15.5mm; background: var(--square); opacity: .92; }
   h1 { font-family: "Scala Sans", sans-serif; font-weight: 400; font-size: 25pt; color: var(--ink); margin: 0; line-height: 1.1; letter-spacing: .2px; }
-  .rule { height: 0; border-top: .6pt solid var(--purple); margin: 2.6mm 0 4mm; }
+  .rule { height: 0; border-top: .6pt solid var(--purple); margin: 2mm 0 3mm; }
   .head-cols { display: flex; gap: 6mm; }
   .contact { width: 49mm; flex: none; }
-  .c-row { display: flex; align-items: center; gap: 2.8mm; margin-bottom: 2.7mm; }
+  .c-row { display: flex; align-items: center; gap: 2.8mm; margin-bottom: 2.2mm; }
   .ico { width: 6.8mm; height: 6.8mm; background: var(--square); flex: none; display: flex; align-items: center; justify-content: center; }
   .ico svg { width: 4.4mm; height: 4.4mm; fill: #fff; }
   .c-lbl { display: block; font-size: 8pt; color: #6c6c6c; letter-spacing: .4px; line-height: 1.1; }
@@ -52,7 +52,7 @@
   .portfolio .url { font-size: 14.5pt; color: var(--purple); text-decoration: underline; text-underline-offset: 2px; }
 
   /* ---------- BODY ---------- */
-  main { padding: 5mm 10mm 0 8.5mm; }
+  main { padding: 2mm 10mm 0 8.5mm; }
   section { margin-top: 2.8mm; }
   h2 { font-family: "Scala Sans", sans-serif; font-weight: 400; font-size: 14.5pt; letter-spacing: .8px; color: var(--ink); text-transform: uppercase; margin: 0 0 2mm; padding-bottom: .8mm; border-bottom: .6pt solid var(--purple); break-after: avoid; display: flex; align-items: center; gap: 2.5mm; }
   h2::before { content: ""; width: 3.2mm; height: 3.2mm; background: var(--square); flex: none; }
@@ -71,7 +71,7 @@
   .skills dd { margin: 0; color: #333; }
 
   /* Página 1 (dominios + experiencia): algo más de cuerpo y aire */
-  .p1 { font-size: 10.1pt; margin-top: 4.5mm; }
+  .p1 { font-size: 10.1pt; margin-top: 3mm; }
   .p1 h2 { margin-bottom: 3mm; }
   .p1 .skills { row-gap: 1.5mm; }
   .p1 .skills dt { font-size: 10.5pt; }
@@ -181,11 +181,10 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">Poda — Storage manager for Windows · Available</div>
-      <div class="e-stack">Python (standard library only) · threading · ctypes · winreg · PyInstaller · HTML · CSS · JavaScript · pedrogomez.dev/proyecto/poda · github.com/CODIGOAFRX/poda</div>
+      <div class="e-stack">Python (standard library only) · threading · ctypes · winreg · PyInstaller · HTML · CSS · JavaScript · pedrogomez.dev/proyecto/poda</div>
       <ul>
-        <li>Scans <strong>926,000 files in 17 s</strong> (down from 70 s) with a folder queue drained by 8 threads and os.scandir; classifies by path and extension and finds the biggest files, caches, node_modules and unused programs.</li>
-        <li>Duplicates from cheapest to most expensive check (size, 64 KB from each end, then BLAKE2b); real Recycle Bin through shell32 via ctypes, with tests proving deletion never follows a junction.</li>
-        <li>Local API bound to 127.0.0.1 with a per-launch token and Host header check; a portable 8 MB .exe.</li>
+        <li>Scans <strong>926,000 files in 17 s</strong> (down from 70 s) with 8 threads and os.scandir; finds the biggest files, caches, node_modules, duplicates (BLAKE2b) and unused programs.</li>
+        <li>Real Recycle Bin through shell32, with tests proving deletion never follows a junction; local API bound to 127.0.0.1 with a per-launch token, shipped as a portable 8 MB .exe.</li>
       </ul>
     </div>
   </div>
@@ -194,10 +193,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">FinanX — Personal finance app · Live demo</div>
-      <div class="e-stack">React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright · GitHub Actions · pedrogomez.dev/proyecto/FinanX · github.com/CODIGOAFRX/FinanX</div>
+      <div class="e-stack">React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright · GitHub Actions · pedrogomez.dev/proyecto/FinanX</div>
       <ul>
-        <li>A personal alternative to spreadsheets: accounts, spending, transfers, budgets, savings and investments, with CSV import and duplicate detection.</li>
-        <li>Unit tests with <strong>Vitest</strong> and E2E with <strong>Playwright</strong> (user isolation, cross-tab conflicts, duplicate CSV, mobile); GitHub Actions CI/CD that will not deploy if anything fails.</li>
+        <li>A personal alternative to spreadsheets with duplicate-free CSV import; unit tests with <strong>Vitest</strong> and E2E with <strong>Playwright</strong> (users, tabs, mobile) and CI/CD that will not deploy if anything fails.</li>
       </ul>
     </div>
   </div>
@@ -206,10 +204,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">PayAF — Multi-PSP payment router with hexagonal architecture · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · picocli · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF · github.com/CODIGOAFRX/PayAF</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · ArchUnit · jqwik · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF</div>
       <ul>
-        <li>Routes each payment by fee, currency and country; <strong>automatic failover</strong> on 503 or timeout, <strong>circuit breaker</strong>, <strong>idempotency</strong>, transactional outbox and HMAC-SHA256 signed webhooks. Live chaos testing: take a gateway down and follow the trace.</li>
-        <li><strong>488 tests</strong> across JUnit, <strong>jqwik</strong> property-based tests and <strong>ArchUnit</strong> rules that break the build if the domain imports Spring, JPA or Jackson.</li>
+        <li>Routes each payment by fee, currency and country with <strong>automatic failover</strong>, <strong>circuit breaker</strong> and <strong>idempotency</strong>; <strong>488 tests</strong> across JUnit, <strong>jqwik</strong> properties and <strong>ArchUnit</strong> rules that break the build if the domain imports Spring.</li>
       </ul>
     </div>
   </div>
@@ -218,10 +215,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">BookAF — Stock order-matching engine with risk and double-entry ledger · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · WebSocket · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/bookaf · github.com/CODIGOAFRX/bookaf</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · pedrogomez.dev/proyecto/bookaf</div>
       <ul>
-        <li>Price-time matching (LIMIT, MARKET, IOC, FOK), pre-trade risk and fat-finger checks, <strong>LULD circuit breaker</strong> and a <strong>double-entry ledger chained with SHA-256</strong>; domain with zero framework dependencies.</li>
-        <li><strong>305 tests</strong> (36 against PostgreSQL in <strong>Testcontainers</strong>) and random jqwik sequences checking that ΣDebit = ΣCredit per asset and the book is never left crossed.</li>
+        <li>Price-time matching, pre-trade risk, <strong>LULD circuit breaker</strong> and a <strong>double-entry ledger chained with SHA-256</strong>; <strong>305 tests</strong> (36 in <strong>Testcontainers</strong>) and random jqwik sequences checking that ΣDebit = ΣCredit.</li>
       </ul>
     </div>
   </div>
@@ -230,53 +226,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">AFORO — Concert seat booking and concurrency control · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot · PostgreSQL · JUnit · Docker · Cloudflare Workers · D1 · pedrogomez.dev/proyecto/aforo · github.com/CODIGOAFRX/AFORO</div>
+      <div class="e-stack">Java 21 · Spring Boot · PostgreSQL · JUnit · Docker · Cloudflare Workers · D1 · pedrogomez.dev/proyecto/aforo</div>
       <ul>
-        <li>Row locking with <strong>SELECT … FOR UPDATE</strong> and sorted IDs; conflicts return 409. Stress-tested with 30 automated buyers and two tabs at once.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Consigna — Text and files across my devices · Used daily</div>
-      <div class="e-stack">Cloudflare Workers · Durable Objects · SQLite · WebSocket · Alarms · pedrogomez.dev/proyecto/consigna</div>
-      <ul>
-        <li>Worker with <strong>one Durable Object per account</strong> that stores text and chunked files in SQLite, expires them after 24 hours with an <strong>alarm</strong> and notifies the other devices over <strong>WebSocket</strong>; devices pair with a six-digit code.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025</div>
-    <div>
-      <div class="e-title">GSMFair — Bias auditing for CV screening models</div>
-      <div class="e-stack">Python · NumPy · Pandas · Scikit-learn · Reproducible CSV · github.com/CODIGOAFRX/sesgo_framework</div>
-      <ul>
-        <li>Local mini-framework that tunes per-group thresholds and halves the false positive and false negative gaps, with before/after reports and no model retraining.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025</div>
-    <div>
-      <div class="e-title">ORBIS — Real-time 3D audio visualisation · Final DAM project</div>
-      <div class="e-stack">Python 3.11 · NumPy · SciPy · SoundDevice · Sockets · JSON · Blender · github.com/CODIGOAFRX/ORBIS</div>
-      <ul>
-        <li>Team project: analyses the audio spectrum (FFT, RMS, dominant frequency) and streams it as JSON every 100 ms over sockets to a deformable 3D mesh in Blender.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">AFR-MIND — My CV as an interactive neural network · In production</div>
-      <div class="e-stack">JavaScript · Canvas 2D · Library-free neural networks · Cloudflare Workers · pedrogomez.dev/proyecto/afr-mind · github.com/CODIGOAFRX/AFR-Mind</div>
-      <ul>
-        <li>My own multilayer perceptron, <strong>without ML libraries</strong> (softmax, backpropagation and Adam), that learns from my CV which technologies belong together; inspectable neurons and ablation.</li>
+        <li>Row locking with <strong>SELECT … FOR UPDATE</strong> and sorted IDs; conflicts return 409, stress-tested with 30 automated buyers.</li>
       </ul>
     </div>
   </div>
@@ -285,10 +237,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">Leads · Estación Diseño — Sales suite and CRM · In production</div>
-      <div class="e-stack">Framework-free PHP 8.1 · MariaDB · JWT · SMTP / IMAP · React 19 · PHPUnit · Vitest · PHPStan · GitHub Actions · github.com/CODIGOAFRX/apileads</div>
+      <div class="e-stack">Framework-free PHP 8.1 · MariaDB · React 19 · PHPUnit · Vitest · PHPStan · GitHub Actions · github.com/CODIGOAFRX/apileads</div>
       <ul>
-        <li>Lead pipeline from Meta to enrolment, with automatic call-back on the next working day (no cron jobs), email, WhatsApp and Excel/CSV import.</li>
-        <li><strong>283 tests</strong> (246 PHPUnit on SQLite and MariaDB, 37 Vitest) with a frozen clock for public holidays and DST changes, garbage-input tests on every route and CI on PHP 8.1 to 8.4.</li>
+        <li>Lead pipeline from Meta to enrolment with automatic call-back, email and WhatsApp; <strong>283 tests</strong> (PHPUnit and Vitest) with a frozen clock and CI on PHP 8.1 to 8.4.</li>
       </ul>
     </div>
   </div>
@@ -299,7 +250,7 @@
       <div class="e-title">Estación Diseño Library — Catalogue and bookings · In production</div>
       <div class="e-stack">PHP 8.1 · MariaDB · JWT · Docker · React 19 · Vite · Tailwind · biblioteca.estaciondiseno.es</div>
       <ul>
-        <li>API, data model, frontend and deployment of the app students and staff use every day: 1,100+ migrated records and per-user booking limits.</li>
+        <li>API, data model, frontend and deployment of the app students and staff use every day (1,100+ records).</li>
       </ul>
     </div>
   </div>
@@ -319,32 +270,13 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">PERA ERP — Web ERP for SMEs built on microservices · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.1 · Spring Cloud Gateway · PostgreSQL · Flyway · JUnit · React 19 · TypeScript · Vitest · pedrogomez.dev/proyecto/pera-erp</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.1 · PostgreSQL · Flyway · JUnit · React 19 · Vitest · pedrogomez.dev/proyecto/pera-erp</div>
       <ul>
-        <li>API gateway and seven services with their own PostgreSQL, in-house <strong>Veri*Factu</strong> e-invoicing and <strong>764 automated tests</strong> (623 backend, 141 frontend).</li>
+        <li>API gateway and seven services with their own PostgreSQL, in-house <strong>Veri*Factu</strong> e-invoicing and <strong>764 automated tests</strong>.</li>
       </ul>
     </div>
   </div>
 
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Horario — Open weekly planner · In use</div>
-      <div class="e-stack">JavaScript · Vercel Functions · Cloudflare Workers · D1 · scrypt · node:test · pedrogomez.dev/horario</div>
-      <ul>
-        <li>Drag-to-edit week that installs on the phone as an app; instant local copy synced to D1, scrypt accounts, per-IP sign-up limit and admin panel.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025<br>2026</div>
-    <div>
-      <div class="e-title">Other projects</div>
-      <div class="e-sub"><strong>Tools:</strong> SCORM to PDF, validated with Playwright and a Python audit script (PyMuPDF) · Tareas, built by three Claude Code agents (78 tests) · Tune?, key and tempo (WebAssembly) · ORBIS 2, 3D audio (Three.js) · TrackMix, music analytics (Spring Boot) · AFR · Claude Skills.</div>
-      <div class="e-sub"><strong>Visual experiences:</strong> Catábasis, Herbario del año, Comedia, Sphaera, Disección and Ornamentos, with Python pipelines (NumPy, SciPy, Pillow, Real-ESRGAN, potrace) that filter, crop and vectorise antique plates · Bóveda, in-house astronomy engine checked against Meeus’s worked examples · Horizonte, a black hole in WebGL · Palimpsesto (MapLibre) · Nocturna, Milenario (Three.js) and Trazado.</div>
-    </div>
-  </div>
 </section>
 
 <section>

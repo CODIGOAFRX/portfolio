@@ -28,16 +28,16 @@
   /* El texto de la cabecera va en flujo normal para que el PDF lo lea primero (nombre > contacto > resumen).
      Solo la foto y los cuadrados decorativos van en posición absoluta. */
   /* Sin position en header/head-main: los elementos posicionados se pintan (y se leen) después del resto. */
-  header { background: var(--band); min-height: 92mm; padding: 11mm 10mm 4mm 66.5mm; }
-  .photo-box { position: absolute; left: 8.5mm; top: 12.6mm; width: 50mm; height: 67mm; overflow: hidden; background: #000; }
+  header { background: var(--band); min-height: 83mm; padding: 8mm 10mm 3mm 66.5mm; }
+  .photo-box { position: absolute; left: 8.5mm; top: 9mm; width: 50mm; height: 67mm; overflow: hidden; background: #000; }
   .photo-box img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
   .sq-top { position: absolute; left: 66.6mm; top: 0; width: 15.4mm; height: 7.7mm; background: var(--square); }
-  .sq-photo { position: absolute; left: 48.7mm; top: 73.6mm; width: 15.5mm; height: 15.5mm; background: var(--square); opacity: .92; }
+  .sq-photo { position: absolute; left: 48.7mm; top: 67.5mm; width: 15.5mm; height: 15.5mm; background: var(--square); opacity: .92; }
   h1 { font-family: "Scala Sans", sans-serif; font-weight: 400; font-size: 25pt; color: var(--ink); margin: 0; line-height: 1.1; letter-spacing: .2px; }
-  .rule { height: 0; border-top: .6pt solid var(--purple); margin: 2.6mm 0 4mm; }
+  .rule { height: 0; border-top: .6pt solid var(--purple); margin: 2mm 0 3mm; }
   .head-cols { display: flex; gap: 6mm; }
   .contact { width: 49mm; flex: none; }
-  .c-row { display: flex; align-items: center; gap: 2.8mm; margin-bottom: 2.7mm; }
+  .c-row { display: flex; align-items: center; gap: 2.8mm; margin-bottom: 2.2mm; }
   .ico { width: 6.8mm; height: 6.8mm; background: var(--square); flex: none; display: flex; align-items: center; justify-content: center; }
   .ico svg { width: 4.4mm; height: 4.4mm; fill: #fff; }
   .c-lbl { display: block; font-size: 8pt; color: #6c6c6c; letter-spacing: .4px; line-height: 1.1; }
@@ -52,7 +52,7 @@
   .portfolio .url { font-size: 14.5pt; color: var(--purple); text-decoration: underline; text-underline-offset: 2px; }
 
   /* ---------- BODY ---------- */
-  main { padding: 5mm 10mm 0 8.5mm; }
+  main { padding: 2mm 10mm 0 8.5mm; }
   section { margin-top: 2.8mm; }
   h2 { font-family: "Scala Sans", sans-serif; font-weight: 400; font-size: 14.5pt; letter-spacing: .8px; color: var(--ink); text-transform: uppercase; margin: 0 0 2mm; padding-bottom: .8mm; border-bottom: .6pt solid var(--purple); break-after: avoid; display: flex; align-items: center; gap: 2.5mm; }
   h2::before { content: ""; width: 3.2mm; height: 3.2mm; background: var(--square); flex: none; }
@@ -71,7 +71,7 @@
   .skills dd { margin: 0; color: #333; }
 
   /* Página 1 (dominios + experiencia): algo más de cuerpo y aire */
-  .p1 { font-size: 10.1pt; margin-top: 4.5mm; }
+  .p1 { font-size: 10.1pt; margin-top: 3mm; }
   .p1 h2 { margin-bottom: 3mm; }
   .p1 .skills { row-gap: 1.5mm; }
   .p1 .skills dt { font-size: 10.5pt; }
@@ -182,10 +182,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">PERA ERP — Web ERP for SMEs built on microservices · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.1 · Spring Cloud Gateway · Spring Security · JWT · PostgreSQL · Flyway · JUnit · React 19 · TypeScript · Vitest · pedrogomez.dev/proyecto/pera-erp · github.com/CODIGOAFRX/PERA</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.1 · Spring Cloud Gateway · PostgreSQL · Flyway · JUnit · React 19 · pedrogomez.dev/proyecto/pera-erp</div>
       <ul>
-        <li>Replaces an industrial ERP written in Visual FoxPro: quotes, invoices, collections, purchasing, accounting, POS and warehouse, with its own <strong>Veri*Factu</strong> e-invoicing (chained hash, tax QR code and submission to the AEAT).</li>
-        <li>API gateway and <strong>seven services</strong> with their own PostgreSQL; multi-company by token, <strong>102 Flyway migrations</strong> and <strong>764 tests</strong>.</li>
+        <li>Replaces an industrial Visual FoxPro ERP (quotes, invoices, accounting, POS and warehouse) with in-house <strong>Veri*Factu</strong> e-invoicing; API gateway and <strong>seven services</strong> with their own PostgreSQL, <strong>102 Flyway migrations</strong> and <strong>764 tests</strong>.</li>
       </ul>
     </div>
   </div>
@@ -194,10 +193,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">PayAF — Multi-PSP payment router with hexagonal architecture · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · picocli · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF · github.com/CODIGOAFRX/PayAF</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF</div>
       <ul>
-        <li>Routes each payment by fee, currency and country (Stripe, Adyen, Redsys); <strong>automatic failover</strong> on 503 or timeout, three-state <strong>circuit breaker</strong>, key-based <strong>idempotency</strong>, <strong>transactional outbox</strong> and HMAC-SHA256 signed webhooks.</li>
-        <li>Domain free of Spring, JPA and Jackson, with boundaries enforced by <strong>ArchUnit</strong>; REST, CLI and webhooks call the same use cases. 10 Maven modules and <strong>488 tests</strong> (JUnit, jqwik).</li>
+        <li>Routes each payment by fee, currency and country (Stripe, Adyen, Redsys) with <strong>automatic failover</strong>, <strong>circuit breaker</strong>, <strong>idempotency</strong> and a <strong>transactional outbox</strong>; Spring-free domain enforced by <strong>ArchUnit</strong> and <strong>488 tests</strong>.</li>
       </ul>
     </div>
   </div>
@@ -206,10 +204,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">BookAF — Stock order-matching engine with risk and double-entry ledger · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · WebSocket · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/bookaf · github.com/CODIGOAFRX/bookaf</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · pedrogomez.dev/proyecto/bookaf</div>
       <ul>
-        <li><strong>Price-time priority</strong> matching (LIMIT, MARKET, IOC, FOK), pre-trade risk and fat-finger checks, <strong>LULD circuit breaker</strong> and a <strong>double-entry ledger</strong> chained with SHA-256, with a trigger that blocks UPDATE and DELETE.</li>
-        <li>Domain with <strong>zero framework dependencies</strong> enforced by ArchUnit; BigDecimal, RFC 9457 errors and <strong>305 tests</strong> (36 with Testcontainers) plus jqwik property-based invariants.</li>
+        <li><strong>Price-time priority</strong> matching (LIMIT, MARKET, IOC, FOK), pre-trade risk, <strong>LULD circuit breaker</strong> and a <strong>double-entry ledger</strong> chained with SHA-256; framework-free domain and <strong>305 tests</strong>.</li>
       </ul>
     </div>
   </div>
@@ -218,20 +215,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">AFORO — Concert seat booking and concurrency control · Live demo</div>
-      <div class="e-stack">Java 21 · Spring Boot · PostgreSQL · JUnit · Docker · Cloudflare Workers · D1 · pedrogomez.dev/proyecto/aforo · github.com/CODIGOAFRX/AFORO</div>
+      <div class="e-stack">Java 21 · Spring Boot · PostgreSQL · JUnit · Docker · Cloudflare Workers · D1 · pedrogomez.dev/proyecto/aforo</div>
       <ul>
-        <li>Row locking with <strong>SELECT … FOR UPDATE</strong> and sorted IDs to avoid deadlocks; conflicts return 409. Public demo with 30 automated buyers.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Consigna — Text and files across my devices · Used daily</div>
-      <div class="e-stack">Cloudflare Workers · Durable Objects · SQLite · WebSocket · Alarms · pedrogomez.dev/proyecto/consigna</div>
-      <ul>
-        <li>Worker with <strong>one Durable Object per account</strong> that stores text and chunked files in SQLite, expires them after 24 hours with an <strong>alarm</strong> and notifies the other devices over <strong>WebSocket</strong>; devices pair with a six-digit code.</li>
+        <li>Row locking with <strong>SELECT … FOR UPDATE</strong> and sorted IDs to avoid deadlocks; conflicts return 409.</li>
       </ul>
     </div>
   </div>
@@ -262,10 +248,9 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">Leads · Estación Diseño — Sales suite and CRM · In production</div>
-      <div class="e-stack">Framework-free PHP 8.1 · MariaDB · JWT · SMTP / IMAP · React 19 · PHPUnit · PHPStan · GitHub Actions · github.com/CODIGOAFRX/apileads</div>
+      <div class="e-stack">Framework-free PHP 8.1 · MariaDB · React 19 · PHPUnit · PHPStan · GitHub Actions · github.com/CODIGOAFRX/apileads</div>
       <ul>
-        <li>Lead pipeline from Meta to enrolment: calls with automatic call-back on the next working day (no cron jobs), email, WhatsApp and Excel/CSV import.</li>
-        <li>Domain / Application / Infrastructure layers with an injectable clock, in-house SMTP and IMAP clients and AES-256-GCM; <strong>283 tests</strong> and CI on PHP 8.1 to 8.4 with MariaDB.</li>
+        <li>Lead pipeline from Meta to enrolment, with automatic call-back, email, WhatsApp and Excel import; Domain / Application / Infrastructure layers, <strong>283 tests</strong> and CI on PHP 8.1 to 8.4.</li>
       </ul>
     </div>
   </div>
@@ -285,7 +270,7 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">Poda — Storage manager for Windows · Available</div>
-      <div class="e-stack">Python (standard library only) · ctypes · winreg · PyInstaller · HTML · CSS · JavaScript · pedrogomez.dev/proyecto/poda · github.com/CODIGOAFRX/poda</div>
+      <div class="e-stack">Python (standard library only) · ctypes · winreg · PyInstaller · HTML · CSS · JavaScript · pedrogomez.dev/proyecto/poda</div>
       <ul>
         <li>Scans <strong>926,000 files in 17 s</strong> with 8 threads and os.scandir; finds the biggest files, caches, node_modules, duplicates (BLAKE2b) and unused programs, and sends them to the real Recycle Bin through shell32.</li>
         <li>Local API bound to 127.0.0.1 with a per-launch token and Host header check; a portable 8 MB .exe.</li>
@@ -293,58 +278,6 @@
     </div>
   </div>
 
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Horario — Open weekly planner · In use</div>
-      <div class="e-stack">JavaScript · Vercel Functions · Cloudflare Workers · D1 · scrypt · node:test · pedrogomez.dev/horario</div>
-      <ul>
-        <li>Drag-to-edit week that installs on the phone as an app; instant local copy synced to D1, scrypt accounts, per-IP sign-up limit and admin panel.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">AFR-MIND — My CV as an interactive neural network · In production</div>
-      <div class="e-stack">JavaScript · Canvas 2D · Cloudflare Workers · pedrogomez.dev/proyecto/afr-mind · github.com/CODIGOAFRX/AFR-Mind</div>
-      <ul>
-        <li>Neural network from scratch, <strong>without ML libraries</strong> (backpropagation, Adam), that learns from my CV which technologies belong together.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025</div>
-    <div>
-      <div class="e-title">GSMFair — Bias auditing for CV screening models</div>
-      <div class="e-stack">Python · NumPy · Pandas · Scikit-learn · github.com/CODIGOAFRX/sesgo_framework</div>
-      <ul>
-        <li>Local mini-framework that audits and halves the false positive and false negative gaps between groups, without retraining the model.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025</div>
-    <div>
-      <div class="e-title">ORBIS — Real-time 3D audio visualisation · Final DAM project</div>
-      <div class="e-stack">Python 3.11 · NumPy · SciPy · SoundDevice · Sockets · JSON · Blender · github.com/CODIGOAFRX/ORBIS</div>
-      <ul>
-        <li>Analyses the spectrum (FFT, RMS, dominant frequency) and streams it every 100 ms over sockets to a deformable mesh in Blender.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2025<br>2026</div>
-    <div>
-      <div class="e-title">Other projects</div>
-      <div class="e-sub"><strong>Tools:</strong> Tune?, key and tempo (WebAssembly) · SCORM to PDF (TypeScript, Playwright) · ORBIS 2, 3D audio (Three.js) · Tareas, built by three Claude Code agents · TrackMix, music analytics (Spring Boot) · AFR · Claude Skills.</div>
-      <div class="e-sub"><strong>Visual experiences:</strong> Horizonte, a black hole in library-free WebGL · Bóveda, in-house astronomy engine · Palimpsesto, historical map (MapLibre) · Nocturna and Milenario (Three.js) · Trazado · Catábasis, Herbario del año, Comedia, Sphaera, Disección and Ornamentos, antique plates processed in Python.</div>
-    </div>
-  </div>
 </section>
 
 <section>
