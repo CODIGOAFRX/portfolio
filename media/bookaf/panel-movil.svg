@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" role="img" aria-label="BookAF en móvil: barra de tickers, presets de un clic y ficha de orden">
+  <rect width="390" height="844" fill="#ABBAB9"/>
+
+  <!-- Topbar móvil -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+    <rect x="0" y="0" width="74" height="38" fill="#FEFEFE"/>
+    <text x="12" y="25" font-size="16" font-weight="600" fill="#1E1E1E">BookAF</text>
+    <rect x="80" y="0" width="136" height="38" fill="#FEFEFE"/>
+    <text x="92" y="25" font-size="15.5" fill="#1E1E1E">pedrogomez.dev</text>
+    <rect x="292" y="0" width="98" height="38" fill="#1E1E1E"/>
+    <text x="341" y="25" text-anchor="middle" font-size="15" font-weight="600" fill="#FEFEFE">Ver código</text>
+
+    <rect x="0" y="44" width="114" height="38" fill="#FEFEFE"/>
+    <text x="10" y="68" font-size="14.5" font-weight="700" fill="#1E1E1E">BKAF</text>
+    <text x="56" y="68" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="14" fill="#56605F">91,15</text>
+    <rect x="8" y="77" width="98" height="2.5" fill="#00695F"/>
+
+    <rect x="120" y="44" width="106" height="38" fill="#FEFEFE"/>
+    <text x="129" y="68" font-size="14.5" font-weight="700" fill="#1E1E1E">NOVA</text>
+    <text x="176" y="68" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="13.5" fill="#56605F">42,50</text>
+
+    <rect x="232" y="44" width="122" height="38" fill="#FEFEFE"/>
+    <text x="242" y="68" font-size="14.5" font-weight="700" fill="#1E1E1E">ORBX</text>
+    <text x="292" y="68" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="13.5" fill="#56605F">250,00</text>
+
+    <rect x="0" y="88" width="214" height="38" fill="#FEFEFE"/>
+    <text x="10" y="112" font-size="14" font-weight="600" fill="#1E1E1E">Ledger</text>
+    <text x="64" y="112" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="13.5" fill="#1E1E1E">ΣD − ΣC = 0,00</text>
+
+    <rect x="220" y="88" width="144" height="38" fill="#FEFEFE"/>
+    <text x="234" y="112" font-size="14.5" font-weight="500" fill="#1E1E1E">Cómo funciona</text>
+  </g>
+
+  <!-- Ficha -->
+  <rect x="16" y="154" width="148" height="30" fill="#282A29"/>
+  <text x="26" y="174" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="15" font-weight="600" fill="#DDE3E2">Ficha de orden</text>
+  <rect x="234" y="165" width="8" height="8" fill="#D6409F" stroke="#1E1E1E" stroke-width="0.8"/>
+  <text x="248" y="173" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#282A29">DEMO-1 · Tu cuenta</text>
+
+  
+    <rect x="16" y="204" width="38" height="40" fill="#4C5251"/>
+    <text x="35" y="230" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#FEFEFE">1</text>
+    <rect x="54" y="204" width="320" height="40" fill="#FEFEFE"/>
+    <text x="66" y="229" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#1E1E1E">Orden Limit normal</text>
+    <rect x="292" y="212" width="72" height="24" fill="none" stroke="#1E1E1E" stroke-width="1"/><text x="328" y="228" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#1E1E1E">siguiente</text>
+    <rect x="16" y="252" width="38" height="40" fill="#4C5251"/>
+    <text x="35" y="278" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#FEFEFE">2</text>
+    <rect x="54" y="252" width="320" height="40" fill="#FEFEFE"/>
+    <text x="66" y="277" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#1E1E1E">Market que barre 3 niveles</text>
+    
+    <rect x="16" y="300" width="38" height="40" fill="#4C5251"/>
+    <text x="35" y="326" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#FEFEFE">3</text>
+    <rect x="54" y="300" width="320" height="40" fill="#FEFEFE"/>
+    <text x="66" y="325" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#1E1E1E">Fat-finger bloqueada</text>
+    
+    <rect x="16" y="348" width="38" height="40" fill="#4C5251"/>
+    <text x="35" y="374" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#FEFEFE">4</text>
+    <rect x="54" y="348" width="320" height="40" fill="#FEFEFE"/>
+    <text x="66" y="373" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#1E1E1E">FOK sin liquidez</text>
+    
+    <rect x="16" y="396" width="38" height="40" fill="#4C5251"/>
+    <text x="35" y="422" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#FEFEFE">5</text>
+    <rect x="54" y="396" width="320" height="40" fill="#FEFEFE"/>
+    <text x="66" y="421" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#1E1E1E">Repetir con la misma Idempotency-Key</text>
+    
+
+  <!-- Compra / Venta -->
+  <rect x="16" y="462" width="179" height="42" fill="#1E1E1E"/>
+  <text x="105" y="488" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#FEFEFE">Compra</text>
+  <rect x="195" y="462" width="179" height="42" fill="#FEFEFE"/>
+  <text x="284" y="488" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="500" fill="#1E1E1E">Venta</text>
+
+  <text x="16" y="528" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2E3332">Tipo</text>
+  <rect x="16" y="536" width="172" height="44" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.2"/>
+  <text x="28" y="564" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#1E1E1E">LIMIT</text>
+
+  <text x="200" y="528" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2E3332">Precio (€)</text>
+  <rect x="200" y="536" width="174" height="44" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.2"/>
+  <text x="212" y="564" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" fill="#1E1E1E">91,15</text>
+
+  <text x="16" y="606" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2E3332">Cantidad (títulos)</text>
+  <rect x="16" y="614" width="358" height="44" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.2"/>
+  <text x="28" y="642" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="16" fill="#1E1E1E">10</text>
+
+  <text x="16" y="684" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#2E3332">&gt; Opciones avanzadas</text>
+
+  <rect x="16" y="706" width="8" height="8" fill="#D6409F" stroke="#1E1E1E" stroke-width="0.8"/>
+  <text x="30" y="714" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3D4443">Efectivo disponible</text>
+  <text x="30" y="736" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="17" font-weight="600" fill="#1E1E1E">93.988,80 €</text>
+
+  <text x="178" y="714" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3D4443">Posición BKAF</text>
+  <text x="178" y="736" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="17" font-weight="600" fill="#1E1E1E">560 tít.</text>
+
+  <rect x="16" y="756" width="358" height="52" fill="#1E1E1E"/>
+  <text x="195" y="788" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="16.5" font-weight="600" fill="#FEFEFE">Enviar compra · 911,50 €</text>
+</svg>
