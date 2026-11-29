@@ -4,29 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookAF · Pedro Gómez</title>
+    <title>BookAF · Cómo funciona · Pedro Gómez</title>
     <meta name="description"
-        content="BookAF: motor de órdenes bursátiles con riesgo pre-trade, circuit breaker LULD, doble partida encadenada con SHA-256 y arquitectura hexagonal en Java 21 y Spring Boot 4. Caso de estudio y demo en vivo.">
+        content="Guía completa de BookAF: cómo funciona un motor de negociación bursátil, el libro de órdenes, las salvaguardas de riesgo, el ledger de doble partida con SHA-256 y la arquitectura hexagonal en Java 21 y Spring Boot 4.">
     <meta name="theme-color" content="#ABBAB9">
     <link rel="icon" type="image/svg+xml" href="/media/bookaf/favicon.svg">
     <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/caso-bookaf/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Pedro Gómez">
-    <meta property="og:title" content="BookAF · Motor de órdenes bursátiles con arquitectura hexagonal">
-    <meta property="og:description" content="Cada orden pasa el riesgo, casa en el libro y deja un asiento que siempre cuadra. Demo en vivo sobre Cloudflare Containers.">
+    <meta property="og:title" content="BookAF · Cómo funciona un motor de órdenes bursátiles">
+    <meta property="og:description" content="Del libro de órdenes y el riesgo pre-trade a la doble partida SHA-256 y la arquitectura hexagonal en vivo. Explicado con claridad para cualquier perfil y con rigor técnico.">
     <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/caso-bookaf/">
     <meta property="og:image" content="https://www.pedrogomez.dev/media/bookaf/panel-casado.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="/media/bookaf/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/media/bookaf/vt323-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/media/bookaf/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/proyecto/caso-bookaf/bookaf.css?v=20261129-jev">
-    <script src="/proyecto/caso-bookaf/bookaf.js?v=20261129-jev" defer></script>
+    <link rel="stylesheet" href="/proyecto/caso-bookaf/bookaf.css?v=20261129-guia">
+    <script src="/proyecto/caso-bookaf/bookaf.js?v=20261129-guia" defer></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#flujo">Saltar al recorrido paso a paso</a>
+    <a class="skip-link" href="#mercado">Saltar a la guía completa</a>
 
     <header class="topbar">
         <a class="topbar-back" href="/#bookaf" aria-label="Volver al portfolio de Pedro Gómez">
@@ -34,9 +34,11 @@
             <span>Pedro Gómez</span>
         </a>
         <nav class="topbar-links" aria-label="Secciones">
-            <a href="#flujo">Cómo funciona</a>
-            <a href="#caos">Invariantes y caos</a>
-            <a href="#por-dentro">Arquitectura</a>
+            <a href="#mercado">El mercado</a>
+            <a href="#seguridad">Riesgo y ledger</a>
+            <a href="#flujo">Paso a paso</a>
+            <a href="#arquitectura">Hexagonal</a>
+            <a href="#por-dentro">Stack y tests</a>
         </nav>
         <a class="button button-small" href="/proyecto/bookaf/">Probar la demo</a>
     </header>
@@ -47,9 +49,9 @@
             <div class="dive-stage">
                 <div class="hero">
                     <div class="hero-copy">
-                        <p class="hero-brand"><img src="/media/bookaf/favicon.svg" alt="" width="34" height="34"><span>BookAF · caso de estudio</span></p>
-                        <h1>Cada orden pasa el riesgo, casa en el libro y deja un asiento que siempre cuadra.</h1>
-                        <p class="hero-lead">Motor de órdenes bursátiles con prioridad precio-tiempo, riesgo pre-trade, circuit breaker LULD, doble partida inmutable con SHA-256 y trazado en vivo de puertos en Java 21 y Spring Boot 4.</p>
+                        <p class="hero-brand"><img src="/media/bookaf/favicon.svg" alt="" width="34" height="34"><span>BookAF · cómo funciona</span></p>
+                        <h1>Un motor de negociación bursátil explicado de principio a fin.</h1>
+                        <p class="hero-lead">No es un simple gráfico de bolsa: es un backend en Java 21 y Spring Boot 4 que valida órdenes, empareja compradores y vendedores por precio-tiempo, frena caídas extremas y registra cada céntimo en un ledger inmutable de doble partida.</p>
                         <div class="hero-actions">
                             <a class="button" href="/proyecto/bookaf/">Probar la demo en vivo</a>
                             <a class="button button-ghost" href="https://github.com/CODIGOAFRX/bookaf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
@@ -64,15 +66,15 @@
                         <span>pedrogomez.dev/proyecto/bookaf/</span>
                     </div>
                     <div class="browser-screen">
-                        <img class="dive-shot is-active" src="/media/bookaf/panel-casado.webp" width="1440" height="900" alt="BookAF en escritorio: orden MARKET barriendo tres niveles de BKAF, El Corro iluminado en amarillo con cinco sellos y ledger cuadrado Δ 0,00">
-                        <img class="dive-shot" src="/media/bookaf/panel-rechazo.webp" width="1440" height="900" loading="lazy" alt="Riesgo pre-trade en BookAF: orden bloqueada con HTTP 422 FAT_FINGER señalada en el dominio del corro">
-                        <img class="dive-shot" src="/media/bookaf/panel-halt.webp" width="1440" height="900" loading="lazy" alt="Flash Crash −12 % en BookAF: la banda LULD detiene BKAF en HALTED con cuenta atrás y 110 llamadas trazadas">
+                        <img class="dive-shot is-active" src="/media/bookaf/panel-casado.webp" width="1440" height="900" alt="BookAF en escritorio: ficha de orden MARKET barriendo tres niveles de BKAF y lámina hexagonal FIG. 1 con la tarjeta perforada teal de 8 puertos tocados">
+                        <img class="dive-shot" src="/media/bookaf/panel-rechazo.webp" width="1440" height="900" loading="lazy" alt="Riesgo pre-trade en BookAF: orden bloqueada con HTTP 422 FAT_FINGER señalada en el hexágono del dominio">
+                        <img class="dive-shot" src="/media/bookaf/panel-halt.webp" width="1440" height="900" loading="lazy" alt="Flash Crash −12 % en BookAF: la banda LULD detiene BKAF en HALTED con cuenta atrás y rechaza órdenes nuevas con HTTP 409 MARKET_HALTED">
                     </div>
                     <figcaption class="dive-captions">
                         <div class="dive-tabs" aria-hidden="true"><span class="is-active">Casación</span><span>Fat-finger</span><span>LULD Halt</span></div>
                         <div class="dive-caption is-active">
-                            <strong>Casación en directo, puertos estampados al milisegundo.</strong>
-                            <span>Una orden MARKET barre 3 niveles de BKAF: El Corro enciende cada adaptador con su tiempo real y el ledger verifica Δ = 0,00.</span>
+                            <strong>Casación en directo, puertos perforados al microsegundo.</strong>
+                            <span>Una orden MARKET barre 3 niveles de BKAF: la lámina hexagonal muestra cada adaptador tocado y el ledger verifica Δ = 0,00.</span>
                         </div>
                         <div class="dive-caption">
                             <strong>Riesgo pre-trade antes de tocar el libro.</strong>
@@ -87,13 +89,212 @@
             </div>
         </section>
 
-        <!-- Paso a paso con El Corro fijo a la izquierda -->
+        <!-- 01 · Qué es un motor de negociación y cómo funciona el libro de órdenes -->
+        <section id="mercado" class="guide-sec">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="eyebrow">01 · El mercado y el libro de órdenes</p>
+                    <h2>Qué hace realmente un motor de negociación.</h2>
+                    <p>Cuando compras acciones en una app financiera, esa pantalla es solo la puerta de entrada del intermediario. Detrás existe un <strong>motor de negociación (<em>matching engine</em>)</strong> encargado de recibir solicitudes de compra y venta, comprobar que son válidas, emparejarlas y liquidar el intercambio. BookAF implementa esa infraestructura a pequeña escala sobre un mercado simulado con tres valores ficticios (<code>BKAF</code>, <code>NOVA</code> y <code>ORBX</code>) y participantes automáticos (<em>market makers</em>) que aportan liquidez continua.</p>
+                </header>
+
+                <!-- Flujo base de un intercambio -->
+                <div class="trade-strip reveal" role="group" aria-label="Flujo básico de una operación en BookAF">
+                    <div class="trade-box">
+                        <span class="trade-k">Comprador</span>
+                        <strong>Solicita comprar 10 títulos</strong>
+                        <p>Envía una orden indicando valor, cantidad y condiciones de precio.</p>
+                    </div>
+                    <div class="trade-box">
+                        <span class="trade-k">Vendedor</span>
+                        <strong>Ofrece vender 10 títulos</strong>
+                        <p>Espera en el libro de órdenes hasta que entra una contrapartida compatible.</p>
+                    </div>
+                    <div class="trade-box trade-box-core">
+                        <span class="trade-k">Motor BookAF</span>
+                        <strong>Valida, empareja y liquida</strong>
+                        <p>Comprueba saldos y riesgo, cruza por mejor precio y orden de llegada y registra el asiento contable.</p>
+                    </div>
+                    <div class="trade-box trade-box-out">
+                        <span class="trade-k">Resultado atómico</span>
+                        <strong>Títulos al comprador · Efectivo al vendedor</strong>
+                        <p>O se ejecutan ambos movimientos dentro de la misma transacción, o no se aplica ninguno.</p>
+                    </div>
+                </div>
+
+                <!-- Libro de órdenes ilustrativo + explicación práctica -->
+                <div class="book-demo reveal">
+                    <div class="book-card" aria-label="Ejemplo simplificado de libro de órdenes para BKAF">
+                        <div class="book-card-head">
+                            <strong>Libro de órdenes · BKAF</strong>
+                            <span>Ejemplo ilustrativo</span>
+                        </div>
+                        <table class="book-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Lado</th>
+                                    <th scope="col" class="num">Precio</th>
+                                    <th scope="col" class="num">Títulos</th>
+                                    <th scope="col" class="bar-col">Profundidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="row-ask">
+                                    <td>Venta · Ask</td>
+                                    <td class="num">102,00 €</td>
+                                    <td class="num">80</td>
+                                    <td class="bar-col"><span class="depth" style="--w:88%"></span></td>
+                                </tr>
+                                <tr class="row-ask">
+                                    <td>Venta · Ask</td>
+                                    <td class="num">101,00 €</td>
+                                    <td class="num">60</td>
+                                    <td class="bar-col"><span class="depth" style="--w:66%"></span></td>
+                                </tr>
+                                <tr class="row-ask is-hit">
+                                    <td>Venta · Ask</td>
+                                    <td class="num">100,00 €</td>
+                                    <td class="num">20</td>
+                                    <td class="bar-col"><span class="depth" style="--w:22%"></span></td>
+                                </tr>
+                                <tr class="row-mid">
+                                    <td colspan="4"><strong>100,00 €</strong><span>Precio de referencia del ejemplo</span></td>
+                                </tr>
+                                <tr class="row-bid">
+                                    <td>Compra · Bid</td>
+                                    <td class="num">99,90 €</td>
+                                    <td class="num">35</td>
+                                    <td class="bar-col"><span class="depth depth-bid" style="--w:38%"></span></td>
+                                </tr>
+                                <tr class="row-bid">
+                                    <td>Compra · Bid</td>
+                                    <td class="num">99,50 €</td>
+                                    <td class="num">70</td>
+                                    <td class="bar-col"><span class="depth depth-bid" style="--w:77%"></span></td>
+                                </tr>
+                                <tr class="row-bid">
+                                    <td>Compra · Bid</td>
+                                    <td class="num">99,00 €</td>
+                                    <td class="num">90</td>
+                                    <td class="bar-col"><span class="depth depth-bid" style="--w:100%"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="book-explain">
+                        <h3>Cómo se cruza una orden en el libro</h3>
+                        <p>El <strong>libro de órdenes (<em>Order Book</em>)</strong> ordena todas las intenciones de venta (<em>asks</em>) de más barata a más cara, y las de compra (<em>bids</em>) de más cara a más barata.</p>
+                        <p>Si en el ejemplo de la izquierda solicitas <strong>comprar 30 acciones al instante</strong>, el motor comprueba que solo hay <strong>20 disponibles a 100,00 €</strong>: adquiere esas 20 primero y salta automáticamente al siguiente nivel para comprar las <strong>10 restantes a 101,00 €</strong>.</p>
+                        <p>La regla es estricta: siempre gana el <strong>mejor precio disponible</strong> y, cuando varias órdenes comparten el mismo precio, se ejecuta antes la que llegó primero (<strong>prioridad precio-tiempo / cola FIFO</strong>).</p>
+
+                        <div class="types-box">
+                            <h4>Los cuatro tipos de orden implementados</h4>
+                            <dl class="types-grid">
+                                <div>
+                                    <dt>LIMIT</dt>
+                                    <dd>Compra o vende al precio indicado o a uno mejor. Si no hay contrapartida inmediata, queda en cola esperando en el libro.</dd>
+                                </div>
+                                <div>
+                                    <dt>MARKET</dt>
+                                    <dd>Compra o vende de inmediato al mejor precio disponible, respetando un límite de protección para evitar deslizamientos extremos.</dd>
+                                </div>
+                                <div>
+                                    <dt>IOC</dt>
+                                    <dd><em>Immediate or Cancel</em>: ejecuta la parte disponible en ese instante y cancela el sobrante. Si pides 100 y solo hay 60, compra 60.</dd>
+                                </div>
+                                <div>
+                                    <dt>FOK</dt>
+                                    <dd><em>Fill or Kill</em>: todo o nada inmediato. Con el mismo ejemplo de 100 solicitadas y 60 disponibles, cancela la orden entera sin comprar ninguna.</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 · Controles de seguridad y contabilidad de doble partida -->
+        <section id="seguridad" class="guide-sec guide-sec-alt">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="eyebrow">02 · Seguridad económica y contabilidad</p>
+                    <h2>Reglas que impiden errores financieros y asientos que siempre cuadran.</h2>
+                    <p>Un motor de órdenes real no se limita a cruzar ofertas: debe proteger el mercado frente a errores humanos, peticiones duplicadas, caídas bruscas y descuadres contables.</p>
+                </header>
+
+                <ul class="safety-grid reveal">
+                    <li>
+                        <span class="safety-tag">Pre-trade risk</span>
+                        <h3>Validación de saldos previa</h3>
+                        <p>Antes de tocar el libro, el dominio verifica que la cuenta dispone de efectivo suficiente para comprar o de títulos suficientes para vender.</p>
+                    </li>
+                    <li>
+                        <span class="safety-tag">Fat-finger</span>
+                        <h3>Freno a precios disparatados</h3>
+                        <p>Bloquea errores de tecleo si el precio límite se desvía más del umbral permitido respecto al último precio (<strong>±5 %</strong> en <code>DEMO-1</code>), devolviendo <code>422 FAT_FINGER</code>.</p>
+                    </li>
+                    <li>
+                        <span class="safety-tag">Circuit breaker LULD</span>
+                        <h3>Parada automática por volatilidad</h3>
+                        <p>Aplica una banda de <strong>±10 %</strong> sobre una ventana deslizante de 30 s durante el casado. Ninguna ejecución sale de banda: el valor pasa a <code>HALTED</code> 15 s y reabre solo.</p>
+                    </li>
+                    <li>
+                        <span class="safety-tag">Idempotencia</span>
+                        <h3>Sin compras duplicadas</h3>
+                        <p>Cada orden lleva una <code>Idempotency-Key</code>. Si se corta la red y se reintenta la misma petición, el servidor devuelve la respuesta original (<code>Idempotent-Replayed: true</code>).</p>
+                    </li>
+                    <li>
+                        <span class="safety-tag">Anti-autocruce</span>
+                        <h3>Prevención de self-trade</h3>
+                        <p>El motor impide que una misma cuenta case contra sus propias órdenes activas en el lado contrario, evitando volumen artificial.</p>
+                    </li>
+                    <li>
+                        <span class="safety-tag">Exposición máxima</span>
+                        <h3>Límite comprometido</h3>
+                        <p>Controla el capital total reservado en órdenes pendientes por cuenta para evitar que un participante supere su techo de riesgo operativo.</p>
+                    </li>
+                </ul>
+
+                <!-- Contabilidad de doble partida -->
+                <div class="ledger-panel reveal">
+                    <div class="ledger-copy">
+                        <p class="eyebrow">El ledger · doble partida e integridad</p>
+                        <h3>El dinero y los títulos nunca aparecen ni desaparecen.</h3>
+                        <p>Cada ejecución genera un asiento contable de <strong>doble partida multi-activo</strong> calculado con aritmética exacta (<code>BigDecimal</code>, nunca coma flotante <code>double</code>). En cada operación, la suma de débitos y créditos cuadra a cero tanto en euros como en títulos.</p>
+                        <p>Además, cada asiento guarda el <strong>hash SHA-256</strong> del registro anterior: modificar un solo céntimo en un asiento pasado rompe la cadena criptográfica y la auditoría en <code>/api/ledger/integrity</code> lo señala al instante. En el perfil <strong>PostgreSQL</strong>, un trigger de base de datos bloquea cualquier <code>UPDATE</code> o <code>DELETE</code> sobre <code>ledger_entries</code>.</p>
+                    </div>
+                    <div class="ledger-visual" aria-label="Ejemplo de contabilidad de doble partida: compra de 10 acciones a 100 euros">
+                        <div class="ledger-ex-head">Ejemplo · Compra de 10 títulos a 100,00 € <span>(sin comisión)</span></div>
+                        <div class="ledger-accounts">
+                            <div class="ledger-acct">
+                                <span class="ledger-acct-k">Cuenta del comprador</span>
+                                <strong class="neg">−1.000,00 €</strong>
+                                <strong class="pos">+10 acciones</strong>
+                            </div>
+                            <div class="ledger-acct">
+                                <span class="ledger-acct-k">Cuenta del vendedor</span>
+                                <strong class="pos">+1.000,00 €</strong>
+                                <strong class="neg">−10 acciones</strong>
+                            </div>
+                        </div>
+                        <div class="ledger-totals">
+                            <div><span>Balance de efectivo (ΣD − ΣC)</span><strong>0,00 €</strong></div>
+                            <div><span>Balance de títulos (ΣD − ΣC)</span><strong>0 títulos</strong></div>
+                        </div>
+                        <p class="ledger-chain"><code>prevHash &gt; SHA-256(asiento) &gt; cadena íntegra · append-only</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 · Paso a paso con la lámina hexagonal fija a la izquierda -->
         <section id="flujo" class="flow" data-step="0">
             <div class="wrap">
                 <header class="section-head reveal">
-                    <p class="eyebrow">Cómo funciona</p>
-                    <h2>Cinco pasos, de la ficha de orden al asiento encadenado.</h2>
-                    <p>Cada paso ilumina en los anillos de El Corro los puertos y adaptadores reales que intervienen en el backend.</p>
+                    <p class="eyebrow">03 · Recorrido real de una orden</p>
+                    <h2>Qué ocurre por dentro cuando pulsas «Enviar orden».</h2>
+                    <p>En la demo en vivo, el hexágono no es una animación decorativa: cada petición emite eventos reales desde el backend por <strong>Server-Sent Events (SSE)</strong> con cada puerto atravesado y su latencia medida. Aquí puedes seguir las cinco fases principales y el recorrido exacto de nueve etapas.</p>
                 </header>
                 <div class="flow-grid">
                     <div class="flow-visual">
@@ -103,7 +304,7 @@
                                 <span class="corro-bar-title" data-board>01 / 05 · ENTRADA E IDEMPOTENCIA</span>
                                 <span class="corro-bar-pill" data-state>REST / CLAIM</span>
                             </div>
-                            <svg class="corro-svg" viewBox="0 0 660 400" role="img" aria-label="Diagrama hexagonal de El Corro de BookAF">
+                            <svg class="corro-svg" viewBox="0 0 660 400" role="img" aria-label="Diagrama hexagonal de BookAF">
                                 <polygon class="bk-ring-outer" points="48,12 612,12 650,50 650,350 612,388 48,388 10,350 10,50"/>
                                 <polygon class="bk-ring-mid" points="184,42 476,42 508,74 508,326 476,358 184,358 152,326 152,74"/>
                                 <line class="bk-divider" x1="330" y1="12" x2="330" y2="42"/>
@@ -170,17 +371,17 @@
                         <li class="flow-step is-active" data-step="0">
                             <span class="step-k">Paso 01</span>
                             <h3>Entrada e idempotencia</h3>
-                            <p>La orden entra por <code>POST /api/orders</code> con cabecera <code>Idempotency-Key</code> (o por WebSocket y CLI picocli usando el mismo puerto <code>SubmitOrderUseCase</code>). Si la clave ya se procesó con el mismo cuerpo, el núcleo devuelve <code>200</code> con <code>Idempotent-Replayed: true</code> sin crear otra orden; con distinto cuerpo devuelve <code>422</code>.</p>
+                            <p>La orden llega por <code>POST /api/orders</code> con <code>Idempotency-Key</code> (o por WebSocket y CLI picocli usando el mismo puerto <code>SubmitOrderUseCase</code>). Si la clave ya se procesó con el mismo cuerpo, devuelve <code>200</code> con <code>Idempotent-Replayed: true</code> sin crear otra orden; con distinto cuerpo responde <code>422</code>.</p>
                         </li>
                         <li class="flow-step" data-step="1">
                             <span class="step-k">Paso 02</span>
                             <h3>Riesgo pre-trade y fat-finger</h3>
-                            <p>Antes de tocar el libro, <code>PreTradeRiskPolicy</code> (Java 21 puro, sin dependencias externas) comprueba poder de compra, títulos disponibles, exposición máxima de la cuenta y desviación <em>fat-finger</em> (±5 % en <code>DEMO-1</code> respecto al último precio). Si falla, el dominio la frena con <code>422 FAT_FINGER</code> en formato RFC 9457 <code>ProblemDetail</code>.</p>
+                            <p>Antes de tocar el libro, <code>PreTradeRiskPolicy</code> (Java 21 puro, sin dependencias externas) comprueba poder de compra, títulos disponibles, exposición máxima de la cuenta y desviación <em>fat-finger</em> (±5 % en <code>DEMO-1</code> respecto al último precio). Si falla, el dominio la rechaza con <code>422 FAT_FINGER</code> en formato RFC 9457 <code>ProblemDetail</code>.</p>
                         </li>
                         <li class="flow-step" data-step="2">
                             <span class="step-k">Paso 03</span>
                             <h3>Casación precio-tiempo y banda LULD</h3>
-                            <p><code>OrderBook</code> casa órdenes <code>LIMIT</code>, <code>MARKET</code> (con precio de protección), <code>IOC</code> y <code>FOK</code> en colas FIFO evitando auto-cruces. Antes de cada trade, <code>VolatilityCircuitBreaker</code> exige entrar en ±10 % sobre la ventana deslizante de 30 s: ninguna ejecución sale de la banda y el valor pasa a <code>HALTED</code> 15 s (<code>409 MARKET_HALTED</code>) antes de reanudar solo.</p>
+                            <p><code>OrderBook</code> casa órdenes <code>LIMIT</code>, <code>MARKET</code>, <code>IOC</code> y <code>FOK</code> en colas FIFO evitando auto-cruces. Antes de cada trade, <code>VolatilityCircuitBreaker</code> exige entrar en ±10 % sobre la ventana deslizante de 30 s: ninguna ejecución sale de la banda y el valor pasa a <code>HALTED</code> 15 s (<code>409 MARKET_HALTED</code>) antes de reanudar solo.</p>
                         </li>
                         <li class="flow-step" data-step="3">
                             <span class="step-k">Paso 04</span>
@@ -194,6 +395,106 @@
                         </li>
                     </ol>
                 </div>
+
+                <!-- Cadena completa de 9 pasos de extremo a extremo -->
+                <div class="pipeline-box reveal">
+                    <div class="pipeline-head">
+                        <h3>Secuencia completa de una petición (de punta a punta)</h3>
+                        <p>Las modificaciones sobre el libro se serializan mediante bloqueo y se ejecutan dentro de una transacción atómica: nunca puede descontarse dinero al comprador sin acreditar la contrapartida.</p>
+                    </div>
+                    <ol class="pipeline-list">
+                        <li><span>01</span><strong>Frontend</strong><p>Envía <code>POST /api/orders</code> con importe decimal como texto e <code>Idempotency-Key</code>.</p></li>
+                        <li><span>02</span><strong>Adaptador REST</strong><p>Valida el formato HTTP y traduce el JSON a un comando Java.</p></li>
+                        <li><span>03</span><strong>Puerto de entrada</strong><p>Invoca el contrato <code>SubmitOrderUseCase</code> sin conocer la implementación.</p></li>
+                        <li><span>04</span><strong>Servicio de aplicación</strong><p><code>OrderService</code> coordina bloqueo, transacción, saldos y persistencia.</p></li>
+                        <li><span>05</span><strong>Dominio · riesgo</strong><p><code>PreTradeRiskPolicy</code> valida fondos, exposición y límite <em>fat-finger</em>.</p></li>
+                        <li><span>06</span><strong>Dominio · casación</strong><p><code>OrderBook</code> empareja contra el libro bajo la banda LULD (±10 %).</p></li>
+                        <li><span>07</span><strong>Contabilidad</strong><p><code>DoubleEntryLedger</code> genera el asiento cuadrado y encadena su SHA-256.</p></li>
+                        <li><span>08</span><strong>Puertos de salida</strong><p>Los adaptadores guardan libro, cuentas y ledger en RAM o PostgreSQL.</p></li>
+                        <li><span>09</span><strong>Respuesta y SSE</strong><p>Devuelve HTTP 201 y emite <code>trade.executed</code> y <code>port.touched</code> al navegador.</p></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 · Arquitectura hexagonal explicada con claridad -->
+        <section id="arquitectura" class="guide-sec guide-sec-alt">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="eyebrow">04 · Arquitectura hexagonal</p>
+                    <h2>Separar las reglas del mercado de la infraestructura.</h2>
+                    <p>En muchas aplicaciones clásicas (<code>Controller &gt; Service &gt; Repository &gt; Base de datos</code>), la lógica de negocio acaba mezclada con anotaciones de framework y consultas SQL. La <strong>arquitectura hexagonal</strong> invierte esa dependencia: el negocio vive aislado en el centro y se comunica con el exterior únicamente a través de interfaces (<strong>puertos</strong>) implementadas por piezas intercambiables (<strong>adaptadores</strong>).</p>
+                </header>
+
+                <!-- Comparativa visual rápida -->
+                <div class="arch-compare reveal">
+                    <div class="arch-col">
+                        <span class="arch-k">Enfoque clásico en capas</span>
+                        <h3>Acoplado al framework y a la base de datos</h3>
+                        <ol class="layer-stack">
+                            <li>Controller (Spring Web)</li>
+                            <li>Service (reglas mezcladas con transacciones y entidades)</li>
+                            <li>Repository (JPA / Hibernate)</li>
+                            <li>Base de datos</li>
+                        </ol>
+                        <p>Probar reglas financieras suele obligar a levantar contexto web o base de datos, y cambiar tecnología afecta al núcleo.</p>
+                    </div>
+                    <div class="arch-col arch-col-hex">
+                        <span class="arch-k">Enfoque de BookAF · Hexagonal estricta</span>
+                        <h3>Dominio puro rodeado de puertos y adaptadores</h3>
+                        <div class="adapter-swap">
+                            <div class="swap-port">
+                                <span>Puerto de salida (interfaz Java)</span>
+                                <strong>OrderBookRepository</strong>
+                                <code>load(Ticker) · save(OrderBook)</code>
+                            </div>
+                            <div class="swap-impls">
+                                <div>
+                                    <strong>Adaptador RAM (<code>memory</code>)</strong>
+                                    <p>Arranca en ~3 s sin Docker; usado en tests instantáneos y demo en contenedores.</p>
+                                </div>
+                                <div>
+                                    <strong>Adaptador JPA (<code>postgres</code>)</strong>
+                                    <p>Persistencia real en PostgreSQL 17 con Flyway y tabla de ledger inmutable.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p>El motor bursátil desconoce dónde se guardan los datos o si la orden llegó por REST, WebSocket o terminal.</p>
+                    </div>
+                </div>
+
+                <!-- Las 5 capas reales del repositorio -->
+                <div class="arch-pillars reveal">
+                    <article class="arch-card">
+                        <span class="arch-num">01</span>
+                        <h3>Dominio · <code>bookaf-domain</code></h3>
+                        <p>El cerebro del mercado en <strong>Java 21 puro</strong>, con <strong>cero dependencias de producción</strong> (ni Spring, ni Jakarta, ni JPA, ni Jackson). Contiene <code>Order</code>, <code>OrderBook</code>, <code>Account</code>, <code>PreTradeRiskPolicy</code>, <code>VolatilityCircuitBreaker</code> y <code>DoubleEntryLedger</code>.</p>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">02</span>
+                        <h3>Aplicación · <code>bookaf-application</code></h3>
+                        <p>Orquesta cada caso de uso sin contener reglas financieras propias. <code>OrderService</code> coordina el orden exacto: busca la cuenta, valida riesgos, reserva saldo, solicita la casación al dominio, asienta el ledger, persiste y publica eventos tras confirmar.</p>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">03</span>
+                        <h3>Puertos · <code>port.in</code> y <code>port.out</code></h3>
+                        <p>Contratos en forma de interfaces Java. Los <strong>puertos de entrada</strong> exponen lo que se puede pedir al motor (<code>SubmitOrderUseCase</code>); los <strong>puertos de salida</strong> declaran qué necesita del exterior (<code>OrderBookRepository</code>, <code>LedgerRepository</code>, <code>EventPublisher</code>).</p>
+                        <pre><code>public interface OrderBookRepository {
+    OrderBook load(Ticker ticker);
+    void save(OrderBook book);
+}</code></pre>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">04</span>
+                        <h3>Adaptadores · <code>bookaf-adapters</code></h3>
+                        <p>Siete módulos independientes que nunca se importan entre sí: tres de entrada (<strong>REST + SSE</strong>, <strong>WebSocket</strong> y <strong>CLI con picocli</strong>) y cuatro de salida (<strong>memoria</strong>, <strong>PostgreSQL JPA</strong>, <strong>simulador de market makers + caos</strong> y <strong>outbox relay</strong>).</p>
+                    </article>
+                    <article class="arch-card arch-card-wide">
+                        <span class="arch-num">05</span>
+                        <h3>Arranque y trazado transparente · <code>bookaf-bootstrap</code></h3>
+                        <p>El único módulo donde Spring Boot conecta todas las piezas mediante inyección de dependencias según el perfil activo (<code>memory</code>, <code>postgres</code> o <code>cli</code>). Aquí viven también los decoradores que miden cada llamada a puerto y emiten <code>port.touched</code> por SSE: la observabilidad arquitectónica funciona sin añadir ni una sola línea de trazado en el dominio ni en la aplicación.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -203,8 +504,8 @@
                 <div class="board-panel reveal">
                     <div class="board-copy">
                         <p class="eyebrow">Invariantes y caos en vivo</p>
-                        <h2>Un parqué simulado diseñado para romperse a propósito.</h2>
-                        <p>Cada cuenta lleva su chaqueta de parqué para leer el libro de un vistazo. El simulador aporta liquidez continua y el panel de caos permite atacar el motor a demanda y verificar que ninguna invariante cede.</p>
+                        <h2>Un mercado simulado diseñado para ponerse a prueba.</h2>
+                        <p>Cada cuenta lleva su identificador visual para leer el libro de un vistazo. El simulador aporta liquidez continua y el panel de caos permite forzar escenarios extremos a demanda y comprobar que ninguna invariante cede.</p>
                         <ul class="acct-list">
                             <li>
                                 <div class="acct-head"><i class="jk" style="--jk:#D6409F" aria-hidden="true"></i><strong>DEMO-1 · Tu cuenta</strong><span>Fat-finger ±5 %</span></div>
@@ -225,18 +526,19 @@
                         </ul>
                     </div>
                     <div class="board-shot">
-                        <img src="/media/bookaf/panel-halt.webp" width="1440" height="900" loading="lazy" alt="Flash Crash −12 % en BookAF: BKAF detenido por la banda LULD con cuenta atrás HALTED, libro congelado y El Corro registrando 110 llamadas">
+                        <img src="/media/bookaf/panel-halt.webp" width="1440" height="900" loading="lazy" alt="Flash Crash −12 % en BookAF: BKAF detenido por la banda LULD con cuenta atrás HALTED y rechazos HTTP 409 MARKET_HALTED">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Por dentro: arquitectura y cifras reales -->
+        <!-- 05 · Por dentro: módulos, tests y mapa tecnológico -->
         <section id="por-dentro" class="inside">
             <div class="wrap">
                 <header class="section-head reveal">
-                    <p class="eyebrow">Por dentro</p>
-                    <h2>Arquitectura verificada en cada build.</h2>
+                    <p class="eyebrow">05 · Por dentro</p>
+                    <h2>Arquitectura verificada en cada compilación.</h2>
+                    <p>Las garantías del motor no dependen de buenas intenciones: se comprueban automáticamente con tests unitarios, pruebas basadas en propiedades (jqwik), contract tests contra PostgreSQL real y reglas ArchUnit.</p>
                 </header>
                 <div class="bento">
                     <article class="cell cell-wide reveal">
@@ -258,7 +560,7 @@
                     </article>
                     <article class="cell cell-dark reveal">
                         <strong class="figure">305</strong>
-                        <p>tests automáticos (269 sin Docker + 36 con PostgreSQL / Testcontainers): dominio, propiedades jqwik, contract tests y ArchUnit.</p>
+                        <p>tests automáticos (269 en memoria sin Docker + 36 con PostgreSQL / Testcontainers): dominio, propiedades jqwik, contract tests y ArchUnit.</p>
                     </article>
                     <article class="cell reveal">
                         <strong class="figure">0</strong>
@@ -270,12 +572,16 @@
                         <pre><code>java -jar bookaf.jar --spring.profiles.active=cli --spring.main.web-application-type=none submit --account DEMO-1 --ticker BKAF --side BUY --type LIMIT --quantity 10 --price 99.95</code></pre>
                     </article>
                     <article class="cell cell-stack reveal">
-                        <h3>Tecnologías</h3>
-                        <ul class="stack">
-                            <li>Java 21</li><li>Spring Boot 4.2</li><li>Arquitectura hexagonal</li><li>ArchUnit</li>
-                            <li>jqwik</li><li>PostgreSQL 17</li><li>Flyway</li><li>JPA</li><li>Testcontainers</li>
-                            <li>picocli</li><li>SHA-256</li><li>SSE</li><li>WebSocket</li><li>RFC 9457 ProblemDetail</li><li>Cloudflare Containers</li>
-                        </ul>
+                        <h3>Mapa de tecnologías y función</h3>
+                        <dl class="tech-table">
+                            <div><dt>Java 21</dt><dd>Motor de casación, riesgo, circuit breaker y contabilidad con aritmética exacta <code>BigDecimal</code>.</dd></div>
+                            <div><dt>Spring Boot 4.2</dt><dd>Arranque, perfiles (<code>memory</code>, <code>postgres</code>, <code>cli</code>) e inyección de dependencias en <code>bootstrap</code>.</dd></div>
+                            <div><dt>Maven multimódulo</dt><dd>Fronteras físicas de compilación entre dominio, aplicación y los siete adaptadores.</dd></div>
+                            <div><dt>PostgreSQL 17 · JPA · Flyway</dt><dd>Persistencia relacional versionada, tabla <code>outbox</code> y triggers de inmutabilidad en el ledger.</dd></div>
+                            <div><dt>REST · SSE · WebSocket · picocli</dt><dd>Cuatro canales de interacción y trazabilidad en directo (<code>port.touched</code>, <code>trade.executed</code>, RFC 9457).</dd></div>
+                            <div><dt>ArchUnit · jqwik · Testcontainers</dt><dd>Verificación automática de reglas hexagonales, invariantes bajo secuencias aleatorias y pruebas con Postgres real.</dd></div>
+                            <div><dt>Docker · Cloudflare Containers</dt><dd>Empaquetado reproducible y despliegue público de la demostración interactiva.</dd></div>
+                        </dl>
                     </article>
                 </div>
             </div>
@@ -284,8 +590,8 @@
         <section class="final">
             <div class="wrap final-inner reveal">
                 <img src="/media/bookaf/favicon.svg" alt="" width="64" height="64">
-                <h2>Rómpelo tú mismo.</h2>
-                <p>Entra en el parqué en vivo, pulsa «Market que barre 3 niveles», dispara «Fat-finger bloqueada» y luego dale a «Flash Crash −12 %»: verás saltar la banda LULD, bajarse la traza por El Corro y cuadrar cada asiento del ledger en tiempo real.</p>
+                <h2>Pruébalo en directo.</h2>
+                <p>Entra en la demo pública, pulsa «Market que barre 3 niveles», dispara «Fat-finger bloqueada» y después lanza un «Flash Crash −12 %»: verás perforarse cada puerto en la tarjeta teal, saltar la banda LULD y cuadrar el ledger en tiempo real.</p>
                 <div class="hero-actions">
                     <a class="button button-large" href="/proyecto/bookaf/">Abrir la demo en vivo</a>
                     <a class="button button-ghost" href="https://github.com/CODIGOAFRX/bookaf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
@@ -298,7 +604,7 @@
     <footer class="footer">
         <div class="wrap footer-inner">
             <a href="/">Pedro Gómez</a>
-            <span>Todos los datos son simulados. Los tickers BKAF, NOVA y ORBX son ficticios y no representan a ninguna empresa real.</span>
+            <span>Todos los datos son simulados. Los tickers BKAF, NOVA y ORBX son ficticios y no representan a ninguna empresa real ni operan con dinero real.</span>
         </div>
     </footer>
 </body>
