@@ -50,6 +50,116 @@
         });
     }
 
+    // BookAF · interacción por clic en los pasos de El Corro (funciona también con movimiento reducido)
+    const BOOKAF_META = [
+        {
+            board: '01 / 05 · ENTRADA E IDEMPOTENCIA',
+            state: 'REST / CLAIM',
+            dom: '0 dependencias',
+            trace: 'REST > SubmitOrderUseCase > IdempotencyStore.claim · HTTP 201 / Replay 200',
+            stamps: [
+                { v: 'REST', s: 'on' },
+                { v: 'SubmitOrder', s: 'on' },
+                { v: 'en espera', s: 'off' },
+                { v: 'Idempotency', s: 'on' },
+                { v: 'Store · OK', s: 'on' },
+            ],
+        },
+        {
+            board: '02 / 05 · RIESGO PRE-TRADE Y FAT-FINGER',
+            state: '422 · FAT_FINGER',
+            dom: 'FAT_FINGER',
+            trace: 'PreTradeRiskPolicy > desviacion +19,9 % (> 5 %) > HTTP 422 ProblemDetail FAT_FINGER',
+            stamps: [
+                { v: 'REST', s: 'err' },
+                { v: 'SubmitOrder', s: 'err' },
+                { v: 'FAT_FINGER', s: 'err' },
+                { v: 'Accounts', s: 'on' },
+                { v: 'sin escribir', s: 'off' },
+            ],
+        },
+        {
+            board: '03 / 05 · CASACIÓN PRECIO-TIEMPO Y LULD',
+            state: 'HALTED · ±10 %',
+            dom: 'LULD ±10 %',
+            trace: 'OrderBook.match(FIFO) > VolatilityCircuitBreaker(±10 % / 30 s) > 409 MARKET_HALTED',
+            stamps: [
+                { v: 'REST / CAOS', s: 'on' },
+                { v: 'ManageChaos', s: 'on' },
+                { v: 'LULD 15 s', s: 'on' },
+                { v: 'OrderBook', s: 'on' },
+                { v: 'HALTED', s: 'on' },
+            ],
+        },
+        {
+            board: '04 / 05 · DOBLE PARTIDA Y HASH SHA-256',
+            state: 'Δ = 0,00 · OK',
+            dom: 'ΣD − ΣC = 0',
+            trace: 'DoubleEntryLedger > ΣDebito - ΣCredito = 0,00 EUR · prevHash > hash SHA-256',
+            stamps: [
+                { v: 'REST', s: 'on' },
+                { v: 'SubmitOrder', s: 'on' },
+                { v: 'DoubleEntry', s: 'on' },
+                { v: 'LedgerRepo', s: 'on' },
+                { v: 'SHA-256 OK', s: 'on' },
+            ],
+        },
+        {
+            board: '05 / 05 · OUTBOX, SSE Y TRAZADO EN VIVO',
+            state: 'SSE · PORT.TOUCHED',
+            dom: 'commit OK',
+            trace: 'TransactionRunner.commit > OutboxRelay > SSE port.touched + trace.completed',
+            stamps: [
+                { v: 'REST / WS', s: 'on' },
+                { v: 'SubmitOrder', s: 'on' },
+                { v: 'Commit OK', s: 'on' },
+                { v: 'EventPublisher', s: 'on' },
+                { v: 'Outbox / SSE', s: 'on' },
+            ],
+        },
+    ];
+    const bookafFlow = document.querySelector('[data-bookaf-flow]');
+    let setBookafStep = null;
+    if (bookafFlow) {
+        const stepEls = [...bookafFlow.querySelectorAll('[data-bookaf-step]')];
+        const boardEl = bookafFlow.querySelector('[data-bookaf-board]');
+        const stateEl = bookafFlow.querySelector('[data-bookaf-state]');
+        const domEl = bookafFlow.querySelector('[data-bookaf-dom]');
+        const traceEl = bookafFlow.querySelector('[data-bookaf-trace]');
+        const stampEls = [...bookafFlow.querySelectorAll('[data-bk-st]')];
+        let currentStep = -1;
+        setBookafStep = (idx) => {
+            const clamped = Math.max(0, Math.min(BOOKAF_META.length - 1, idx));
+            if (clamped === currentStep) return;
+            currentStep = clamped;
+            bookafFlow.dataset.step = String(clamped);
+            const meta = BOOKAF_META[clamped];
+            if (boardEl) boardEl.textContent = meta.board;
+            if (stateEl) stateEl.textContent = meta.state;
+            if (domEl) domEl.textContent = meta.dom;
+            if (traceEl) traceEl.textContent = meta.trace;
+            stampEls.forEach((el, i) => {
+                const st = meta.stamps[i];
+                if (!st) return;
+                el.classList.toggle('is-on', st.s === 'on');
+                el.classList.toggle('is-err', st.s === 'err');
+                const valEl = el.querySelector(`[data-bk-st-v="${i}"]`);
+                if (valEl) valEl.textContent = st.v;
+            });
+            stepEls.forEach((li, i) => {
+                const on = i === clamped;
+                li.classList.toggle('is-active', on);
+                const btn = li.querySelector('button');
+                if (btn) btn.setAttribute('aria-pressed', String(on));
+            });
+        };
+        setBookafStep(0);
+        stepEls.forEach((li, i) => {
+            const btn = li.querySelector('button');
+            if (btn) btn.addEventListener('click', () => setBookafStep(i));
+        });
+    }
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -805,6 +915,32 @@
         };
     }
 
+    // BookAF: al recorrer los 5 pasos con el scroll, ilumina en El Corro el paso más cercano al centro
+    function bookafScene(flow) {
+        if (!setBookafStep) return null;
+        const steps = [...flow.querySelectorAll('[data-bookaf-step]')];
+        if (!steps.length) return null;
+        return {
+            measure() {},
+            update() {
+                const r = flow.getBoundingClientRect();
+                const vh = window.innerHeight;
+                if (r.bottom < 0 || r.top > vh) return false;
+                const focusY = vh * 0.48;
+                let best = 0;
+                let bestDist = Infinity;
+                steps.forEach((el, i) => {
+                    const sr = el.getBoundingClientRect();
+                    const center = sr.top + sr.height * 0.5;
+                    const dist = Math.abs(center - focusY);
+                    if (dist < bestDist) { bestDist = dist; best = i; }
+                });
+                setBookafStep(best);
+                return false;
+            },
+        };
+    }
+
     const scenes = [];
     const timeline = document.getElementById('timeline');
     const production = document.getElementById('production');
@@ -820,7 +956,7 @@
     const dualFig = document.querySelector('.dual-croquis');
     const arbol = document.querySelector('.milenario-corte');
     [timeline && timelineScene(timeline), production && portalScene(production), stack && orbitScene(stack),
-        payafFlow && payafScene(payafFlow),
+        payafFlow && payafScene(payafFlow), bookafFlow && bookafScene(bookafFlow),
         boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
         capas && capasScene(capas), mediatriz && mediatrizScene(mediatriz), ciudad && ciudadScene(ciudad),
         arbol && arbolScene(arbol), podaFig && podaScene(podaFig), dualFig && dualScene(dualFig)]
