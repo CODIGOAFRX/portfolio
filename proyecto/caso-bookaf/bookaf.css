@@ -92,7 +92,7 @@ code { font-family: var(--mono); font-size: .84em; }
 .no-js .dive-frame { position: static; width: 100%; margin-top: 24px; }
 .dive-shot { opacity: 0; transition: opacity .55s var(--ease); }
 .dive-shot.is-active { opacity: 1; }
-.dive-captions { position: absolute; left: 20px; bottom: 20px; width: min(440px, calc(100% - 40px)); padding: 16px 18px; background: color-mix(in srgb, var(--lamina) 96%, transparent); color: var(--sobre-oscuro); border: 1.5px solid var(--teal); opacity: 0; transform: translateY(14px); transition: opacity .4s var(--ease), transform .4s var(--ease); pointer-events: none; }
+.dive-captions { position: absolute; left: 20px; bottom: 20px; width: min(440px, calc(100% - 40px)); padding: 16px 18px; background: var(--lamina); color: var(--sobre-oscuro); border: 1.5px solid var(--teal); opacity: 0; transform: translateY(14px); transition: opacity .4s var(--ease), transform .4s var(--ease); pointer-events: none; }
 .dive.is-inside .dive-captions { opacity: 1; transform: none; }
 .dive-tabs { display: flex; gap: 16px; margin-bottom: 10px; font-family: var(--pixel); font-size: 19px; letter-spacing: .04em; color: var(--sobre-oscuro-2); }
 .dive-tabs span { padding-bottom: 3px; border-bottom: 2px solid transparent; }
@@ -104,7 +104,6 @@ code { font-family: var(--mono); font-size: .84em; }
 
 .motion .dive { height: 390vh; }
 .motion .dive-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
-.motion .dive-frame { will-change: transform; }
 
 @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; align-content: center; gap: 24px; min-height: auto; padding-top: 24px; }

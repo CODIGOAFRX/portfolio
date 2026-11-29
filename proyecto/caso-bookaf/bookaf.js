@@ -34,6 +34,7 @@
     const ZOOM_END = 0.28;
     let geometry = null;
     let screenIndex = 0;
+    let lastProgress = -1;
 
     function measureDive() {
         if (!frame || !slot || !stage) return;
@@ -44,18 +45,19 @@
         const margin = window.innerWidth < 860 ? 16 : 28;
         const availableW = stageBox.width - margin * 2;
         const availableH = window.innerHeight - top - margin * 2;
-        const fullW = Math.min(availableW, (availableH - bar) * 1.6);
-        const fullH = bar + fullW / 1.6;
+        const fullW = Math.round(Math.min(availableW, (availableH - bar) * 1.6));
+        const fullH = Math.round(bar + fullW / 1.6);
         geometry = {
             fullW,
-            start: { x: slotBox.left - stageBox.left, y: slotBox.top - stageBox.top, scale: slotBox.width / fullW },
+            start: { x: Math.round(slotBox.left - stageBox.left), y: Math.round(slotBox.top - stageBox.top), scale: slotBox.width / fullW },
             end: {
-                x: (stageBox.width - fullW) / 2,
-                y: window.innerWidth < 860 ? top + (window.innerHeight - top - fullH - 140) / 2 : top + (window.innerHeight - top - fullH) / 2,
+                x: Math.round((stageBox.width - fullW) / 2),
+                y: Math.round(window.innerWidth < 860 ? top + (window.innerHeight - top - fullH - 140) / 2 : top + (window.innerHeight - top - fullH) / 2),
                 scale: 1,
             },
         };
         frame.style.width = `${fullW}px`;
+        lastProgress = -1;
     }
 
     function setScreen(index) {
@@ -71,17 +73,28 @@
         const box = dive.getBoundingClientRect();
         const travel = Math.max(1, box.height - window.innerHeight);
         const p = motion ? clamp(-box.top / travel) : 0;
+        if (p === lastProgress) return;
+        lastProgress = p;
         const t = ease(clamp(p / ZOOM_END));
         const { start, end } = geometry;
-        const x = start.x + (end.x - start.x) * t;
-        const y = start.y + (end.y - start.y) * t;
-        const scale = start.scale + (end.scale - start.scale) * t;
-        const tilt = 6 * (1 - t);
-        frame.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale}) perspective(2400px) rotateX(${tilt}deg)`;
+        if (t >= 0.995) {
+            // Al llegar a tamaño completo se quita transform por completo (left/top enteros):
+            // así Chromium desactiva la textura GPU estirada y renderiza texto y SVG a nitidez nativa.
+            frame.style.left = `${end.x}px`;
+            frame.style.top = `${end.y}px`;
+            frame.style.transform = 'none';
+        } else {
+            const x = Math.round(start.x + (end.x - start.x) * t);
+            const y = Math.round(start.y + (end.y - start.y) * t);
+            const scale = start.scale + (end.scale - start.scale) * t;
+            frame.style.left = '0px';
+            frame.style.top = '0px';
+            frame.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+        }
         if (copy) {
             const fade = clamp(p / 0.14);
             copy.style.opacity = String(1 - fade);
-            copy.style.transform = `translate3d(${-44 * fade}px, 0, 0)`;
+            copy.style.transform = `translate(${Math.round(-44 * fade)}px, 0)`;
             copy.style.visibility = fade >= 1 ? 'hidden' : 'visible';
         }
         dive.classList.toggle('is-inside', t > 0.96);
