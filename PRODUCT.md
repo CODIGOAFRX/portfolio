@@ -28,7 +28,7 @@ de oficio: transiciones atadas al scroll y escenas hechas a mano, sin plantillas
 
 ## Operating Context
 
-- Dos CV descargables: `CV_Pedro_Java.pdf` y `CV_Pedro_Python.pdf`.
+- Dos CV descargables: `CV_Pedro_Java.pdf` y `CV_Pedro_Python.pdf`. Sus fuentes HTML, las versiones en inglés y la carta están en `cv/` (no se publica).
 - Enlaces a GitHub (CODIGOAFRX) y LinkedIn.
 - Zonas privadas en el mismo dominio: `/admin` (panel de candidaturas) y `/horario` (planificador de horario).
 - Despliegue en Vercel (estático + funciones en `api/`) con Workers de Cloudflare para algunas demos.
