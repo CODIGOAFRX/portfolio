@@ -6857,12 +6857,15 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .trilogia.tri-sticky {
-    height: var(--tri-height, 310vh);
+    height: var(--tri-height, 360vh);
 }
 
+/* Escenario a ancho completo (full-bleed) para dar protagonismo casi a pantalla completa */
 .trilogia-stage {
     position: relative;
-    padding: clamp(2.8rem, 5.5vh, 4.2rem) 0 clamp(2.4rem, 4.5vh, 3.6rem);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: clamp(2.4rem, 5vh, 3.6rem) clamp(1.25rem, 3.2vw, 3.25rem);
     overflow: clip;
 }
 
@@ -6873,8 +6876,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: clamp(4.2rem, 7.2vh, 5.2rem) 0 clamp(1.4rem, 3vh, 2.2rem);
+    padding: clamp(1rem, 2.2vh, 1.75rem) clamp(1.25rem, 3.2vw, 3.25rem) clamp(1rem, 2.2vh, 1.65rem);
 }
 
 /* Trama hexagonal geométrica minimalista en el fondo */
@@ -6884,31 +6886,36 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     width: 100%;
     height: 100%;
     color: var(--text-primary);
-    opacity: 0.055;
+    opacity: 0.05;
     pointer-events: none;
-    mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, #000 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 82% at 50% 50%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 50%, #000 35%, transparent 100%);
 }
 
 .trilogia-inner {
     position: relative;
     z-index: 1;
+    width: 100%;
+    max-width: 1640px;
+    margin: 0 auto;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: clamp(1.25rem, 2.8vh, 2.2rem);
+    gap: clamp(0.85rem, 1.8vh, 1.35rem);
     min-height: 0;
 }
 
-/* Cabecera unificadora + HUD de progreso hexagonal */
+/* Cabecera editorial compacta + HUD de progreso hexagonal */
 .trilogia-head {
+    flex: none;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
-    gap: clamp(1.25rem, 3vw, 3rem);
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    align-items: center;
 }
 
 .trilogia-index {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.3rem;
 }
 
 .trilogia-index::before {
@@ -6916,7 +6923,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     display: inline-block;
     width: 7px;
     height: 7px;
-    margin-right: 0.65rem;
+    margin-right: 0.6rem;
     border-radius: 50%;
     background: var(--accent, #e5322d);
     transform: translateY(-1px);
@@ -6926,51 +6933,40 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.75rem 1.25rem;
+    gap: 0.45rem 1.35rem;
 }
 
 .trilogia-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+    font-size: clamp(1.75rem, 2.7vw, 2.5rem);
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1;
     letter-spacing: -0.03em;
     color: var(--text-primary);
 }
 
-.trilogia-chip {
-    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.74rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    padding: 0.22rem 0.6rem;
-    background: var(--bg-color);
-    border: 1px solid #dedcd6;
-}
-
 .trilogia-lead {
-    margin-top: 0.7rem;
-    max-width: 66ch;
-    font-size: clamp(0.93rem, 1.05vw, 1.02rem);
-    line-height: 1.55;
+    margin: 0;
+    max-width: 64ch;
+    font-size: clamp(0.86rem, 0.98vw, 0.96rem);
+    line-height: 1.4;
     color: var(--text-secondary);
 }
 
 /* Indicador de progreso: 01 / 03 + 3 hexágonos conectados */
 .trilogia-hud {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.85rem;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .trilogia-counter {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     letter-spacing: 0.14em;
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .trilogia-counter strong {
@@ -6983,15 +6979,15 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
-    width: min(320px, 100%);
+    gap: 0.85rem;
+    width: 280px;
 }
 
 .trilogia-rail {
     position: absolute;
     left: 16%;
     right: 16%;
-    top: 13px;
+    top: 12px;
     height: 1px;
     background: #d0cec8;
     z-index: 0;
@@ -7013,13 +7009,13 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
     padding: 0;
     border: 0;
     background: transparent;
     color: var(--text-secondary);
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
@@ -7027,8 +7023,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .trilogia-node svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     fill: var(--surface-soft);
     stroke: #9e9c96;
     stroke-width: 1.5;
@@ -7055,34 +7051,40 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     transform: scale(1.1);
 }
 
-/* Carril horizontal de los 3 proyectos */
+/* Carril horizontal: cada proyecto ocupa el 100 % del escenario centrado */
 .trilogia-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
     overflow: clip;
 }
 
 .trilogia-track {
     display: flex;
-    gap: clamp(1.5rem, 2.8vw, 2.5rem);
+    width: 100%;
+    gap: clamp(2rem, 4vw, 4rem);
     will-change: transform;
 }
 
 .trilogia-card {
-    flex: 0 0 min(86%, 1140px);
+    flex: 0 0 100%;
+    width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
+    gap: clamp(1.75rem, 3.2vw, 3.5rem);
     align-items: center;
-    padding: clamp(1.5rem, 2.8vw, 2.6rem);
+    padding: clamp(1.75rem, 3.2vh, 3rem) clamp(1.75rem, 3.4vw, 3.5rem);
     border: 1px solid #d5d3cd;
     background: var(--bg-color);
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
+    min-height: 0;
 }
 
 .tri-copy {
     display: flex;
     flex-direction: column;
-    gap: clamp(0.75rem, 1.5vh, 1.1rem);
+    gap: clamp(0.75rem, 1.5vh, 1.15rem);
     min-width: 0;
 }
 
@@ -7091,25 +7093,29 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: 0.5rem 0.85rem;
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
-.tri-num { color: var(--tri-muted, var(--text-secondary)); }
+.tri-num {
+    color: var(--tri-ink, var(--text-primary));
+    font-weight: 600;
+}
 
 .tri-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.24rem 0.6rem;
+    padding: 0.24rem 0.65rem;
     background: var(--tri-pill-bg, #f4f4f1);
     border: 1px solid var(--tri-line, #d5d3cd);
     color: var(--tri-ink, var(--text-primary));
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .tri-pill i {
@@ -7122,18 +7128,22 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .tri-brand {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 1rem;
 }
 
 .tri-brand img {
-    width: 42px;
-    height: 42px;
+    width: clamp(44px, 3.6vw, 56px);
+    height: clamp(44px, 3.6vw, 56px);
     flex: none;
+}
+
+.tri-brand-text {
+    min-width: 0;
 }
 
 .tri-brand h4 {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-size: clamp(2.15rem, 3.4vw, 3.25rem);
     font-weight: 400;
     line-height: 0.96;
     letter-spacing: -0.03em;
@@ -7144,46 +7154,80 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     color: var(--tri-accent, var(--text-primary));
 }
 
-.tri-sub {
+.tri-role {
+    margin-top: 0.3rem;
     font-family: var(--font-heading);
-    font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+    font-size: clamp(1rem, 1.25vw, 1.22rem);
     font-style: italic;
-    line-height: 1.32;
+    line-height: 1.28;
     color: var(--tri-ink, var(--text-primary));
 }
 
 .tri-desc {
-    font-size: 0.93rem;
-    line-height: 1.58;
+    font-size: clamp(0.9rem, 1vw, 0.98rem);
+    line-height: 1.55;
     color: var(--tri-body, var(--text-secondary));
 }
 
-.tri-desc strong { color: var(--tri-ink, var(--text-primary)); font-weight: 600; }
+.tri-desc strong,
+.tri-points strong { color: var(--tri-ink, var(--text-primary)); font-weight: 600; }
 
-.tri-desc code {
+.tri-desc code,
+.tri-points code {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     font-size: 0.84em;
-    padding: 0.05rem 0.3rem;
+    padding: 0.04rem 0.28rem;
     background: var(--tri-code-bg, #f0f0ec);
     border: 1px solid var(--tri-line, #d5d3cd);
     color: var(--tri-ink, var(--text-primary));
 }
 
+/* Tres claves técnicas legibles a simple vista */
+.tri-points {
+    margin: 0;
+    padding: clamp(0.65rem, 1.2vh, 0.9rem) 0;
+    border-top: 1px solid var(--tri-line, #e2e0da);
+    border-bottom: 1px solid var(--tri-line, #e2e0da);
+    display: grid;
+    gap: clamp(0.45rem, 0.9vh, 0.68rem);
+}
+
+.tri-points > div {
+    display: grid;
+    grid-template-columns: minmax(112px, 146px) minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.tri-points dt {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tri-accent, var(--text-primary));
+}
+
+.tri-points dd {
+    margin: 0;
+    font-size: clamp(0.84rem, 0.92vw, 0.91rem);
+    line-height: 1.45;
+    color: var(--tri-body, var(--text-secondary));
+}
+
 .tri-stats {
     list-style: none;
-    margin: 0.2rem 0 0;
-    padding: 0.85rem 0;
+    margin: 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.85rem;
-    border-top: 1px solid var(--tri-line, #e2e0da);
-    border-bottom: 1px solid var(--tri-line, #e2e0da);
 }
 
 .tri-stats strong {
     display: block;
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-size: clamp(1.35rem, 1.9vw, 1.85rem);
     font-weight: 700;
     line-height: 1;
     color: var(--tri-accent, var(--text-primary));
@@ -7191,16 +7235,16 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 
 .tri-stats span {
     display: block;
-    margin-top: 0.32rem;
+    margin-top: 0.28rem;
     font-size: 0.78rem;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--tri-muted, var(--text-secondary));
 }
 
 .tri-stack {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.74rem;
-    line-height: 1.5;
+    font-size: 0.73rem;
+    line-height: 1.45;
     color: var(--tri-muted, var(--text-secondary));
 }
 
@@ -7208,9 +7252,9 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1.35rem;
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
+    gap: 0.8rem 1.4rem;
+    margin-top: 0.15rem;
+    font-size: 0.91rem;
     font-weight: 600;
 }
 
@@ -7225,7 +7269,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .tri-links a:hover { color: var(--tri-accent, var(--text-primary)); border-bottom-color: var(--tri-accent, currentColor); }
 
 .tri-links .tri-cta {
-    padding: 0.58rem 1.05rem;
+    padding: 0.62rem 1.15rem;
     background: var(--tri-cta-bg, var(--text-primary));
     color: var(--tri-cta-ink, var(--bg-color));
     border: 1px solid var(--tri-cta-bg, var(--text-primary));
@@ -7237,7 +7281,14 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     border-color: var(--tri-cta-bg, var(--text-primary));
 }
 
-/* Ventana de navegador visual dentro de cada tarjeta */
+/* Columna visual grande + pie explicativo */
+.tri-media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
 .tri-visual {
     display: block;
     border: 1px solid var(--tri-frame-line, #2a2c30);
@@ -7254,11 +7305,11 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.58rem 0.95rem;
+    padding: 0.62rem 1rem;
     background: var(--tri-bar-bg, #1b1d21);
     border-bottom: 1px solid var(--tri-frame-line, #2d3036);
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.69rem;
+    font-size: 0.72rem;
     letter-spacing: 0.04em;
     color: #b4b8be;
 }
@@ -7294,32 +7345,38 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     object-position: top left;
 }
 
+.tri-caption {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--tri-muted, var(--text-secondary));
+}
+
 /* Identidad encapsulada de cada proyecto (01 BookAF, 02 SagaAF, 03 PayAF) */
 .trilogia-card--bookaf {
-    --tri-ink: #1e1e1e;
-    --tri-body: #2d3332;
-    --tri-muted: #424d4c;
-    --tri-accent: #00695f;
-    --tri-line: #8fa09f;
-    --tri-line-strong: #1e1e1e;
+    --tri-ink: #1a1d1d;
+    --tri-body: #252c2b;
+    --tri-muted: #394443;
+    --tri-accent: #005f56;
+    --tri-line: #889b9a;
+    --tri-line-strong: #1a1d1d;
     --tri-pill-bg: #fefefe;
     --tri-code-bg: #fefefe;
     --tri-dot: #0aa99b;
-    --tri-cta-bg: #1e1e1e;
+    --tri-cta-bg: #1a1d1d;
     --tri-cta-ink: #fefefe;
     --tri-bar-bg: #282a29;
-    --tri-frame-line: #1e1e1e;
+    --tri-frame-line: #1a1d1d;
     background: #abbab9;
     border-color: #6a7c7b;
 }
 
 .trilogia-card--bookaf .tri-bar strong { color: #0aa99b; }
-.trilogia-card--bookaf .tri-brand img { border: 1px solid #1e1e1e; }
+.trilogia-card--bookaf .tri-brand img { border: 1px solid #1a1d1d; }
 
 .trilogia-card--sagaaf {
     --tri-ink: #eff0f1;
-    --tri-body: #b8bcc2;
-    --tri-muted: #91969d;
+    --tri-body: #c1c5cb;
+    --tri-muted: #979ca3;
     --tri-accent: #ff6e48;
     --tri-line: #2e3136;
     --tri-line-strong: #555961;
@@ -7336,8 +7393,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 
 .trilogia-card--payaf {
     --tri-ink: #f2eee3;
-    --tri-body: #c4c8cc;
-    --tri-muted: #9aa0a6;
+    --tri-body: #c9cdd1;
+    --tri-muted: #9ea4aa;
     --tri-accent: #f5c400;
     --tri-line: #2f343c;
     --tri-line-strong: #565d68;
@@ -7353,26 +7410,36 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     box-shadow: inset 0 3px 0 #f5c400;
 }
 
-/* Escritorio compacto de baja altura */
-@media (max-height: 760px) and (min-width: 901px) {
-    .trilogia.tri-sticky .trilogia-stage { padding-top: 3.6rem; padding-bottom: 1rem; }
+/* Escritorio compacto de baja altura (ej. portátiles 1280x720) */
+@media (max-height: 780px) and (min-width: 901px) {
+    .trilogia.tri-sticky .trilogia-stage { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .trilogia-inner { gap: 0.65rem; }
     .trilogia-lead { display: none; }
-    .trilogia-card { padding: 1.35rem 1.8rem; }
-    .tri-stats { padding: 0.6rem 0; }
+    .trilogia-card { padding: 1.25rem 2rem; gap: 2rem; }
+    .tri-copy { gap: 0.55rem; }
+    .tri-brand h4 { font-size: clamp(1.85rem, 2.8vw, 2.5rem); }
+    .tri-role { font-size: 0.96rem; }
+    .tri-desc { font-size: 0.85rem; line-height: 1.45; }
+    .tri-points { padding: 0.5rem 0; gap: 0.35rem; }
+    .tri-points dd { font-size: 0.8rem; line-height: 1.38; }
+    .tri-stats strong { font-size: 1.3rem; }
+    .tri-caption { font-size: 0.76rem; }
 }
 
 /* Tablet y móvil (<= 900px): carrusel horizontal nativo con swipe (scroll-snap) sin scroll-jacking */
 @media (max-width: 900px) {
     .trilogia.tri-sticky { height: auto !important; }
-    .trilogia.tri-sticky .trilogia-stage {
+    .trilogia.tri-sticky .trilogia-stage,
+    .trilogia-stage {
         position: static;
         height: auto;
-        padding: 2.6rem 0 2.4rem;
+        padding: 2.5rem 1.25rem 2.25rem;
     }
-    .trilogia-head { grid-template-columns: 1fr; align-items: start; gap: 1.25rem; }
-    .trilogia-hud { align-items: flex-start; width: 100%; }
+    .trilogia-head { grid-template-columns: 1fr; align-items: start; gap: 1.15rem; }
+    .trilogia-hud { flex-direction: column; align-items: flex-start; gap: 0.7rem; width: 100%; }
     .trilogia-nodes { width: 100%; max-width: 340px; }
     .trilogia-viewport {
+        display: block;
         overflow-x: auto;
         overflow-y: visible;
         scroll-snap-type: x mandatory;
@@ -7381,21 +7448,25 @@ html.has-intro .hero.cue-hidden .scroll-cue {
         padding-bottom: 0.6rem;
     }
     .trilogia-track {
+        width: max-content;
+        min-width: 100%;
         transform: none !important;
         gap: 1rem;
     }
     .trilogia-card {
-        flex: 0 0 90%;
+        flex: 0 0 calc(100vw - 3.6rem);
+        width: calc(100vw - 3.6rem);
         grid-template-columns: 1fr;
         scroll-snap-align: start;
         padding: 1.35rem 1.2rem;
         gap: 1.35rem;
     }
-    .tri-visual { order: -1; }
+    .tri-media { order: -1; }
+    .tri-points > div { grid-template-columns: 1fr; gap: 0.15rem; }
 }
 
 @media (max-width: 520px) {
-    .trilogia-card { flex: 0 0 94%; }
+    .trilogia-card { flex: 0 0 calc(100vw - 3rem); width: calc(100vw - 3rem); }
     .tri-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
     .tri-stats strong { font-size: 1.2rem; }
     .tri-stats span { font-size: 0.72rem; }
@@ -7405,6 +7476,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 @media (prefers-reduced-motion: reduce) {
     .trilogia.tri-sticky { height: auto !important; }
     .trilogia.tri-sticky .trilogia-stage { position: static; height: auto; }
-    .trilogia-track { flex-direction: column; transform: none !important; }
+    .trilogia-track { flex-direction: column; transform: none !important; gap: 2rem; }
     .trilogia-card { flex: 1 1 auto; }
 }

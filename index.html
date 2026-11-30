@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261130-trilogia">
+    <link rel="stylesheet" href="styles.css?v=20261130-trilogia2">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -386,12 +386,11 @@
                                 <div class="trilogia-inner">
                                     <header class="trilogia-head">
                                         <div class="trilogia-head-copy">
-                                            <p class="case-index trilogia-index">Serie destacada / Arquitectura Hexagonal</p>
+                                            <p class="case-index trilogia-index">Serie destacada / Arquitectura Hexagonal en Java 21</p>
                                             <div class="trilogia-title-line">
                                                 <h3 id="trilogia-title" class="trilogia-title">La Trilogía AF</h3>
-                                                <span class="trilogia-chip">Java 21 · Spring Boot 4 · Dominio puro</span>
+                                                <p class="trilogia-lead">Tres motores de negocio críticos con dominio puro sin frameworks, puertos intercambiables y trazabilidad en vivo.</p>
                                             </div>
-                                            <p class="trilogia-lead">Tres motores de negocio críticos construidos bajo la misma disciplina: cero dependencias de framework en el dominio, puertos intercambiables, ArchUnit, jqwik y trazabilidad en vivo por SSE.</p>
                                         </div>
 
                                         <div class="trilogia-hud" aria-label="Progreso en la Trilogía AF">
@@ -422,98 +421,155 @@
                                             <article id="bookaf" class="trilogia-card trilogia-card--bookaf" data-tri-card="0" aria-labelledby="bookaf-title">
                                                 <div class="tri-copy">
                                                     <div class="tri-top">
-                                                        <span class="tri-num">01 / Motor de órdenes</span>
-                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · Δ 0,00</span>
+                                                        <span class="tri-num">01 / 03 · Motor de negociación bursátil (Trading Engine)</span>
+                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · ΣD − ΣC = 0,00</span>
                                                     </div>
                                                     <div class="tri-brand">
-                                                        <img src="/media/bookaf/favicon.svg" alt="" width="44" height="44">
-                                                        <h4 id="bookaf-title">Book<span>AF</span></h4>
+                                                        <img src="/media/bookaf/favicon.svg" alt="" width="54" height="54">
+                                                        <div class="tri-brand-text">
+                                                            <h4 id="bookaf-title">Book<span>AF</span></h4>
+                                                            <p class="tri-role">Bolsa de valores simulada con libro de órdenes y contabilidad criptográfica</p>
+                                                        </div>
                                                     </div>
-                                                    <p class="tri-sub">Cada orden pasa el riesgo, casa en el libro y deja un asiento que siempre cuadra.</p>
-                                                    <p class="tri-desc">Prioridad precio-tiempo (<code>LIMIT</code>, <code>MARKET</code>, <code>IOC</code>, <code>FOK</code>), control <em>fat-finger</em> (±5 %), <em>circuit breaker</em> LULD (±10 % / 15 s) y contabilidad de doble partida encadenada con <strong>SHA-256</strong>. Cada petición perfora sus puertos en vivo.</p>
+                                                    <p class="tri-desc">Recibe órdenes de compra y venta, valida el riesgo antes de operar, las casa al mejor precio disponible y registra cada movimiento en un libro contable de doble partida que nunca descuadra.</p>
+                                                    <dl class="tri-points">
+                                                        <div>
+                                                            <dt>Casación en vivo</dt>
+                                                            <dd>Prioridad precio-tiempo con órdenes <code>LIMIT</code>, <code>MARKET</code>, <code>IOC</code> y <code>FOK</code> junto a <em>market makers</em> activos en <code>BKAF</code>, <code>NOVA</code> y <code>ORBX</code>.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>Escudo de riesgo</dt>
+                                                            <dd>Control <em>fat-finger</em> (±5 %), prevención de autocruce, idempotencia y <em>circuit breaker</em> LULD (±10 % / 15 s) con botón <strong>Flash Crash −12 %</strong>.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>Contabilidad verificable</dt>
+                                                            <dd>Asientos de doble partida encadenados con <strong>SHA-256</strong> en PostgreSQL y trazabilidad en tiempo real por cada puerto del hexágono.</dd>
+                                                        </div>
+                                                    </dl>
                                                     <ul class="tri-stats" aria-label="Cifras de BookAF">
                                                         <li><strong>11</strong><span>módulos Maven</span></li>
                                                         <li><strong>305</strong><span>tests + jqwik</span></li>
                                                         <li><strong>0</strong><span>deps en dominio</span></li>
                                                     </ul>
-                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · ArchUnit · jqwik · SSE · WebSocket</p>
+                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · ArchUnit · jqwik · SSE · WebSocket · Cloudflare Containers</p>
                                                     <div class="tri-links">
-                                                        <a class="tri-cta" href="/proyecto/bookaf/">Probar la demo</a>
-                                                        <a href="/proyecto/caso-bookaf/" target="_blank" rel="noopener noreferrer">Cómo funciona</a>
-                                                        <a href="https://github.com/CODIGOAFRX/bookaf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                                        <a class="tri-cta" href="/proyecto/bookaf/">Probar la demo en vivo</a>
+                                                        <a href="/proyecto/caso-bookaf/" target="_blank" rel="noopener noreferrer">Cómo funciona · Guía</a>
+                                                        <a href="https://github.com/CODIGOAFRX/bookaf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
                                                     </div>
                                                 </div>
-                                                <a class="tri-visual" href="/proyecto/bookaf/" aria-label="Probar la demo en vivo de BookAF">
-                                                    <span class="tri-bar"><span>pedrogomez.dev/proyecto/bookaf</span><strong>Demo en vivo</strong></span>
-                                                    <span class="tri-screen">
-                                                        <img src="/media/bookaf/panel-casado.svg" width="1440" height="900" decoding="async" alt="BookAF: ficha de orden MARKET barriendo tres niveles de BKAF y lámina hexagonal FIG. 1 con la tarjeta perforada teal">
-                                                    </span>
-                                                </a>
+                                                <div class="tri-media">
+                                                    <a class="tri-visual" href="/proyecto/bookaf/" aria-label="Probar la demo en vivo de BookAF">
+                                                        <span class="tri-bar"><span>pedrogomez.dev/proyecto/bookaf</span><strong>Demo en vivo</strong></span>
+                                                        <span class="tri-screen">
+                                                            <img src="/media/bookaf/panel-casado.svg" width="1440" height="900" decoding="async" alt="BookAF: ficha de orden MARKET barriendo tres niveles de BKAF y lámina hexagonal FIG. 1 con la tarjeta perforada teal">
+                                                        </span>
+                                                    </a>
+                                                    <p class="tri-caption">Orden MARKET barriendo tres niveles de BKAF mientras la lámina hexagonal perfora en tiempo real los puertos que toca la petición.</p>
+                                                </div>
                                             </article>
 
                                             <!-- 02 · SagaAF -->
                                             <article id="sagaaf" class="trilogia-card trilogia-card--sagaaf" data-tri-card="1" aria-labelledby="sagaaf-title">
                                                 <div class="tri-copy">
                                                     <div class="tri-top">
-                                                        <span class="tri-num">02 / Orquestador de sagas</span>
-                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · COMPENSACIÓN</span>
+                                                        <span class="tri-num">02 / 03 · Orquestador de transacciones distribuidas (Patrón Saga)</span>
+                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · COMPENSACIÓN INVERSA</span>
                                                     </div>
                                                     <div class="tri-brand">
-                                                        <img src="/media/sagaaf/favicon.svg" alt="" width="44" height="44">
-                                                        <h4 id="sagaaf-title">Saga<span>AF</span></h4>
+                                                        <img src="/media/sagaaf/favicon.svg" alt="" width="54" height="54">
+                                                        <div class="tri-brand-text">
+                                                            <h4 id="sagaaf-title">Saga<span>AF</span></h4>
+                                                            <p class="tri-role">Coordinador de microservicios que deshace automáticamente lo hecho cuando algo falla</p>
+                                                        </div>
                                                     </div>
-                                                    <p class="tri-sub">Coordina microservicios distribuidos y, cuando algo falla, deshace lo hecho en orden inverso.</p>
-                                                    <p class="tri-desc">Cinco servicios simulados de reserva corporativa (vuelo, hotel, pago, póliza asíncrona con webhook HMAC y notificación), reintentos con <em>backoff</em> exponencial, timeouts deterministas, <strong>Dead-Letter Queue</strong> con <em>replay</em> y cadena auditable <strong>SHA-256</strong>.</p>
+                                                    <p class="tri-desc">En microservicios no existe un rollback único de base de datos. SagaAF coordina una reserva corporativa en cinco pasos y, si uno falla al final, ejecuta las compensaciones en orden inverso para no dejar cobros ni reservas colgadas.</p>
+                                                    <dl class="tri-points">
+                                                        <div>
+                                                            <dt>5 servicios coordinados</dt>
+                                                            <dd>Vuelo, hotel, pasarela de pago, póliza asíncrona con webhook firmado <strong>HMAC-SHA256</strong> y notificación final.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>Resiliencia determinista</dt>
+                                                            <dd>Reintentos con <em>backoff</em> exponencial, <em>timeouts</em> configurables y rollback automático inverso paso a paso.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>DLQ y auditoría SHA-256</dt>
+                                                            <dd>Si una compensación falla pasa a la <strong>Dead-Letter Queue</strong> con <em>replay</em> manual y cada transición queda sellada criptográficamente.</dd>
+                                                        </div>
+                                                    </dl>
                                                     <ul class="tri-stats" aria-label="Cifras de SagaAF">
                                                         <li><strong>11</strong><span>módulos Maven</span></li>
                                                         <li><strong>360</strong><span>tests + jqwik</span></li>
-                                                        <li><strong>5</strong><span>servicios + DLQ</span></li>
+                                                        <li><strong>5</strong><span>microservicios + DLQ</span></li>
                                                     </ul>
-                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · HMAC-SHA256 · SSE</p>
+                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · HMAC-SHA256 · SSE · Cloudflare Containers</p>
                                                     <div class="tri-links">
-                                                        <a class="tri-cta" href="/proyecto/sagaaf/">Probar la demo</a>
-                                                        <a href="https://github.com/CODIGOAFRX/sagaaf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                                        <a class="tri-cta" href="/proyecto/sagaaf/">Probar la demo en vivo</a>
+                                                        <a href="https://github.com/CODIGOAFRX/sagaaf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
                                                     </div>
                                                 </div>
-                                                <a class="tri-visual" href="/proyecto/sagaaf/" aria-label="Probar la demo en vivo de SagaAF">
-                                                    <span class="tri-bar"><span>pedrogomez.dev/proyecto/sagaaf</span><strong>Demo en vivo</strong></span>
-                                                    <span class="tri-screen">
-                                                        <img src="/media/sagaaf/panel-compensacion.webp" width="1440" height="900" decoding="async" alt="SagaAF: pipeline de cinco microservicios compensando en orden inverso tras un fallo en póliza, con el hexágono en vivo y la cadena SHA-256 íntegra">
-                                                    </span>
-                                                </a>
+                                                <div class="tri-media">
+                                                    <a class="tri-visual" href="/proyecto/sagaaf/" aria-label="Probar la demo en vivo de SagaAF">
+                                                        <span class="tri-bar"><span>pedrogomez.dev/proyecto/sagaaf</span><strong>Demo en vivo</strong></span>
+                                                        <span class="tri-screen">
+                                                            <img src="/media/sagaaf/panel-compensacion.webp" width="1440" height="900" decoding="async" alt="SagaAF: pipeline de cinco microservicios compensando en orden inverso tras un fallo en póliza, con el hexágono en vivo y la cadena SHA-256 íntegra">
+                                                        </span>
+                                                    </a>
+                                                    <p class="tri-caption">Fallo definitivo en la póliza de viaje: el orquestador reembolsa el pago y cancela hotel y vuelo en orden inverso con cadena SHA-256 íntegra.</p>
+                                                </div>
                                             </article>
 
                                             <!-- 03 · PayAF (broche visual de la trilogía) -->
                                             <article id="payaf" class="trilogia-card trilogia-card--payaf" data-tri-card="2" aria-labelledby="payaf-title">
                                                 <div class="tri-copy">
                                                     <div class="tri-top">
-                                                        <span class="tri-num">03 / Enrutador de pagos</span>
-                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · POSTGRES</span>
+                                                        <span class="tri-num">03 / 03 · Enrutador de pagos multi-pasarela (Payment Router)</span>
+                                                        <span class="tri-pill"><i aria-hidden="true"></i>EN VIVO · FAILOVER AUTOMÁTICO</span>
                                                     </div>
                                                     <div class="tri-brand">
-                                                        <img src="/media/payaf/favicon.svg" alt="" width="44" height="44">
-                                                        <h4 id="payaf-title">Pay<span>AF</span></h4>
+                                                        <img src="/media/payaf/favicon.svg" alt="" width="54" height="54">
+                                                        <div class="tri-brand-text">
+                                                            <h4 id="payaf-title">Pay<span>AF</span></h4>
+                                                            <p class="tri-role">Pasarela inteligente que elige el proveedor más barato y conmuta si uno cae</p>
+                                                        </div>
                                                     </div>
-                                                    <p class="tri-sub">Un pago entra por un puerto, elige la pasarela más barata y sobrevive si una se cae.</p>
-                                                    <p class="tri-desc">Enrutado multi-PSP por comisión, divisa y país (Redsys, Adyen, Stripe y Mock en su idioma nativo), <em>failover</em> automático ante <code>HTTP 503</code>, <em>circuit breaker</em> en tres estados, idempotencia, outbox transaccional y webhooks firmados <strong>HMAC-SHA256</strong>.</p>
+                                                    <p class="tri-desc">Depender de una sola pasarela significa perder ventas ante cualquier caída. PayAF evalúa comisión, divisa y país para enrutar cada pago y, si el proveedor responde con error <code>503</code>, salta automáticamente al siguiente sin duplicar el cobro.</p>
+                                                    <dl class="tri-points">
+                                                        <div>
+                                                            <dt>4 adaptadores nativos</dt>
+                                                            <dd>Habla el idioma propio de <strong>Redsys</strong>, <strong>Adyen</strong>, <strong>Stripe</strong> y Mock tras un único puerto de dominio desacoplado.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>Failover y circuit breaker</dt>
+                                                            <dd>Circuito en tres estados (<code>CLOSED</code>, <code>OPEN</code>, <code>HALF-OPEN</code>), idempotencia estricta y <em>outbox</em> transaccional en PostgreSQL.</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt>Hexágono observable</dt>
+                                                            <dd>Puedes tumbar cualquier pasarela en vivo y ver cómo el pago conmuta de Redsys a Adyen con webhooks firmados <strong>HMAC-SHA256</strong>.</dd>
+                                                        </div>
+                                                    </dl>
                                                     <ul class="tri-stats" aria-label="Cifras de PayAF">
                                                         <li><strong>10</strong><span>módulos Maven</span></li>
                                                         <li><strong>488</strong><span>tests + jqwik</span></li>
                                                         <li><strong>4</strong><span>pasarelas nativas</span></li>
                                                     </ul>
-                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · picocli · SSE</p>
+                                                    <p class="tri-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · picocli · SSE · Cloudflare Containers</p>
                                                     <div class="tri-links">
-                                                        <a class="tri-cta" href="/proyecto/PayAF/">Probar la demo</a>
-                                                        <a href="/proyecto/payaf-caso/">Cómo funciona</a>
-                                                        <a href="https://github.com/CODIGOAFRX/PayAF" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                                        <a class="tri-cta" href="/proyecto/PayAF/">Probar la demo en vivo</a>
+                                                        <a href="/proyecto/payaf-caso/">Cómo funciona · Guía</a>
+                                                        <a href="https://github.com/CODIGOAFRX/PayAF" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
                                                     </div>
                                                 </div>
-                                                <a class="tri-visual" href="/proyecto/PayAF/" aria-label="Probar la demo en vivo de PayAF">
-                                                    <span class="tri-bar"><span>pedrogomez.dev/proyecto/PayAF</span><strong>Demo en vivo</strong></span>
-                                                    <span class="tri-screen">
-                                                        <img src="/media/payaf/panel-failover.webp" width="1920" height="1200" decoding="async" alt="PayAF durante un failover en vivo: Redsys cae con HTTP 503 y el pago salta automáticamente a Adyen iluminando la ruta en el hexágono">
-                                                    </span>
-                                                </a>
+                                                <div class="tri-media">
+                                                    <a class="tri-visual" href="/proyecto/PayAF/" aria-label="Probar la demo en vivo de PayAF">
+                                                        <span class="tri-bar"><span>pedrogomez.dev/proyecto/PayAF</span><strong>Demo en vivo</strong></span>
+                                                        <span class="tri-screen">
+                                                            <img src="/media/payaf/panel-failover.webp" width="1920" height="1200" decoding="async" alt="PayAF durante un failover en vivo: Redsys cae con HTTP 503 y el pago salta automáticamente a Adyen iluminando la ruta en el hexágono">
+                                                        </span>
+                                                    </a>
+                                                    <p class="tri-caption">Redsys cae con HTTP 503: el enrutador salta automáticamente a Adyen y traza cada salto dentro del hexágono en tiempo real.</p>
+                                                </div>
                                             </article>
                                         </div>
                                     </div>
@@ -1378,7 +1434,7 @@
 
     <script src="script.js?v=20261130-afrwidgets"></script>
     <script src="net.js?v=20261111-quieta" defer></script>
-    <script src="scenes.js?v=20261130-trilogia" defer></script>
+    <script src="scenes.js?v=20261130-trilogia2" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
     <script src="intro.js?v=20261020-corte" defer></script>
     <script src="malla.js?v=20261115-malla" defer></script>

@@ -11,6 +11,7 @@
     const trilogia = document.querySelector('[data-trilogia]');
     let setTriProgress = null;
     let jumpToTriCard = null;
+    let syncTriHash = null;
     if (trilogia) {
         const viewport = trilogia.querySelector('[data-tri-viewport]');
         const cards = [...trilogia.querySelectorAll('[data-tri-card]')];
@@ -82,15 +83,17 @@
             e.stopImmediatePropagation();
             jumpToTriCard(idx, true);
         }, true);
-        const syncHash = () => {
+        syncTriHash = () => {
             const idx = HASH_MAP[window.location.hash];
             if (idx !== undefined) requestAnimationFrame(() => jumpToTriCard(idx, false));
         };
-        window.addEventListener('hashchange', syncHash);
-        if (HASH_MAP[window.location.hash] !== undefined) window.addEventListener('load', syncHash, { once: true });
+        window.addEventListener('hashchange', syncTriHash);
     }
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (syncTriHash) window.addEventListener('load', syncTriHash, { once: true });
+        return;
+    }
 
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const mix = (a, b, t) => a + (b - a) * t;
@@ -846,17 +849,28 @@
                 return;
             }
             maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-            // Recorrido vertical proporcional al ancho real del carril para un avance fluido y controlado
-            const height = Math.round(window.innerHeight + maxShift * 1.15);
+            // Recorrido vertical equilibrado para deslizar las 3 fichas a pantalla completa sin fatiga
+            const height = Math.round(window.innerHeight + Math.max(2400, maxShift * 0.95));
             section.style.setProperty('--tri-height', `${height}px`);
             current = -1;
             drawnAt = -2;
         };
 
+        // Mesetas breves en cada proyecto (01 BookAF, 02 SagaAF, 03 PayAF) para leer sin derivas y
+        // garantizar que PayAF termine centrado al 100 % con SagaAF fuera de pantalla.
+        const mapTrackProgress = (p) => {
+            if (p <= 0.08) return 0;
+            if (p < 0.43) return 0.5 * smooth(0.08, 0.43, p);
+            if (p <= 0.57) return 0.5;
+            if (p < 0.92) return 0.5 + 0.5 * smooth(0.57, 0.92, p);
+            return 1;
+        };
+
         const draw = (p) => {
-            const x = Math.round(p * maxShift);
+            const t = mapTrackProgress(p);
+            const x = Math.round(t * maxShift);
             track.style.transform = x > 0 ? `translate3d(${-x}px, 0, 0)` : 'none';
-            setTriProgress(p);
+            setTriProgress(t);
         };
 
         const update = () => {
@@ -918,6 +932,10 @@
         remeasure();
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
-    window.addEventListener('load', remeasure);
+    window.addEventListener('load', () => {
+        remeasure();
+        run();
+        if (syncTriHash) requestAnimationFrame(() => { run(); syncTriHash(); });
+    });
     wake();
 })();
