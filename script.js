@@ -204,6 +204,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectsContainer = document.getElementById('github-projects');
     const projects = [
         {
+            name: 'AFRWIDGETS',
+            status: 'Escritorio nativo · Windows 10 y 11',
+            description: 'Trece widgets de escritorio nativos para Windows con seis estéticas distintas, sin Electron ni WebView.',
+            goal: 'Tener widgets de reloj, tiempo, calendario, música, sistema, red y foco siempre visibles en el escritorio con un consumo mínimo de memoria y procesador.',
+            tech: 'Rust, Win32, Direct2D, DirectWrite, WinRT, DPAPI, OAuth 2.0 con PKCE, Inno Setup y Cloudflare Workers.',
+            features: '13 widgets en tres tamaños (S, M y L), seis estéticas (Suizo, Noche, Instrumento, Aire, Grotesca y Grotesca negra), 13 colores de acento, imantado a rejilla de 8 px, bandeja del sistema e integración con Google Calendar en solo lectura.',
+            result: 'Con los 13 widgets abiertos a la vez consume 6,1 MB de RAM y 0,17 % de CPU; el ejecutable pesa 976 KB (con tipografías incrustadas) y el instalador 2,3 MB.',
+            href: '/proyecto/afrwidgets/',
+            linkLabel: 'Ver AFRWIDGETS',
+            codeHref: 'https://github.com/CODIGOAFRX/AFRWIDGETS'
+        },
+        {
             name: 'Tune?',
             status: 'Herramienta de audio · Primera versión',
             description: 'Analizador de tonalidad y tempo para beats y canciones que funciona en el navegador.',
