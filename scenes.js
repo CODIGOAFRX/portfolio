@@ -7,157 +7,87 @@
 //  - Tecnologías: amanece en el globo de la página y cada categoría es una órbita.
 // Sin JS o con movimiento reducido todo queda como una página normal.
 (() => {
-    // PayAF · interacción por clic en los pasos del diagrama hexagonal (funciona también con movimiento reducido)
-    const PAYAF_META = [
-        { board: '01 / 05 · ENTRADA E IDEMPOTENCIA', state: 'REST / CLAIM', redsys: 'CLOSED', adyen: 'CLOSED', trace: 'REST > AuthorizePaymentUseCase > IdempotencyStore.claim · OK' },
-        { board: '02 / 05 · EL DOMINIO DECIDE LA RUTA', state: 'REDSYS 1,20 %', redsys: '1º · 1,20%', adyen: '2º · 2,50%', trace: 'RoutingPolicy.select(100 EUR, ES) > [Redsys, Adyen, Stripe, Mock]' },
-        { board: '03 / 05 · AVERÍA 503 Y FAILOVER', state: '503 / ADYEN OK', redsys: 'HTTP 503', adyen: 'APPROVED', trace: 'PaymentGateway.authorize(Redsys) HTTP_503 > failover > Adyen APPROVED' },
-        { board: '04 / 05 · CIRCUIT BREAKER ABIERTO', state: 'REDSYS OPEN 15S', redsys: 'OPEN 15S', adyen: 'ACTIVA', trace: 'CircuitBreaker(Redsys) = OPEN · tráfico desviado directo a Adyen' },
-        { board: '05 / 05 · OUTBOX, SSE Y WEBHOOK HMAC', state: 'AUTHORIZED · SSE', redsys: 'OPEN 15S', adyen: 'HMAC OK', trace: 'PostgreSQL + Outbox > SSE autorizado · Webhook Adyen HMAC-SHA256 OK' },
-    ];
-    const payafFlow = document.querySelector('[data-payaf-flow]');
-    let setPayafStep = null;
-    if (payafFlow) {
-        const stepEls = [...payafFlow.querySelectorAll('[data-payaf-step]')];
-        const boardEl = payafFlow.querySelector('[data-payaf-board]');
-        const stateEl = payafFlow.querySelector('[data-payaf-state]');
-        const traceEl = payafFlow.querySelector('[data-payaf-trace]');
-        const badgeRedsys = payafFlow.querySelector('[data-badge-redsys]');
-        const badgeAdyen = payafFlow.querySelector('[data-badge-adyen]');
-        let currentStep = -1;
-        setPayafStep = (idx) => {
-            const clamped = Math.max(0, Math.min(PAYAF_META.length - 1, idx));
-            if (clamped === currentStep) return;
-            currentStep = clamped;
-            payafFlow.dataset.step = String(clamped);
-            const meta = PAYAF_META[clamped];
-            if (boardEl) boardEl.textContent = meta.board;
-            if (stateEl) stateEl.textContent = meta.state;
-            if (traceEl) traceEl.textContent = meta.trace;
-            if (badgeRedsys) badgeRedsys.textContent = meta.redsys;
-            if (badgeAdyen) badgeAdyen.textContent = meta.adyen;
-            stepEls.forEach((li, i) => {
-                const on = i === clamped;
-                li.classList.toggle('is-active', on);
-                const btn = li.querySelector('button');
-                if (btn) btn.setAttribute('aria-pressed', String(on));
-            });
-        };
-        setPayafStep(0);
-        stepEls.forEach((li, i) => {
-            const btn = li.querySelector('button');
-            if (btn) btn.addEventListener('click', () => setPayafStep(i));
-        });
-    }
+    // La Trilogía AF · estado de progreso (nodos hexagonales, swipe móvil y saltos por clic/hash)
+    const trilogia = document.querySelector('[data-trilogia]');
+    let setTriProgress = null;
+    let jumpToTriCard = null;
+    if (trilogia) {
+        const viewport = trilogia.querySelector('[data-tri-viewport]');
+        const cards = [...trilogia.querySelectorAll('[data-tri-card]')];
+        const nodes = [...trilogia.querySelectorAll('[data-tri-go]')];
+        const numEl = trilogia.querySelector('[data-tri-num]');
+        let activeIdx = -1;
 
-    // BookAF · interacción por clic en los pasos de El Corro (funciona también con movimiento reducido)
-    const BOOKAF_META = [
-        {
-            board: '01 / 05 · ENTRADA E IDEMPOTENCIA',
-            state: 'REST / CLAIM',
-            dom: '0 dependencias',
-            trace: 'REST > SubmitOrderUseCase > IdempotencyStore.claim · HTTP 201 / Replay 200',
-            stamps: [
-                { v: 'REST', s: 'on' },
-                { v: 'SubmitOrder', s: 'on' },
-                { v: 'en espera', s: 'off' },
-                { v: 'Idempotency', s: 'on' },
-                { v: 'Store · OK', s: 'on' },
-            ],
-        },
-        {
-            board: '02 / 05 · RIESGO PRE-TRADE Y FAT-FINGER',
-            state: '422 · FAT_FINGER',
-            dom: 'FAT_FINGER',
-            trace: 'PreTradeRiskPolicy > desviacion +19,9 % (> 5 %) > HTTP 422 ProblemDetail FAT_FINGER',
-            stamps: [
-                { v: 'REST', s: 'err' },
-                { v: 'SubmitOrder', s: 'err' },
-                { v: 'FAT_FINGER', s: 'err' },
-                { v: 'Accounts', s: 'on' },
-                { v: 'sin escribir', s: 'off' },
-            ],
-        },
-        {
-            board: '03 / 05 · CASACIÓN PRECIO-TIEMPO Y LULD',
-            state: 'HALTED · ±10 %',
-            dom: 'LULD ±10 %',
-            trace: 'OrderBook.match(FIFO) > VolatilityCircuitBreaker(±10 % / 30 s) > 409 MARKET_HALTED',
-            stamps: [
-                { v: 'REST / CAOS', s: 'on' },
-                { v: 'ManageChaos', s: 'on' },
-                { v: 'LULD 15 s', s: 'on' },
-                { v: 'OrderBook', s: 'on' },
-                { v: 'HALTED', s: 'on' },
-            ],
-        },
-        {
-            board: '04 / 05 · DOBLE PARTIDA Y HASH SHA-256',
-            state: 'Δ = 0,00 · OK',
-            dom: 'ΣD − ΣC = 0',
-            trace: 'DoubleEntryLedger > ΣDebito - ΣCredito = 0,00 EUR · prevHash > hash SHA-256',
-            stamps: [
-                { v: 'REST', s: 'on' },
-                { v: 'SubmitOrder', s: 'on' },
-                { v: 'DoubleEntry', s: 'on' },
-                { v: 'LedgerRepo', s: 'on' },
-                { v: 'SHA-256 OK', s: 'on' },
-            ],
-        },
-        {
-            board: '05 / 05 · OUTBOX, SSE Y TRAZADO EN VIVO',
-            state: 'SSE · PORT.TOUCHED',
-            dom: 'commit OK',
-            trace: 'TransactionRunner.commit > OutboxRelay > SSE port.touched + trace.completed',
-            stamps: [
-                { v: 'REST / WS', s: 'on' },
-                { v: 'SubmitOrder', s: 'on' },
-                { v: 'Commit OK', s: 'on' },
-                { v: 'EventPublisher', s: 'on' },
-                { v: 'Outbox / SSE', s: 'on' },
-            ],
-        },
-    ];
-    const bookafFlow = document.querySelector('[data-bookaf-flow]');
-    let setBookafStep = null;
-    if (bookafFlow) {
-        const stepEls = [...bookafFlow.querySelectorAll('[data-bookaf-step]')];
-        const boardEl = bookafFlow.querySelector('[data-bookaf-board]');
-        const stateEl = bookafFlow.querySelector('[data-bookaf-state]');
-        const domEl = bookafFlow.querySelector('[data-bookaf-dom]');
-        const traceEl = bookafFlow.querySelector('[data-bookaf-trace]');
-        const stampEls = [...bookafFlow.querySelectorAll('[data-bk-st]')];
-        let currentStep = -1;
-        setBookafStep = (idx) => {
-            const clamped = Math.max(0, Math.min(BOOKAF_META.length - 1, idx));
-            if (clamped === currentStep) return;
-            currentStep = clamped;
-            bookafFlow.dataset.step = String(clamped);
-            const meta = BOOKAF_META[clamped];
-            if (boardEl) boardEl.textContent = meta.board;
-            if (stateEl) stateEl.textContent = meta.state;
-            if (domEl) domEl.textContent = meta.dom;
-            if (traceEl) traceEl.textContent = meta.trace;
-            stampEls.forEach((el, i) => {
-                const st = meta.stamps[i];
-                if (!st) return;
-                el.classList.toggle('is-on', st.s === 'on');
-                el.classList.toggle('is-err', st.s === 'err');
-                const valEl = el.querySelector(`[data-bk-st-v="${i}"]`);
-                if (valEl) valEl.textContent = st.v;
-            });
-            stepEls.forEach((li, i) => {
-                const on = i === clamped;
-                li.classList.toggle('is-active', on);
-                const btn = li.querySelector('button');
-                if (btn) btn.setAttribute('aria-pressed', String(on));
+        setTriProgress = (p) => {
+            const clamped = Math.min(1, Math.max(0, p));
+            trilogia.style.setProperty('--tri-p', clamped.toFixed(4));
+            const idx = Math.min(cards.length - 1, Math.round(clamped * (cards.length - 1)));
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
+            nodes.forEach((btn, i) => {
+                btn.classList.toggle('is-active', i === idx);
+                btn.classList.toggle('is-passed', i < idx);
+                if (i === idx) btn.setAttribute('aria-current', 'step');
+                else btn.removeAttribute('aria-current');
             });
         };
-        setBookafStep(0);
-        stepEls.forEach((li, i) => {
-            const btn = li.querySelector('button');
-            if (btn) btn.addEventListener('click', () => setBookafStep(i));
-        });
+        setTriProgress(0);
+
+        // En móvil (<= 900px) el carrusel es swipe nativo: sincroniza el indicador al deslizar
+        if (viewport) {
+            viewport.addEventListener('scroll', () => {
+                if (window.innerWidth > 900) return;
+                const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+                setTriProgress(viewport.scrollLeft / maxScroll);
+            }, { passive: true });
+        }
+
+        const triAbsoluteTop = () => {
+            const prod = document.getElementById('production');
+            const spacer = prod && prod.classList.contains('portal-on') && !prod.classList.contains('portal-done')
+                ? prod.querySelector('.portal-spacer')
+                : null;
+            return trilogia.getBoundingClientRect().top + window.scrollY + (spacer ? spacer.offsetHeight : 0);
+        };
+
+        jumpToTriCard = (idx, smoothScroll = true) => {
+            const card = cards[idx];
+            if (!card) return;
+            const behavior = smoothScroll && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+            if (trilogia.classList.contains('tri-sticky') && window.innerWidth > 900) {
+                const top = triAbsoluteTop();
+                const travel = Math.max(0, trilogia.offsetHeight - window.innerHeight);
+                const frac = cards.length > 1 ? idx / (cards.length - 1) : 0;
+                window.scrollTo({ top: Math.round(top + travel * frac), behavior });
+            } else if (viewport && window.innerWidth <= 900) {
+                const rectTop = triAbsoluteTop() - 72;
+                window.scrollTo({ top: Math.max(0, Math.round(rectTop)), behavior });
+                viewport.scrollTo({ left: card.offsetLeft, behavior });
+            } else {
+                card.scrollIntoView({ behavior, block: 'center' });
+            }
+        };
+
+        nodes.forEach((btn, i) => btn.addEventListener('click', () => jumpToTriCard(i, true)));
+
+        // Compatibilidad con enlaces del navbar y de vuelta (#trilogia-af, #bookaf, #sagaaf, #payaf)
+        const HASH_MAP = { '#trilogia-af': 0, '#bookaf': 0, '#sagaaf': 1, '#payaf': 2 };
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest && e.target.closest('a[href^="#"]');
+            if (!link) return;
+            const idx = HASH_MAP[link.getAttribute('href')];
+            if (idx === undefined) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            jumpToTriCard(idx, true);
+        }, true);
+        const syncHash = () => {
+            const idx = HASH_MAP[window.location.hash];
+            if (idx !== undefined) requestAnimationFrame(() => jumpToTriCard(idx, false));
+        };
+        window.addEventListener('hashchange', syncHash);
+        if (HASH_MAP[window.location.hash] !== undefined) window.addEventListener('load', syncHash, { once: true });
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -250,12 +180,15 @@
             return filo;
         });
 
-        let cut = 0, vh = 0;
+        let cut = 0, vh = 0, spacerH = 0;
         let current = -1;
         let drawnAt = -2;
 
         const measure = () => {
+            const wasDone = section.classList.contains('portal-done');
+            section.classList.remove('portal-done');
             alta.style.transform = baja.style.transform = cases.style.transform = '';
+            spacerH = spacer.offsetHeight || Math.round(window.innerHeight * 1.15);
             const zr = overlay.getBoundingClientRect(), hr = h2.getBoundingClientRect();
             // Línea base de la última línea del título, medida con un marcador sin tamaño
             const marca = document.createElement('span');
@@ -267,6 +200,7 @@
             // El corte va justo bajo el texto: la línea roja lo subraya antes de abrirlo
             cut = Math.round((base || hr.bottom) - zr.top + parseFloat(getComputedStyle(h2).fontSize) * 0.09);
             overlay.style.setProperty('--corte', `${cut}px`);
+            if (wasDone) section.classList.add('portal-done');
             drawnAt = -2;
             current = -1;
         };
@@ -286,9 +220,9 @@
         };
 
         const update = () => {
-            if (!vh) return false;
+            if (!vh || !spacerH) return false;
             const r = scene.getBoundingClientRect();
-            const target = clamp(-r.top / spacer.offsetHeight);
+            const target = clamp(-r.top / spacerH);
             current = current < 0 ? target : current + (target - current) * 0.25;
             // Fuera del tramo fijo no se arrastra el suavizado: la escena ya se mueve con la página
             if (Math.abs(target - current) < 0.0005 || target <= 0 || target >= 1) current = target;
@@ -889,56 +823,58 @@
         };
     }
 
-    // PayAF: al recorrer los 5 pasos con el scroll, ilumina en el hexágono el paso más cercano al centro
-    function payafScene(flow) {
-        if (!setPayafStep) return null;
-        const steps = [...flow.querySelectorAll('[data-payaf-step]')];
-        if (!steps.length) return null;
-        return {
-            measure() {},
-            update() {
-                const r = flow.getBoundingClientRect();
-                const vh = window.innerHeight;
-                if (r.bottom < 0 || r.top > vh) return false;
-                const focusY = vh * 0.48;
-                let best = 0;
-                let bestDist = Infinity;
-                steps.forEach((el, i) => {
-                    const sr = el.getBoundingClientRect();
-                    const center = sr.top + sr.height * 0.5;
-                    const dist = Math.abs(center - focusY);
-                    if (dist < bestDist) { bestDist = dist; best = i; }
-                });
-                setPayafStep(best);
-                return false;
-            },
-        };
-    }
+    // La Trilogía AF: scroll horizontal sticky en escritorio (> 900px) que mueve BookAF > SagaAF > PayAF
+    function trilogiaScene(section) {
+        const viewport = section.querySelector('[data-tri-viewport]');
+        const track = section.querySelector('[data-tri-track]');
+        if (!viewport || !track || !setTriProgress) return null;
 
-    // BookAF: al recorrer los 5 pasos con el scroll, ilumina en El Corro el paso más cercano al centro
-    function bookafScene(flow) {
-        if (!setBookafStep) return null;
-        const steps = [...flow.querySelectorAll('[data-bookaf-step]')];
-        if (!steps.length) return null;
-        return {
-            measure() {},
-            update() {
-                const r = flow.getBoundingClientRect();
-                const vh = window.innerHeight;
-                if (r.bottom < 0 || r.top > vh) return false;
-                const focusY = vh * 0.48;
-                let best = 0;
-                let bestDist = Infinity;
-                steps.forEach((el, i) => {
-                    const sr = el.getBoundingClientRect();
-                    const center = sr.top + sr.height * 0.5;
-                    const dist = Math.abs(center - focusY);
-                    if (dist < bestDist) { bestDist = dist; best = i; }
-                });
-                setBookafStep(best);
-                return false;
-            },
+        let maxShift = 0;
+        let active = false;
+        let current = -1;
+        let drawnAt = -2;
+
+        const measure = () => {
+            active = window.innerWidth > 900;
+            section.classList.toggle('tri-sticky', active);
+            track.style.transform = '';
+            if (!active) {
+                section.style.removeProperty('--tri-height');
+                maxShift = 0;
+                current = -1;
+                drawnAt = -2;
+                return;
+            }
+            maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+            // Recorrido vertical proporcional al ancho real del carril para un avance fluido y controlado
+            const height = Math.round(window.innerHeight + maxShift * 1.15);
+            section.style.setProperty('--tri-height', `${height}px`);
+            current = -1;
+            drawnAt = -2;
         };
+
+        const draw = (p) => {
+            const x = Math.round(p * maxShift);
+            track.style.transform = x > 0 ? `translate3d(${-x}px, 0, 0)` : 'none';
+            setTriProgress(p);
+        };
+
+        const update = () => {
+            if (!active || !maxShift) return false;
+            const r = section.getBoundingClientRect();
+            const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+            const target = clamp(-r.top / travel);
+            current = current < 0 ? target : current + (target - current) * 0.22;
+            if (Math.abs(target - current) < 0.0005 || target <= 0 || target >= 1) current = target;
+            if (current !== drawnAt) {
+                draw(current);
+                drawnAt = current;
+            }
+            return current !== target;
+        };
+
+        measure();
+        return { measure, update };
     }
 
     const scenes = [];
@@ -956,7 +892,7 @@
     const dualFig = document.querySelector('.dual-croquis');
     const arbol = document.querySelector('.milenario-corte');
     [timeline && timelineScene(timeline), production && portalScene(production), stack && orbitScene(stack),
-        payafFlow && payafScene(payafFlow), bookafFlow && bookafScene(bookafFlow),
+        trilogia && trilogiaScene(trilogia),
         boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
         capas && capasScene(capas), mediatriz && mediatrizScene(mediatriz), ciudad && ciudadScene(ciudad),
         arbol && arbolScene(arbol), podaFig && podaScene(podaFig), dualFig && dualScene(dualFig)]
