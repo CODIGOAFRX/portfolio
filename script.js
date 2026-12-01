@@ -154,21 +154,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const navTargets = navLinks
         .map(link => [link, document.querySelector(link.getAttribute('href'))])
         .filter(([, section]) => section);
-    if (navTargets.length && 'IntersectionObserver' in window) {
-        // The current section is the one crossing the middle line of the viewport
-        // In the hero (not in the navigation) nothing is marked
-        const spy = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                navTargets.forEach(([link, section]) => {
-                    if (section === entry.target) link.setAttribute('aria-current', 'true');
-                    else link.removeAttribute('aria-current');
-                });
+    if (navTargets.length) {
+        // Se marca la sección que cruza la línea media de la pantalla. Si hay varias (la
+        // Trilogía AF está dentro de Productos), gana la última en el documento, que es la
+        // más interior. En secciones sin enlace (hero, perfil, trayectoria, laboratorio
+        // visual) no se marca nada, para no dejar encendido el enlace de la anterior.
+        let current = null;
+        let queued = false;
+        const updateCurrent = () => {
+            queued = false;
+            const middle = window.innerHeight / 2;
+            let found = null;
+            navTargets.forEach(([link, section]) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= middle && rect.bottom > middle) found = link;
             });
-        }, { rootMargin: '-50% 0px -50% 0px' });
-        navTargets.forEach(([, section]) => spy.observe(section));
-        const heroForSpy = document.getElementById('hero');
-        if (heroForSpy) spy.observe(heroForSpy);
+            if (found === current) return;
+            current?.removeAttribute('aria-current');
+            found?.setAttribute('aria-current', 'true');
+            current = found;
+        };
+        const queueUpdate = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(updateCurrent);
+        };
+        window.addEventListener('scroll', queueUpdate, { passive: true });
+        window.addEventListener('resize', queueUpdate, { passive: true });
+        updateCurrent();
     }
 
     // The logo reads «Desarrollador.» while the big hero name is on screen and switches to

@@ -1254,7 +1254,7 @@ button:focus-visible {
     text-transform: uppercase;
 }
 
-.case-copy h3 {
+.case-copy :is(h3, h4) {
     margin-bottom: 1.4rem;
     font-size: clamp(3.4rem, 4.75vw, 5.7rem);
     font-weight: 400;
@@ -1311,6 +1311,236 @@ button:focus-visible {
     padding-bottom: 0.3rem;
     border-bottom: 1px solid #cbc9c3;
     color: var(--text-tertiary);
+}
+
+/* ------------------------------------------------------------------
+   Parejas de fichas: «Webs en producción» (AfroPX Music e Historia de
+   la Moda) y «En producción en Estación Diseño» (Biblioteca y Leads).
+   Un titular para las dos y cada ficha a media página, con la captura
+   encima y los enlaces alineados abajo. En tableta y móvil se apilan.
+   ------------------------------------------------------------------ */
+.duo {
+    /* Es un <section>: anula el flex y la altura mínima de las secciones de página */
+    display: block;
+    min-height: 0;
+    padding: clamp(4rem, 9vh, 8rem) 0 clamp(4rem, 9vh, 7rem);
+    border-top: 1px solid var(--text-primary);
+}
+
+.duo-cabeza {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 1.3rem clamp(3rem, 7vw, 7rem);
+    align-items: end;
+    margin-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.duo-index {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0;
+    /* Rótulo de grupo: más oscuro que el gris de las fichas para pasar AA */
+    color: var(--text-secondary);
+}
+
+.duo-punto {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent, #e5322d);
+}
+
+.duo-titulo {
+    font-size: clamp(2.6rem, 4.4vw, 4.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+}
+
+.duo-sub {
+    max-width: 46ch;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
+    line-height: 1.65;
+}
+
+.duo-fichas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 4.5vw, 5rem);
+}
+
+.duo .case-study {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.8rem, 3vh, 2.4rem);
+    padding: 0;
+    border: 0;
+}
+
+.duo .case-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    max-width: none;
+}
+
+.duo .case-copy h4 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.3rem, 3vw, 3.4rem);
+}
+
+.duo .case-lead {
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+}
+
+.duo .case-facts {
+    margin: 1.8rem 0 2.2rem;
+}
+
+.duo .case-facts div {
+    grid-template-columns: 104px 1fr;
+}
+
+.duo .case-links {
+    margin-top: auto;
+}
+
+/* ------------------------------------------------------------------
+   FinanX: la ficha grande. Titular a escala de portada, la captura a
+   todo el ancho y debajo qué resuelve, cómo está hecho y los datos.
+   El verde es el de su propia interfaz.
+   ------------------------------------------------------------------ */
+.finanx-destacado {
+    --fx-verde: #355b40;
+    padding: clamp(4rem, 9vh, 8rem) 0 clamp(5rem, 12vh, 9rem);
+    border-top: 1px solid var(--text-primary);
+}
+
+.finanx-cabeza {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1.4rem clamp(3rem, 7vw, 7rem);
+    align-items: end;
+    margin-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.finanx-index {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    color: var(--fx-verde);
+}
+
+.finanx-titulo {
+    font-size: clamp(5rem, 13vw, 12.5rem);
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+}
+
+.finanx-sub {
+    max-width: 34ch;
+    padding-bottom: 0.5em;
+    color: var(--text-secondary);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: 1.55;
+}
+
+.finanx-pantalla {
+    box-shadow: 0 40px 120px rgba(17, 17, 17, 0.16);
+}
+
+.finanx-cuerpo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+    margin-top: clamp(3rem, 8vh, 5.5rem);
+}
+
+.finanx-texto h4 {
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.finanx-texto p {
+    color: #454545;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.finanx-facts {
+    margin: 0;
+    border-top-color: var(--text-primary);
+}
+
+.finanx-links {
+    margin-top: clamp(2.5rem, 5vh, 3.5rem);
+}
+
+/* AFORO junto a Consigna: la ficha se enmarca como las demás medias páginas */
+@media (min-width: 1100px) {
+    .mundos > .case-study {
+        gap: clamp(1.8rem, 3vh, 2.4rem);
+        border: 1.5px solid var(--text-primary);
+        background: #ffffff;
+    }
+
+    .mundos > .case-study .case-browser {
+        box-shadow: 0 18px 50px rgba(17, 17, 17, 0.1);
+    }
+
+    .mundos > .case-study .case-copy {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        max-width: none;
+    }
+
+    .mundos > .case-study .case-copy h3 {
+        font-size: clamp(3.4rem, 5.6vw, 6rem);
+    }
+
+    .mundos > .case-study .case-links {
+        margin-top: auto;
+    }
+}
+
+@media (max-width: 1100px) {
+    .duo-cabeza,
+    .finanx-cabeza {
+        grid-template-columns: 1fr;
+    }
+
+    .duo-fichas {
+        grid-template-columns: 1fr;
+        gap: clamp(4rem, 9vh, 6rem);
+    }
+
+    .finanx-cuerpo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .finanx-facts {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .duo .case-facts div {
+        grid-template-columns: 1fr;
+    }
+
+    .finanx-cuerpo {
+        grid-template-columns: 1fr;
+    }
 }
 
 .projects {
@@ -1671,7 +1901,7 @@ button:focus-visible {
         display: none;
     }
 
-    .case-copy h3 {
+    .case-copy :is(h3, h4) {
         font-size: clamp(3.25rem, 14vw, 4.5rem);
     }
 
@@ -6834,6 +7064,23 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     .visual-grid .trazado-mediatriz {
         width: min(100%, 340px);
     }
+}
+
+/* Ornamentos y Ubuntu junto a Windows a un tercio (o media) de ancho dentro del laboratorio:
+   el titular de Ornamentos no cabe a su tamaño de pareja y la vía de Ubuntu se queda
+   sólo con los números, como en el móvil (los nombres de cada largo siguen en el lector de pantalla). */
+@media (min-width: 820px) {
+    .visual-grid .ornamentos-titulo {
+        font-size: clamp(2.2rem, 3.2vw, 4rem);
+    }
+
+    .visual-grid .dual-tramo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .visual-grid .dual-tramo.sin-vuelta > span { position: static; width: 0; height: 0; overflow: visible; clip: auto; font-size: 0; }
+    .visual-grid .dual-tramo.sin-vuelta > span::before { top: 4px; left: -3px; width: 6px; height: 16px; }
+    .visual-grid .dual-tramo b { width: 24px; height: 24px; font-size: 0.72rem; border-width: 1.5px; }
+    .visual-grid .dual-tramo:not(:first-child)::before, .visual-grid .dual-tramo:not(:first-child)::after { top: 12px; }
+    .visual-grid .dual-tramo::after { height: 3px; margin-top: -1px; }
+    .visual-grid .dual-tramo.reunion b { box-shadow: 0 0 0 2px var(--du-roca), 0 0 0 3.5px var(--du-grafito); }
 }
 
 @media (prefers-reduced-motion: reduce) {

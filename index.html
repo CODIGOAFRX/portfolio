@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261130-trilogia2">
+    <link rel="stylesheet" href="styles.css?v=20261201-laboratorio">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -43,12 +43,8 @@
         <div class="nav-links">
             <a href="#afr-mind">AFR-MIND</a>
             <a href="#horizonte">Horizonte</a>
-            <a href="#pera">PERA ERP</a>
-            <a href="#trilogia-af">Trilogía AF</a>
-            <a href="#about">Perfil</a>
-            <a href="#timeline">Trayectoria</a>
             <a href="#production">Productos</a>
-            <a href="#visual">Visual</a>
+            <a href="#trilogia-af">Trilogía AF</a>
             <a href="#projects">Otros proyectos</a>
             <a href="#stack">Stack</a>
             <a href="#contact">Contacto</a>
@@ -577,29 +573,161 @@
                             </div>
                         </section>
 
-                        <article id="finanx" class="case-study hidden-element">
-                            <a class="case-browser" href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank"
-                                rel="noopener noreferrer" aria-label="Probar FinanX">
-                                <span class="case-browser-bar"><span>FinanX · Tu dinero, con perspectiva</span><strong>Demo interactiva</strong></span>
-                                <img src="/case-finanx.png" alt="Panel de FinanX con patrimonio, evolución de gastos, categorías y cuentas" loading="lazy" width="1216" height="825">
+                        <!-- Webs en producción: AfroPX Music e Historia de la Moda, una junto a otra -->
+                        <section class="duo" aria-labelledby="duo-webs-title">
+                            <header class="duo-cabeza hidden-element">
+                                <p class="case-index duo-index"><span class="duo-punto" aria-hidden="true"></span>En producción / Dominio propio</p>
+                                <h3 id="duo-webs-title" class="duo-titulo">Webs en producción.</h3>
+                                <p class="duo-sub">Dos productos para clientes, cada uno con su dominio y un panel privado para gestionarlo.</p>
+                            </header>
+                            <div class="duo-fichas">
+                        <article class="case-study hidden-element">
+                            <a class="case-browser" href="https://afropxmusic.com/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Visitar AfroPX Music">
+                                <span class="case-browser-bar"><span>afropxmusic.com</span><strong>En producción</strong></span>
+                                <img src="https://afropxmusic.com/assets/images/og-afropx.jpg"
+                                    alt="Portada en blanco, negro y rojo de AfroPX Music" loading="lazy" referrerpolicy="no-referrer">
                             </a>
                             <div class="case-copy">
-                                <p class="case-index">Nuevo / Finanzas personales</p>
-                                <h3>FinanX</h3>
-                                <p class="case-lead">Una alternativa personal al Excel: cuentas, gastos, inversiones y objetivos de ahorro con una perspectiva clara del dinero.</p>
+                                <p class="case-index">01 / Producto musical y reservas</p>
+                                <h4>AfroPX Music</h4>
+                                <p class="case-lead">Una identidad artística convertida en producto digital: música, servicios
+                                    profesionales de audio y una agenda real en una sola experiencia.</p>
                                 <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>Diseño de producto, identidad visual, modelo financiero, API y despliegue.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Demo abierta con datos de sesión, cuentas privadas, transferencias sin duplicar gastos, cargos recurrentes e importación CSV con detección de duplicados.</dd></div>
-                                    <div><dt>Stack</dt><dd>React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright.</dd></div>
+                                    <div><dt>Mi aportación</dt><dd>Producto, diseño, frontend, backend e infraestructura.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Smart links, reservas sin duplicados, panel privado, correo y analítica.</dd></div>
+                                    <div><dt>Stack</dt><dd>TypeScript · Cloudflare Pages / Functions · D1 · Resend · Turnstile</dd></div>
                                 </dl>
                                 <div class="case-links">
-                                    <a href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank" rel="noopener noreferrer">Probar FinanX</a>
-                                    <a href="https://github.com/CODIGOAFRX/FinanX" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                    <a href="https://afropxmusic.com/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
+                                    <a href="https://github.com/CODIGOAFRX/afropx-web" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
                             </div>
                         </article>
 
-                        <article id="aforo" class="case-study case-study-reverse hidden-element">
+                        <article class="case-study hidden-element">
+                            <a class="case-browser" href="https://historiadelamoda.net/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Visitar Historia de la Moda">
+                                <span class="case-browser-bar"><span>historiadelamoda.net</span><strong>En producción</strong></span>
+                                <img src="https://historiadelamoda.net/og.png"
+                                    alt="Portada editorial de Historia de la Moda" loading="lazy" referrerpolicy="no-referrer">
+                            </a>
+                            <div class="case-copy">
+                                <p class="case-index">02 / Plataforma editorial y formativa</p>
+                                <h4>Historia de la Moda</h4>
+                                <p class="case-lead">Una plataforma cultural para una comunidad de más de 400.000 personas,
+                                    con archivo, contenidos, biblioteca y una futura escuela online.</p>
+                                <dl class="case-facts">
+                                    <div><dt>Mi aportación</dt><dd>Arquitectura, diseño editorial, desarrollo full-stack y despliegue.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Podcasts, conferencias, biblioteca, cursos SCORM y gestión privada.</dd></div>
+                                    <div><dt>Stack</dt><dd>React 19 · TypeScript · Vinext · Cloudflare Workers · D1 · Drizzle</dd></div>
+                                </dl>
+                                <div class="case-links">
+                                    <a href="https://historiadelamoda.net/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
+                                    <a href="https://github.com/CODIGOAFRX/WebHistoriaDeLaModa" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
+                            </div>
+                        </section>
+
+                        <!-- Estación Diseño: la Biblioteca y Leads, una junto a otra -->
+                        <section class="duo" aria-labelledby="duo-ed-title">
+                            <header class="duo-cabeza hidden-element">
+                                <p class="case-index duo-index"><span class="duo-punto" aria-hidden="true"></span>En producción / Escuela Superior de Diseño</p>
+                                <h3 id="duo-ed-title" class="duo-titulo">En producción en Estación Diseño.</h3>
+                                <p class="duo-sub">Dos herramientas que la escuela usa cada día: el catálogo de la biblioteca para el alumnado y el CRM del equipo comercial.</p>
+                            </header>
+                            <div class="duo-fichas">
+                        <article class="case-study hidden-element">
+                            <a class="case-browser" href="https://biblioteca.estaciondiseno.es/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Visitar la Biblioteca de Estación Diseño">
+                                <span class="case-browser-bar"><span>biblioteca.estaciondiseno.es</span><strong>En producción</strong></span>
+                                <img src="case-biblioteca.png"
+                                    alt="Catálogo de libros de la Biblioteca de Estación Diseño" loading="lazy">
+                            </a>
+                            <div class="case-copy">
+                                <p class="case-index">03 / Catálogo académico y reservas</p>
+                                <h4>Biblioteca · Estación Diseño</h4>
+                                <p class="case-lead">El fondo de la Escuela Superior de Diseño convertido en una aplicación que
+                                    alumnado y personal consultan cada día, con más de 1.100 registros catalogados.</p>
+                                <dl class="case-facts">
+                                    <div><dt>Mi aportación</dt><dd>API, modelo de datos, frontend, despliegue y migración del catálogo.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Libros, revistas y proyectos de fin de estudios, reservas con límite por usuario, acceso de invitado en solo lectura y gestión privada.</dd></div>
+                                    <div><dt>Stack</dt><dd>PHP 8.1 · MariaDB · JWT · Docker · React 19 · Vite · Tailwind</dd></div>
+                                </dl>
+                                <div class="case-links">
+                                    <a href="https://biblioteca.estaciondiseno.es/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
+                                    <span class="case-link-muted">Código privado</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Leads: herramienta interna (con cuenta), así que la ventana lleva al código y la
+                             captura es de la demostración local, con datos inventados. -->
+                        <article id="leads" class="case-study hidden-element">
+                            <a class="case-browser" href="https://github.com/CODIGOAFRX/apileads" target="_blank"
+                                rel="noopener noreferrer" aria-label="Ver el código de Leads · Estación Diseño">
+                                <span class="case-browser-bar"><span>Leads · Estación Diseño</span><strong>Herramienta interna</strong></span>
+                                <img src="/case-leads.webp"
+                                    alt="Bandeja de pendientes de Leads: pestañas por estado, buscador y fila de cada lead con sus botones de llamada, WhatsApp y correo" loading="lazy">
+                            </a>
+                            <div class="case-copy">
+                                <p class="case-index">04 / Suite comercial y CRM</p>
+                                <h4>Leads · Estación Diseño</h4>
+                                <p class="case-lead">Suite de gestión comercial hecha a medida para el equipo de ventas de Estación Diseño:
+                                    captación, seguimiento y cierre de cada lead en un solo sistema, desde que entra por Meta hasta que se matricula.</p>
+                                <dl class="case-facts">
+                                    <div><dt>Mi aportación</dt><dd>Análisis con el equipo comercial, diseño, API, interfaz, manual de uso y despliegue.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Embudo completo por estados (pendientes, agendados, interesados, matriculados), llamadas con cuatro resultados a golpe de tecla y rellamada automática al siguiente día laborable, correo con el dossier de cada estudio desde el buzón de cada comercial, WhatsApp, importación de Excel y CSV de Meta, exportación y registro de actividad. 256 pruebas automáticas.</dd></div>
+                                    <div><dt>Stack</dt><dd>PHP 8.1 sin framework · MariaDB · JWT · SMTP e IMAP · React 19 · Vite · PHPUnit · PHPStan</dd></div>
+                                </dl>
+                                <div class="case-links">
+                                    <a href="https://github.com/CODIGOAFRX/apileads" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                    <a href="https://github.com/CODIGOAFRX/apileads/blob/main/docs/Manual-Leads-Equipo-Comercial.pdf" target="_blank" rel="noopener noreferrer">Leer el manual</a>
+                                </div>
+                            </div>
+                        </article>
+                            </div>
+                        </section>
+
+                        <!-- FinanX: ficha grande, con más explicación que las demás -->
+                        <article id="finanx" class="finanx-destacado" aria-labelledby="finanx-title">
+                            <div class="finanx-cabeza hidden-element">
+                                <p class="case-index finanx-index">Proyecto destacado / Finanzas personales</p>
+                                <h3 id="finanx-title" class="finanx-titulo">FinanX</h3>
+                                <p class="finanx-sub">Tu dinero, con perspectiva. Una alternativa personal al Excel que reúne cuentas, gastos, inversiones y objetivos de ahorro en un solo panel.</p>
+                            </div>
+                            <a class="case-browser finanx-pantalla" href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Probar FinanX">
+                                <span class="case-browser-bar"><span>pedrogomez.dev/proyecto/FinanX</span><strong>Demo interactiva</strong></span>
+                                <img src="/case-finanx.png" alt="Panel de FinanX con patrimonio, evolución de gastos, categorías y cuentas" loading="lazy" width="1216" height="825">
+                            </a>
+                            <div class="finanx-cuerpo hidden-element">
+                                <div class="finanx-texto">
+                                    <h4>Qué resuelve</h4>
+                                    <p>Ingresos, gastos y transferencias entre cuentas sin que una transferencia cuente como gasto. El periodo empieza el día que cobras, el mes se compara con el mismo día del anterior y el ahorro se reparte en objetivos sin duplicar el patrimonio. El CSV del banco se importa con vista previa y se salta los movimientos repetidos; los cargos fijos se generan solos cada mes.</p>
+                                </div>
+                                <div class="finanx-texto">
+                                    <h4>Cómo está hecho</h4>
+                                    <p>El dinero se guarda en céntimos enteros y la lógica financiera vive en un módulo sin React ni red, probado con Vitest. La API es un Worker de Cloudflare con D1: sesiones en cookies HttpOnly, contraseñas con PBKDF2 y revisión optimista, así que si otra pestaña ha guardado antes devuelve un 409 en vez de pisar tus datos.</p>
+                                </div>
+                                <dl class="case-facts finanx-facts">
+                                    <div><dt>Mi aportación</dt><dd>Diseño de producto, identidad visual, modelo financiero, API y despliegue.</dd></div>
+                                    <div><dt>Demo</dt><dd>Abierta y sin registro: los cambios se quedan en tu pestaña. Las cuentas privadas empiezan vacías.</dd></div>
+                                    <div><dt>Stack</dt><dd>React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright.</dd></div>
+                                    <div><dt>Despliegue</dt><dd>Cada push a main pasa las pruebas, aplica las migraciones de D1 y publica el Worker.</dd></div>
+                                </dl>
+                            </div>
+                            <div class="case-links finanx-links hidden-element">
+                                <a href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank" rel="noopener noreferrer">Probar FinanX</a>
+                                <a href="https://github.com/CODIGOAFRX/FinanX" target="_blank" rel="noopener noreferrer">Ver código</a>
+                            </div>
+                        </article>
+
+                        <!-- AFORO y Consigna: dos demos en Cloudflare Workers, una junto a otra -->
+                        <div class="mundos mundos--demos">
+                        <article id="aforo" class="case-study hidden-element">
                             <a class="case-browser" href="/proyecto/aforo" aria-label="Probar AFORO">
                                 <span class="case-browser-bar"><span>pedrogomez.dev/proyecto/aforo</span><strong>Demo en producción</strong></span>
                                 <img src="/case-aforo.svg" alt="AFORO: plano de concierto con asientos libres y reservados" loading="lazy" width="960" height="540">
@@ -620,106 +748,6 @@
                             </div>
                         </article>
 
-                        <article class="case-study hidden-element">
-                            <a class="case-browser" href="https://biblioteca.estaciondiseno.es/" target="_blank"
-                                rel="noopener noreferrer" aria-label="Visitar la Biblioteca de Estación Diseño">
-                                <span class="case-browser-bar"><span>biblioteca.estaciondiseno.es</span><strong>En producción</strong></span>
-                                <img src="case-biblioteca.png"
-                                    alt="Catálogo de libros de la Biblioteca de Estación Diseño" loading="lazy">
-                            </a>
-                            <div class="case-copy">
-                                <p class="case-index">01 / Catálogo académico y reservas</p>
-                                <h3>Biblioteca · Estación Diseño</h3>
-                                <p class="case-lead">El fondo de la Escuela Superior de Diseño convertido en una aplicación que
-                                    alumnado y personal consultan cada día, con más de 1.100 registros catalogados.</p>
-                                <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>API, modelo de datos, frontend, despliegue y migración del catálogo.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Libros, revistas y proyectos de fin de estudios, reservas con límite por usuario, acceso de invitado en solo lectura y gestión privada.</dd></div>
-                                    <div><dt>Stack</dt><dd>PHP 8.1 · MariaDB · JWT · Docker · React 19 · Vite · Tailwind</dd></div>
-                                </dl>
-                                <div class="case-links">
-                                    <a href="https://biblioteca.estaciondiseno.es/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
-                                    <span class="case-link-muted">Código privado</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Leads: herramienta interna (con cuenta), así que la ventana lleva al código y la
-                             captura es de la demostración local, con datos inventados. -->
-                        <article id="leads" class="case-study case-study-reverse hidden-element">
-                            <a class="case-browser" href="https://github.com/CODIGOAFRX/apileads" target="_blank"
-                                rel="noopener noreferrer" aria-label="Ver el código de Leads · Estación Diseño">
-                                <span class="case-browser-bar"><span>Leads · Estación Diseño</span><strong>Herramienta interna</strong></span>
-                                <img src="/case-leads.webp"
-                                    alt="Bandeja de pendientes de Leads: pestañas por estado, buscador y fila de cada lead con sus botones de llamada, WhatsApp y correo" loading="lazy">
-                            </a>
-                            <div class="case-copy">
-                                <p class="case-index">02 / Suite comercial y CRM</p>
-                                <h3>Leads · Estación Diseño</h3>
-                                <p class="case-lead">Suite de gestión comercial hecha a medida para el equipo de ventas de Estación Diseño:
-                                    captación, seguimiento y cierre de cada lead en un solo sistema, desde que entra por Meta hasta que se matricula.</p>
-                                <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>Análisis con el equipo comercial, diseño, API, interfaz, manual de uso y despliegue.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Embudo completo por estados (pendientes, agendados, interesados, matriculados), llamadas con cuatro resultados a golpe de tecla y rellamada automática al siguiente día laborable, correo con el dossier de cada estudio desde el buzón de cada comercial, WhatsApp, importación de Excel y CSV de Meta, exportación y registro de actividad. 256 pruebas automáticas.</dd></div>
-                                    <div><dt>Stack</dt><dd>PHP 8.1 sin framework · MariaDB · JWT · SMTP e IMAP · React 19 · Vite · PHPUnit · PHPStan</dd></div>
-                                </dl>
-                                <div class="case-links">
-                                    <a href="https://github.com/CODIGOAFRX/apileads" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                    <a href="https://github.com/CODIGOAFRX/apileads/blob/main/docs/Manual-Leads-Equipo-Comercial.pdf" target="_blank" rel="noopener noreferrer">Leer el manual</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="case-study hidden-element">
-                            <a class="case-browser" href="https://afropxmusic.com/" target="_blank"
-                                rel="noopener noreferrer" aria-label="Visitar AfroPX Music">
-                                <span class="case-browser-bar"><span>afropxmusic.com</span><strong>En producción</strong></span>
-                                <img src="https://afropxmusic.com/assets/images/og-afropx.jpg"
-                                    alt="Portada en blanco, negro y rojo de AfroPX Music" loading="lazy" referrerpolicy="no-referrer">
-                            </a>
-                            <div class="case-copy">
-                                <p class="case-index">03 / Producto musical y reservas</p>
-                                <h3>AfroPX Music</h3>
-                                <p class="case-lead">Una identidad artística convertida en producto digital: música, servicios
-                                    profesionales de audio y una agenda real en una sola experiencia.</p>
-                                <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>Producto, diseño, frontend, backend e infraestructura.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Smart links, reservas sin duplicados, panel privado, correo y analítica.</dd></div>
-                                    <div><dt>Stack</dt><dd>TypeScript · Cloudflare Pages / Functions · D1 · Resend · Turnstile</dd></div>
-                                </dl>
-                                <div class="case-links">
-                                    <a href="https://afropxmusic.com/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
-                                    <a href="https://github.com/CODIGOAFRX/afropx-web" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="case-study case-study-reverse hidden-element">
-                            <a class="case-browser" href="https://historiadelamoda.net/" target="_blank"
-                                rel="noopener noreferrer" aria-label="Visitar Historia de la Moda">
-                                <span class="case-browser-bar"><span>historiadelamoda.net</span><strong>En producción</strong></span>
-                                <img src="https://historiadelamoda.net/og.png"
-                                    alt="Portada editorial de Historia de la Moda" loading="lazy" referrerpolicy="no-referrer">
-                            </a>
-                            <div class="case-copy">
-                                <p class="case-index">04 / Plataforma editorial y formativa</p>
-                                <h3>Historia de la Moda</h3>
-                                <p class="case-lead">Una plataforma cultural para una comunidad de más de 400.000 personas,
-                                    con archivo, contenidos, biblioteca y una futura escuela online.</p>
-                                <dl class="case-facts">
-                                    <div><dt>Mi aportación</dt><dd>Arquitectura, diseño editorial, desarrollo full-stack y despliegue.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Podcasts, conferencias, biblioteca, cursos SCORM y gestión privada.</dd></div>
-                                    <div><dt>Stack</dt><dd>React 19 · TypeScript · Vinext · Cloudflare Workers · D1 · Drizzle</dd></div>
-                                </dl>
-                                <div class="case-links">
-                                    <a href="https://historiadelamoda.net/" target="_blank" rel="noopener noreferrer">Visitar producto</a>
-                                    <a href="https://github.com/CODIGOAFRX/WebHistoriaDeLaModa" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Consigna y Horario: dos apps diarias propias en Cloudflare Workers + D1 -->
-                        <div class="mundos mundos--apps">
                         <article id="consigna" class="consigna-destacado" aria-labelledby="consigna-title">
                             <div class="consigna-cabeza hidden-element">
                                 <p class="case-index consigna-index">App diaria / Workers + Durable Objects</p>
@@ -760,7 +788,10 @@
                                 </div>
                             </div>
                         </article>
+                        </div>
 
+                        <!-- Horario y Poda: dos herramientas de uso diario -->
+                        <div class="mundos mundos--utiles">
                         <article id="horario" class="horario-destacado" aria-labelledby="horario-title">
                             <div class="horario-cabeza hidden-element">
                                 <p class="case-index horario-index">App diaria / Workers + D1</p>
@@ -803,32 +834,6 @@
                                 </div>
                             </div>
                         </article>
-                        </div>
-
-                        <!-- Palimpsesto y Poda: mapa histórico con Worker y gestor de disco en Python -->
-                        <div class="mundos mundos--utiles">
-                        <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">
-                            <div class="palimpsesto-cabeza hidden-element">
-                                <p class="case-index palimpsesto-index">Mapa interactivo / Granada en dos épocas</p>
-                                <h3 id="palimpsesto-title" class="palimpsesto-titulo">Palimpsesto</h3>
-                                <p class="palimpsesto-sub">La misma ciudad en dos épocas, una encima de otra, con una cortina que se arrastra.</p>
-                            </div>
-                            <figure class="palimpsesto-cortina">
-                                <div class="palimpsesto-mapas">
-                                    <img src="/media/palimpsesto/granada-hoy.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El centro de Granada hoy, en ortofoto: la ciudad llega hasta la ronda y la Alhambra asoma entre el verde">
-                                    <img class="palimpsesto-antes" src="/media/palimpsesto/granada-1956.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El mismo trozo de Granada en 1956, en blanco y negro: donde hoy hay manzanas, al oeste, había huertas">
-                                    <span class="palimpsesto-linea" aria-hidden="true"><span>1956</span><span>Hoy</span></span>
-                                </div>
-                                <figcaption>El centro de Granada en el vuelo americano de 1956 y en la ortofoto de hoy. Al bajar, la cortina pasa de una época a otra. © Instituto Geográfico Nacional.</figcaption>
-                            </figure>
-                            <div class="palimpsesto-pie hidden-element">
-                                <p>Siete capas del Instituto Geográfico Nacional, de las planimetrías de 1870 a la ortofoto de hoy, con cortina, lupa y fundido. Un Worker convierte cada tesela en su petición al IGN y la guarda en caché; funciona en toda España.</p>
-                                <div class="case-links palimpsesto-links">
-                                    <a href="/proyecto/palimpsesto/">Abrir Palimpsesto</a>
-                                    <a href="https://github.com/CODIGOAFRX/palimpsesto" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
 
                         <article id="poda" class="poda-destacado" aria-labelledby="poda-title">
                             <div class="poda-cabeza hidden-element">
@@ -859,98 +864,36 @@
                         </article>
                         </div>
 
-                        <!-- AFR · Claude Skills y Ubuntu junto a Windows: herramientas y guías en pareja -->
-                        <div class="mundos mundos--guias">
-                        <article id="skills" class="skills-destacado" aria-labelledby="skills-title">
-                            <div class="skills-casete hidden-element">
-                                <div class="skills-etiqueta">
-                                    <p class="case-index skills-index">Herramientas / Claude Code</p>
-                                    <h3 id="skills-title" class="skills-titulo">AFR · Claude Skills</h3>
-                                    <p class="skills-sub">La cinta de skills que uso con Claude Code: dos caras, 96 pistas y una demo para cada bloque.</p>
-                                </div>
-                                <div class="skills-ventana" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5a3a28"/><circle cx="50" cy="50" r="17" fill="#ece8f4"/><path d="M50 36v-6M50 64v6M36 50h-6M64 50h6M40 40l-4-4M60 60l4 4M60 40l4-4M40 60l-4 4" stroke="#19172a" stroke-width="5" stroke-linecap="round"/></svg><span></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5a3a28"/><circle cx="50" cy="50" r="17" fill="#ece8f4"/><path d="M50 36v-6M50 64v6M36 50h-6M64 50h6M40 40l-4-4M60 60l4 4M60 40l4-4M40 60l-4 4" stroke="#19172a" stroke-width="5" stroke-linecap="round"/></svg></div>
-                                <div class="skills-bandas" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
+                        <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">
+                            <div class="palimpsesto-cabeza hidden-element">
+                                <p class="case-index palimpsesto-index">Mapa interactivo / Granada en dos épocas</p>
+                                <h3 id="palimpsesto-title" class="palimpsesto-titulo">Palimpsesto</h3>
+                                <p class="palimpsesto-sub">La misma ciudad en dos épocas, una encima de otra, con una cortina que se arrastra.</p>
                             </div>
-                            <div class="skills-caras">
-                                <div class="skills-cara" role="group" aria-label="Cara A, pack web">
-                                    <h4><span>Cara A</span> Pack web</h4>
-                                    <ol>
-                                        <li><b>01</b>design-taste-frontend</li>
-                                        <li><b>02</b>gpt-taste</li>
-                                        <li><b>14</b>scroll-world</li>
-                                        <li><b>15</b>ui-ux-pro-max</li>
-                                        <li><b>22</b>Impeccable</li>
-                                        <li><b>23</b>Awesome Design MD</li>
-                                        <li><b>24</b>SkillUI</li>
-                                        <li><b>25</b>emil-design-eng</li>
-                                        <li><b>27</b>review-animations</li>
-                                        <li><b>38</b>break-ui</li>
-                                        <li><b>45</b>web-design-guidelines</li>
-                                        <li><b>46</b>modern-web-guidance</li>
-                                        <li><b>47</b>playwright-cli</li>
-                                        <li><b>48</b>find-skills</li>
-                                        <li><b>49</b>untangle-codebase</li>
-                                        <li><b>87</b>Subagentes de VoltAgent</li>
-                                    </ol>
+                            <figure class="palimpsesto-cortina">
+                                <div class="palimpsesto-mapas">
+                                    <img src="/media/palimpsesto/granada-hoy.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El centro de Granada hoy, en ortofoto: la ciudad llega hasta la ronda y la Alhambra asoma entre el verde">
+                                    <img class="palimpsesto-antes" src="/media/palimpsesto/granada-1956.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El mismo trozo de Granada en 1956, en blanco y negro: donde hoy hay manzanas, al oeste, había huertas">
+                                    <span class="palimpsesto-linea" aria-hidden="true"><span>1956</span><span>Hoy</span></span>
                                 </div>
-                                <div class="skills-cara" role="group" aria-label="Cara B, pack backend">
-                                    <h4><span>Cara B</span> Pack backend</h4>
-                                    <ol>
-                                        <li><b>47</b>playwright-cli</li>
-                                        <li><b>48</b>find-skills</li>
-                                        <li><b>49</b>untangle-codebase</li>
-                                        <li><b>87</b>Subagentes de VoltAgent</li>
-                                        <li><b>88</b>n8n MCP</li>
-                                        <li><b>91</b>LightRAG</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <div class="skills-pie hidden-element">
-                                <p>Cada cara es un pack: pulsas REC, se copia un prompt y Claude Code te deja el proyecto listo. Cada pista trae su autor, su estado y su demo, que suena en una pletina como una cinta. Lo mantengo para tenerlas a mano y para que cualquiera coja las que quiera.</p>
-                                <div class="case-links skills-links">
-                                    <a class="skills-rec" href="/proyecto/skills/"><span aria-hidden="true"></span>Poner la cinta</a>
-                                    <a href="https://github.com/CODIGOAFRX/AFR-Claude-Skills" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article id="arranque-dual" class="dual-destacado" aria-labelledby="dual-title">
-                            <div class="dual-cabeza hidden-element">
-                                <p class="case-index dual-index">Guía / Para seguir desde el móvil</p>
-                                <h3 id="dual-title" class="dual-titulo">Ubuntu junto a Windows</h3>
-                                <p class="dual-sub">Instalar Linux sin quitar Windows, largo a largo, con las reuniones donde se puede parar y el descenso dibujado desde el principio.</p>
-                            </div>
-                            <figure class="dual-croquis">
-                                <ol class="dual-via" aria-label="Los largos de la guía">
-                                    <li class="dual-tramo"><b>1</b><span>Descargar</span></li>
-                                    <li class="dual-tramo reunion"><b>2</b><span>Preparar Windows</span></li>
-                                    <li class="dual-tramo"><b>3</b><span>Crear el USB</span></li>
-                                    <li class="dual-tramo reunion"><b>4</b><span>Arrancar del USB</span></li>
-                                    <li class="dual-tramo sin-vuelta"><b>5</b><span>Instalar</span></li>
-                                    <li class="dual-tramo reunion"><b>6</b><span>Primer arranque</span></li>
-                                    <li class="dual-tramo"><b>7</b><span>Herramientas</span></li>
-                                    <li class="dual-tramo"><b>8</b><span>Qué arranca</span></li>
-                                    <li class="dual-tramo descenso"><b>D</b><span>Descenso</span></li>
-                                </ol>
-                                <p class="dual-estado" data-dual-estado>Vía completa · 39 pasos</p>
-                                <figcaption>La cuerda llega hasta la última casilla marcada. Doble anillo: reunión, donde parar sin riesgo. Doble trazo: el único paso sin vuelta atrás fácil.</figcaption>
+                                <figcaption>El centro de Granada en el vuelo americano de 1956 y en la ortofoto de hoy. Al bajar, la cortina pasa de una época a otra. © Instituto Geográfico Nacional.</figcaption>
                             </figure>
-                            <div class="dual-pie hidden-element">
-                                <p>La hice para instalar Ubuntu en mi propio equipo con el PC ocupado y la guía en el móvil. Cada paso dice qué deberías ver en pantalla y qué hacer si no; el progreso se guarda en el navegador y se pasa a otro dispositivo con un enlace. Calcula cuánto espacio dar a Ubuntu, copia las órdenes de un toque y mantiene la pantalla encendida. Sin dependencias, solo enlaces a las descargas oficiales.</p>
-                                <div class="case-links dual-links">
-                                    <a href="/proyecto/arranque-dual/">Abrir la guía</a>
-                                    <a href="https://github.com/CODIGOAFRX/arranque-dual" target="_blank" rel="noopener noreferrer">Ver código</a>
+                            <div class="palimpsesto-pie hidden-element">
+                                <p>Siete capas del Instituto Geográfico Nacional, de las planimetrías de 1870 a la ortofoto de hoy, con cortina, lupa y fundido. Un Worker convierte cada tesela en su petición al IGN y la guarda en caché; funciona en toda España.</p>
+                                <div class="case-links palimpsesto-links">
+                                    <a href="/proyecto/palimpsesto/">Abrir Palimpsesto</a>
+                                    <a href="https://github.com/CODIGOAFRX/palimpsesto" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
                             </div>
                         </article>
-                        </div>
                     </div>
                 </div>
                 <div class="portal-spacer" aria-hidden="true"></div>
             </div>
         </section>
 
-        <!-- Visual Lab Section: las diez experiencias visuales a todo el ancho en 3 columnas -->
+        <!-- Visual Lab Section: las doce piezas a todo el ancho, de tres en tres -->
         <section id="visual" class="visual-lab" aria-labelledby="visual-title">
             <div class="content-wrapper">
                 <div class="visual-heading hidden-element">
@@ -958,7 +901,7 @@
                         <h3 class="section-label">05 / Laboratorio visual</h3>
                         <h2 id="visual-title">Código para mirar y tocar.</h2>
                     </div>
-                    <p>Diez experiencias interactivas hechas a mano: láminas antiguas, geometría, astronomía y mundos 3D en Three.js que avanzan con el scroll.</p>
+                    <p>Doce piezas hechas a mano: láminas antiguas, geometría, astronomía y mundos 3D en Three.js que avanzan con el scroll, junto a una web de skills y una guía de instalación.</p>
                 </div>
             </div>
             <div class="visual-grid mundos">
@@ -1195,7 +1138,7 @@
                             </div>
                         </article>
 
-                <article id="ornamentos" class="ornamentos-destacado visual-span-3" aria-labelledby="ornamentos-title">
+                <article id="ornamentos" class="ornamentos-destacado" aria-labelledby="ornamentos-title">
                             <div class="ornamentos-cabeza hidden-element">
                                 <p class="case-index ornamentos-index">Recurso para la web / Capitulares y florones</p>
                                 <h3 id="ornamentos-title" class="ornamentos-titulo" aria-label="Ornamentos"><span class="ornamentos-letra ornamentos-letra--o" aria-hidden="true"></span><span aria-hidden="true">rnamentos</span></h3>
@@ -1221,7 +1164,7 @@
                             </div>
                         </article>
 
-                <article id="trazado" class="trazado-destacado visual-span-3" aria-labelledby="trazado-title">
+                <article id="trazado" class="trazado-destacado" aria-labelledby="trazado-title">
                             <div class="trazado-cabeza hidden-element">
                                 <p class="case-index trazado-index">Proyecto visual / Dibujo técnico</p>
                                 <h3 id="trazado-title" class="trazado-titulo">Trazado</h3>
@@ -1259,7 +1202,37 @@
                             </div>
                         </article>
 
-                <article id="nocturna" class="nocturna-destacado visual-span-3" aria-labelledby="nocturna-title">
+                <article id="arranque-dual" class="dual-destacado" aria-labelledby="dual-title">
+                    <div class="dual-cabeza hidden-element">
+                        <p class="case-index dual-index">Guía / Para seguir desde el móvil</p>
+                        <h3 id="dual-title" class="dual-titulo">Ubuntu junto a Windows</h3>
+                        <p class="dual-sub">Instalar Linux sin quitar Windows, largo a largo, con las reuniones donde se puede parar y el descenso dibujado desde el principio.</p>
+                    </div>
+                    <figure class="dual-croquis">
+                        <ol class="dual-via" aria-label="Los largos de la guía">
+                            <li class="dual-tramo"><b>1</b><span>Descargar</span></li>
+                            <li class="dual-tramo reunion"><b>2</b><span>Preparar Windows</span></li>
+                            <li class="dual-tramo"><b>3</b><span>Crear el USB</span></li>
+                            <li class="dual-tramo reunion"><b>4</b><span>Arrancar del USB</span></li>
+                            <li class="dual-tramo sin-vuelta"><b>5</b><span>Instalar</span></li>
+                            <li class="dual-tramo reunion"><b>6</b><span>Primer arranque</span></li>
+                            <li class="dual-tramo"><b>7</b><span>Herramientas</span></li>
+                            <li class="dual-tramo"><b>8</b><span>Qué arranca</span></li>
+                            <li class="dual-tramo descenso"><b>D</b><span>Descenso</span></li>
+                        </ol>
+                        <p class="dual-estado" data-dual-estado>Vía completa · 39 pasos</p>
+                        <figcaption>La cuerda llega hasta la última casilla marcada. Doble anillo: reunión, donde parar sin riesgo. Doble trazo: el único paso sin vuelta atrás fácil.</figcaption>
+                    </figure>
+                    <div class="dual-pie hidden-element">
+                        <p>La hice para instalar Ubuntu en mi propio equipo con el PC ocupado y la guía en el móvil. Cada paso dice qué deberías ver en pantalla y qué hacer si no; el progreso se guarda en el navegador y se pasa a otro dispositivo con un enlace. Calcula cuánto espacio dar a Ubuntu, copia las órdenes de un toque y mantiene la pantalla encendida. Sin dependencias, solo enlaces a las descargas oficiales.</p>
+                        <div class="case-links dual-links">
+                            <a href="/proyecto/arranque-dual/">Abrir la guía</a>
+                            <a href="https://github.com/CODIGOAFRX/arranque-dual" target="_blank" rel="noopener noreferrer">Ver código</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="nocturna" class="nocturna-destacado" aria-labelledby="nocturna-title">
                             <div class="nocturna-cabeza hidden-element">
                                 <p class="case-index nocturna-index">Proyecto visual / Three.js</p>
                                 <h3 id="nocturna-title" class="nocturna-titulo">Nocturna</h3>
@@ -1277,7 +1250,7 @@
                             </div>
                         </article>
 
-                <article id="milenario" class="milenario-destacado visual-span-3" aria-labelledby="milenario-title">
+                <article id="milenario" class="milenario-destacado" aria-labelledby="milenario-title">
                             <div class="milenario-cabeza hidden-element">
                                 <p class="case-index milenario-index">Proyecto visual / Three.js</p>
                                 <h3 id="milenario-title" class="milenario-titulo">Milenario</h3>
@@ -1298,6 +1271,59 @@
                                 </div>
                             </div>
                         </article>
+
+                <article id="skills" class="skills-destacado" aria-labelledby="skills-title">
+                    <div class="skills-casete hidden-element">
+                        <div class="skills-etiqueta">
+                            <p class="case-index skills-index">Herramientas / Claude Code</p>
+                            <h3 id="skills-title" class="skills-titulo">AFR · Claude Skills</h3>
+                            <p class="skills-sub">La cinta de skills que uso con Claude Code: dos caras, 96 pistas y una demo para cada bloque.</p>
+                        </div>
+                        <div class="skills-ventana" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5a3a28"/><circle cx="50" cy="50" r="17" fill="#ece8f4"/><path d="M50 36v-6M50 64v6M36 50h-6M64 50h6M40 40l-4-4M60 60l4 4M60 40l4-4M40 60l-4 4" stroke="#19172a" stroke-width="5" stroke-linecap="round"/></svg><span></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5a3a28"/><circle cx="50" cy="50" r="17" fill="#ece8f4"/><path d="M50 36v-6M50 64v6M36 50h-6M64 50h6M40 40l-4-4M60 60l4 4M60 40l4-4M40 60l-4 4" stroke="#19172a" stroke-width="5" stroke-linecap="round"/></svg></div>
+                        <div class="skills-bandas" aria-hidden="true"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="skills-caras">
+                        <div class="skills-cara" role="group" aria-label="Cara A, pack web">
+                            <h4><span>Cara A</span> Pack web</h4>
+                            <ol>
+                                <li><b>01</b>design-taste-frontend</li>
+                                <li><b>02</b>gpt-taste</li>
+                                <li><b>14</b>scroll-world</li>
+                                <li><b>15</b>ui-ux-pro-max</li>
+                                <li><b>22</b>Impeccable</li>
+                                <li><b>23</b>Awesome Design MD</li>
+                                <li><b>24</b>SkillUI</li>
+                                <li><b>25</b>emil-design-eng</li>
+                                <li><b>27</b>review-animations</li>
+                                <li><b>38</b>break-ui</li>
+                                <li><b>45</b>web-design-guidelines</li>
+                                <li><b>46</b>modern-web-guidance</li>
+                                <li><b>47</b>playwright-cli</li>
+                                <li><b>48</b>find-skills</li>
+                                <li><b>49</b>untangle-codebase</li>
+                                <li><b>87</b>Subagentes de VoltAgent</li>
+                            </ol>
+                        </div>
+                        <div class="skills-cara" role="group" aria-label="Cara B, pack backend">
+                            <h4><span>Cara B</span> Pack backend</h4>
+                            <ol>
+                                <li><b>47</b>playwright-cli</li>
+                                <li><b>48</b>find-skills</li>
+                                <li><b>49</b>untangle-codebase</li>
+                                <li><b>87</b>Subagentes de VoltAgent</li>
+                                <li><b>88</b>n8n MCP</li>
+                                <li><b>91</b>LightRAG</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="skills-pie hidden-element">
+                        <p>Cada cara es un pack: pulsas REC, se copia un prompt y Claude Code te deja el proyecto listo. Cada pista trae su autor, su estado y su demo, que suena en una pletina como una cinta. Lo mantengo para tenerlas a mano y para que cualquiera coja las que quiera.</p>
+                        <div class="case-links skills-links">
+                            <a class="skills-rec" href="/proyecto/skills/"><span aria-hidden="true"></span>Poner la cinta</a>
+                            <a href="https://github.com/CODIGOAFRX/AFR-Claude-Skills" target="_blank" rel="noopener noreferrer">Ver código</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1432,7 +1458,7 @@
             <a href="https://pdimagearchive.org/images/22f79abf-41bf-448e-b8df-30fb02ccba5a/" target="_blank" rel="noopener noreferrer">palomas mensajeras, 1884</a>.</p>
     </footer>
 
-    <script src="script.js?v=20261130-afrwidgets"></script>
+    <script src="script.js?v=20261201-menu"></script>
     <script src="net.js?v=20261111-quieta" defer></script>
     <script src="scenes.js?v=20261130-trilogia2" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
