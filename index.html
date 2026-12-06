@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261201-laboratorio">
+    <link rel="stylesheet" href="styles.css?v=20261206-ripcloud">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -864,6 +864,42 @@
                         </article>
                         </div>
 
+                        <!-- RIPCLOUD: nube de música propia con Worker, D1 y R2, a página completa -->
+                        <article id="ripcloud" class="ripcloud-destacado" aria-labelledby="ripcloud-title">
+                            <div class="ripcloud-cabeza hidden-element">
+                                <p class="case-index ripcloud-index">Aplicación full-stack / Workers + D1 + R2</p>
+                                <h3 id="ripcloud-title" class="ripcloud-titulo">RIPCLOUD</h3>
+                                <p class="ripcloud-sub">Mi música en mi propio dominio: la subo una vez y la escucho en streaming desde el iPhone o el ordenador, sin que ocupe espacio en ninguno.</p>
+                            </div>
+                            <figure class="ripcloud-app">
+                                <div class="ripcloud-estante">
+                                    <p class="ripcloud-etiqueta">Lanzamientos</p>
+                                    <ul aria-label="Lanzamientos de la cuenta demo">
+                                        <li><img src="/media/ripcloud/mareas-bajas.webp" width="480" height="480" loading="lazy" decoding="async" alt="Portada de Mareas bajas: un sol naranja que se pone sobre líneas de agua en azul marino."><b>Mareas bajas</b><span>Álbum · 3 canciones</span></li>
+                                        <li><img src="/media/ripcloud/calle-sombra.webp" width="480" height="480" loading="lazy" decoding="async" alt="Portada de Calle Sombra: escalones mostaza sobre negro."><b>Calle Sombra</b><span>Single · 2 versiones</span></li>
+                                        <li><img src="/media/ripcloud/pulso-404.webp" width="480" height="480" loading="lazy" decoding="async" alt="Portada de Pulso 404: círculos concéntricos blancos sobre rojo."><b>Pulso 404</b><span>Single</span></li>
+                                    </ul>
+                                </div>
+                                <div class="ripcloud-reproductor">
+                                    <div class="ripcloud-pista">
+                                        <img src="/media/ripcloud/calle-sombra.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+                                        <p><b>Calle Sombra</b><span>Los Tejados</span></p>
+                                        <p class="ripcloud-versiones" aria-label="Versiones"><span>Mezcla 1</span><span class="on">Mezcla 2</span></p>
+                                    </div>
+                                    <svg class="ripcloud-onda" viewBox="0 0 478 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="20" width="3" height="24" rx="1.5"/><rect x="5" y="20" width="3" height="24" rx="1.5"/><rect x="10" y="15" width="3" height="34" rx="1.5"/><rect x="15" y="18" width="3" height="28" rx="1.5"/><rect x="20" y="19.5" width="3" height="25" rx="1.5"/><rect x="25" y="26" width="3" height="12" rx="1.5"/><rect x="30" y="20.5" width="3" height="23" rx="1.5"/><rect x="35" y="22" width="3" height="20" rx="1.5"/><rect x="40" y="0" width="3" height="64" rx="1.5"/><rect x="45" y="14.5" width="3" height="35" rx="1.5"/><rect x="50" y="6.5" width="3" height="51" rx="1.5"/><rect x="55" y="15.5" width="3" height="33" rx="1.5"/><rect x="60" y="6" width="3" height="52" rx="1.5"/><rect x="65" y="22.5" width="3" height="19" rx="1.5"/><rect x="70" y="9.5" width="3" height="45" rx="1.5"/><rect x="75" y="16.5" width="3" height="31" rx="1.5"/><rect x="80" y="9.5" width="3" height="45" rx="1.5"/><rect x="85" y="18" width="3" height="28" rx="1.5"/><rect x="90" y="7" width="3" height="50" rx="1.5"/><rect x="95" y="16" width="3" height="32" rx="1.5"/><rect x="100" y="10" width="3" height="44" rx="1.5"/><rect x="105" y="23.5" width="3" height="17" rx="1.5"/><rect x="110" y="9.5" width="3" height="45" rx="1.5"/><rect x="115" y="14" width="3" height="36" rx="1.5"/><rect x="120" y="0.5" width="3" height="63" rx="1.5"/><rect x="125" y="14.5" width="3" height="35" rx="1.5"/><rect x="130" y="7.5" width="3" height="49" rx="1.5"/><rect x="135" y="15" width="3" height="34" rx="1.5"/><rect x="140" y="4" width="3" height="56" rx="1.5"/><rect x="145" y="23.5" width="3" height="17" rx="1.5"/><rect x="150" y="5" width="3" height="54" rx="1.5"/><rect x="155" y="15.5" width="3" height="33" rx="1.5"/><rect x="160" y="10" width="3" height="44" rx="1.5"/><rect x="165" y="19" width="3" height="26" rx="1.5"/><rect x="170" y="6.5" width="3" height="51" rx="1.5"/><rect x="175" y="13" width="3" height="38" rx="1.5"/><rect x="180" y="9.5" width="3" height="45" rx="1.5"/><rect x="185" y="24.5" width="3" height="15" rx="1.5"/><rect x="190" y="10.5" width="3" height="43" rx="1.5"/><rect x="195" y="14.5" width="3" height="35" rx="1.5"/><rect x="200" y="0.5" width="3" height="63" rx="1.5"/><rect x="205" y="15" width="3" height="34" rx="1.5"/><rect x="210" y="7.5" width="3" height="49" rx="1.5"/><rect x="215" y="14.5" width="3" height="35" rx="1.5"/><rect x="220" y="6" width="3" height="52" rx="1.5"/><rect x="225" y="23.5" width="3" height="17" rx="1.5"/><rect x="230" y="9" width="3" height="46" rx="1.5"/><rect x="235" y="15.5" width="3" height="33" rx="1.5"/><rect x="240" y="10.5" width="3" height="43" rx="1.5"/><rect x="245" y="18.5" width="3" height="27" rx="1.5"/><rect x="250" y="9" width="3" height="46" rx="1.5"/><rect x="255" y="16" width="3" height="32" rx="1.5"/><rect x="260" y="10.5" width="3" height="43" rx="1.5"/><rect x="265" y="23.5" width="3" height="17" rx="1.5"/><rect x="270" y="9.5" width="3" height="45" rx="1.5"/><rect x="275" y="13.5" width="3" height="37" rx="1.5"/><rect x="280" y="2.5" width="3" height="59" rx="1.5"/><rect x="285" y="14.5" width="3" height="35" rx="1.5"/><rect x="290" y="8.5" width="3" height="47" rx="1.5"/><rect x="295" y="15.5" width="3" height="33" rx="1.5"/><rect x="300" y="7" width="3" height="50" rx="1.5"/><rect x="305" y="23.5" width="3" height="17" rx="1.5"/><rect x="310" y="8.5" width="3" height="47" rx="1.5"/><rect x="315" y="15.5" width="3" height="33" rx="1.5"/><rect x="320" y="10" width="3" height="44" rx="1.5"/><rect x="325" y="19.5" width="3" height="25" rx="1.5"/><rect x="330" y="6.5" width="3" height="51" rx="1.5"/><rect x="335" y="13.5" width="3" height="37" rx="1.5"/><rect x="340" y="8.5" width="3" height="47" rx="1.5"/><rect x="345" y="23.5" width="3" height="17" rx="1.5"/><rect x="350" y="12.5" width="3" height="39" rx="1.5"/><rect x="355" y="14" width="3" height="36" rx="1.5"/><rect x="360" y="1" width="3" height="62" rx="1.5"/><rect x="365" y="14.5" width="3" height="35" rx="1.5"/><rect x="370" y="7.5" width="3" height="49" rx="1.5"/><rect x="375" y="14.5" width="3" height="35" rx="1.5"/><rect x="380" y="6" width="3" height="52" rx="1.5"/><rect x="385" y="22" width="3" height="20" rx="1.5"/><rect x="390" y="8.5" width="3" height="47" rx="1.5"/><rect x="395" y="15" width="3" height="34" rx="1.5"/><rect x="400" y="13" width="3" height="38" rx="1.5"/><rect x="405" y="18" width="3" height="28" rx="1.5"/><rect x="410" y="8.5" width="3" height="47" rx="1.5"/><rect x="415" y="16" width="3" height="32" rx="1.5"/><rect x="420" y="10.5" width="3" height="43" rx="1.5"/><rect x="425" y="23.5" width="3" height="17" rx="1.5"/><rect x="430" y="10.5" width="3" height="43" rx="1.5"/><rect x="435" y="14.5" width="3" height="35" rx="1.5"/><rect x="440" y="0.5" width="3" height="63" rx="1.5"/><rect x="445" y="15" width="3" height="34" rx="1.5"/><rect x="450" y="7.5" width="3" height="49" rx="1.5"/><rect x="455" y="16.5" width="3" height="31" rx="1.5"/><rect x="460" y="12.5" width="3" height="39" rx="1.5"/><rect x="465" y="26" width="3" height="12" rx="1.5"/><rect x="470" y="26" width="3" height="12" rx="1.5"/><rect x="475" y="29.5" width="3" height="5" rx="1.5"/></svg>
+                                    <p class="ripcloud-tiempos"><span data-ripcloud-tiempo>0:31</span><span>1:12</span></p>
+                                </div>
+                                <figcaption>Al bajar suena la Mezcla 2 de «Calle Sombra», una de las pistas que sintetiza la demo: la forma de onda es la barra de progreso, como en la app.</figcaption>
+                            </figure>
+                            <div class="ripcloud-pie hidden-element">
+                                <p>Un Worker en TypeScript con D1 y R2, sin framework. Sirve el audio con peticiones Range (lo que pide Safari en el iPhone), sube en trozos de 8 MB, da 100 MB a cada cuenta y deja que yo cree cuentas sin límite desde un panel de admin. Cada canción guarda sus versiones, los lanzamientos van como álbum o como singles con portada propia y cualquier canción se comparte con un enlace que suena sin cuenta. En el iPhone se añade a la pantalla de inicio desde Safari.</p>
+                                <div class="case-links ripcloud-links">
+                                    <a href="/proyecto/ripcloud/">Probar la demo</a>
+                                    <a href="https://github.com/CODIGOAFRX/ripcloud" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
                         <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">
                             <div class="palimpsesto-cabeza hidden-element">
@@ -1460,7 +1496,7 @@
 
     <script src="script.js?v=20261201-menu"></script>
     <script src="net.js?v=20261111-quieta" defer></script>
-    <script src="scenes.js?v=20261130-trilogia2" defer></script>
+    <script src="scenes.js?v=20261206-ripcloud" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
     <script src="intro.js?v=20261020-corte" defer></script>
     <script src="malla.js?v=20261115-malla" defer></script>

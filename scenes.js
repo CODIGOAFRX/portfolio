@@ -796,6 +796,30 @@
         };
     }
 
+    // RIPCLOUD: al cruzar la pantalla avanza la canción; la onda se rellena en rosa y el contador va de 0:00 a 1:12,
+    // como el scrubber de la app
+    function ripcloudScene(onda) {
+        const barras = [...onda.querySelectorAll('rect')];
+        const tiempo = onda.closest('.ripcloud-reproductor')?.querySelector('[data-ripcloud-tiempo]');
+        if (!barras.length || !tiempo) return null;
+        onda.classList.add('vivo');
+        const DURACION = 72;
+        let last = -1;
+        return {
+            measure() {},
+            update() {
+                const p = smooth(0.15, 0.6, crossing(onda));
+                if (Math.abs(p - last) < 0.0005) return false;
+                last = p;
+                const hasta = Math.round(p * barras.length);
+                barras.forEach((b, i) => b.classList.toggle('on', i < hasta));
+                const s = Math.round(p * DURACION);
+                tiempo.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+                return false;
+            },
+        };
+    }
+
     // Ubuntu junto a Windows: al cruzar la pantalla, la cuerda recorre los ocho largos del croquis y cada reunión se
     // rellena al llegar; el descenso se queda discontinuo, como en la guía
     function dualScene(fig) {
@@ -904,12 +928,14 @@
     const ciudad = document.querySelector('.nocturna-ciudad');
     const podaFig = document.querySelector('.poda-ventana');
     const dualFig = document.querySelector('.dual-croquis');
+    const ripcloudOnda = document.querySelector('.ripcloud-onda');
     const arbol = document.querySelector('.milenario-corte');
     [timeline && timelineScene(timeline), production && portalScene(production), stack && orbitScene(stack),
         trilogia && trilogiaScene(trilogia),
         boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
         capas && capasScene(capas), mediatriz && mediatrizScene(mediatriz), ciudad && ciudadScene(ciudad),
-        arbol && arbolScene(arbol), podaFig && podaScene(podaFig), dualFig && dualScene(dualFig)]
+        arbol && arbolScene(arbol), podaFig && podaScene(podaFig), dualFig && dualScene(dualFig),
+        ripcloudOnda && ripcloudScene(ripcloudOnda)]
         .forEach(s => s && scenes.push(s));
     if (!scenes.length) return;
 
