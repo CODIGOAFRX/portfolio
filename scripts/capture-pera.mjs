@@ -12,7 +12,8 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const wanted = (name) => !only || only.includes(name);
 
 const browser = await chromium.launch({ channel: 'chrome' });
-const HIDE_BANNER = '.demo-banner { display: none !important; } *, *::before, *::after { caret-color: transparent !important; }';
+// Se ocultan la franja de la demo y los avisos de consultas que la demo publicada no lleva grabadas.
+const HIDE_BANNER = '.demo-banner, .modal-panel .inline-error { display: none !important; } *, *::before, *::after { caret-color: transparent !important; }';
 
 async function page(viewport, scale) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, locale: 'es-ES', colorScheme: 'light', isMobile: viewport.width < 600, hasTouch: viewport.width < 600 });

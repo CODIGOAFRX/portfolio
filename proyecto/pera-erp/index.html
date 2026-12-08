@@ -7,8 +7,8 @@
     <title>PERA ERP · Pedro Gómez</title>
     <meta name="description"
         content="PERA ERP: presupuestos, facturas con Veri*Factu, cobros, compras, TPV y almacén en un ERP web para pymes. Caso de estudio y demo con datos inventados.">
-    <meta name="theme-color" content="#f3f6f1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e1611" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/svg+xml" href="/proyecto/pera-erp/favicon.svg">
     <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/pera-erp">
@@ -20,10 +20,10 @@
     <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/pera-erp">
     <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/pera-erp/media/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="/proyecto/pera-erp/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/proyecto/pera-erp/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/proyecto/pera-erp/media/resumen.webp" as="image">
-    <link rel="stylesheet" href="/proyecto/pera-erp/pera.css?v=20261017">
-    <script src="/proyecto/pera-erp/pera.js?v=20261017" defer></script>
+    <link rel="stylesheet" href="/proyecto/pera-erp/pera.css?v=20261208">
+    <script src="/proyecto/pera-erp/pera.js?v=20261208" defer></script>
 </head>
 
 <body>
@@ -38,7 +38,6 @@
             <a href="#flujo">Cómo funciona</a>
             <a href="#verifactu">Veri*Factu</a>
             <a href="#por-dentro">Por dentro</a>
-            <a href="#video">Vídeo</a>
         </nav>
         <a class="button button-small" href="/proyecto/pera-erp/app/">Probar la demo</a>
     </header>
@@ -56,7 +55,7 @@
                         <p class="hero-lead">Presupuestos, facturas con Veri*Factu, cobros, compras, TPV y almacén. Un ERP completo para pymes que funciona en el navegador.</p>
                         <div class="hero-actions">
                             <a class="button" href="/proyecto/pera-erp/app/">Probar la demo</a>
-                            <a class="button button-ghost" href="#video">Ver el vídeo</a>
+                            <a class="button button-ghost" href="#flujo">Cómo funciona</a>
                         </div>
                     </div>
                     <div class="hero-slot" aria-hidden="true"></div>
@@ -68,15 +67,15 @@
                         <span>pedrogomez.dev/proyecto/pera-erp/app</span>
                     </div>
                     <div class="browser-screen">
-                        <img class="dive-shot is-active" src="/proyecto/pera-erp/media/resumen.webp" width="2160" height="1350" alt="Resumen del negocio en PERA: facturado este mes, ritmo frente al mes anterior y perspectiva de seis meses">
+                        <img class="dive-shot is-active" src="/proyecto/pera-erp/media/resumen.webp" width="2160" height="1350" alt="Inicio de PERA: lo facturado en el mes, el ritmo frente al mes anterior, la agenda de hoy y los últimos documentos">
                         <img class="dive-shot" src="/proyecto/pera-erp/media/ventas.webp" width="2160" height="1350" loading="lazy" alt="Lista de ventas con presupuestos, albaranes y facturas con su marca Veri*Factu">
                         <img class="dive-shot" src="/proyecto/pera-erp/media/almacen.webp" width="2160" height="1350" loading="lazy" alt="Existencias del almacén con la ubicación de cada artículo">
                     </div>
                     <figcaption class="dive-captions">
-                        <div class="dive-tabs" aria-hidden="true"><span class="is-active">Resumen</span><span>Ventas</span><span>Almacén</span></div>
+                        <div class="dive-tabs" aria-hidden="true"><span class="is-active">Inicio</span><span>Ventas</span><span>Almacén</span></div>
                         <div class="dive-caption is-active">
                             <strong>Todo el negocio, de un vistazo.</strong>
-                            <span>Lo facturado, el ritmo frente al mes anterior y los últimos seis meses, nada más entrar.</span>
+                            <span>Lo facturado, el ritmo frente al mes anterior y la agenda de hoy, nada más entrar.</span>
                         </div>
                         <div class="dive-caption">
                             <strong>Cada documento, con su rastro.</strong>
@@ -147,7 +146,6 @@
             <div class="wrap">
                 <div class="vf-panel">
                     <div class="vf-copy reveal">
-                        <p class="eyebrow">Veri*Factu</p>
                         <h2>Cada factura, lista para Hacienda.</h2>
                         <p>Al expedir una factura, PERA genera su registro de facturación con huella, QR tributario y XML, y lo remite solo a la AEAT.</p>
                         <ul class="vf-facts">
@@ -158,7 +156,6 @@
                         <p class="vf-note">En la demo los registros son reales, pero no se remite nada a la AEAT.</p>
                     </div>
                     <div class="vf-visual">
-                        <img class="vf-block" src="/proyecto/pera-erp/media/verifactu-bloque.webp" width="1497" height="626" loading="lazy" alt="Bloque Veri*Factu de una factura: número de registro, emisor, huella, encadenamiento y QR tributario">
                         <img class="vf-page" src="/proyecto/pera-erp/media/verifactu.webp" width="2160" height="1350" loading="lazy" alt="Seguimiento de Veri*Factu con el estado de cada registro ante la AEAT">
                     </div>
                 </div>
@@ -212,7 +209,6 @@
         <section id="por-dentro" class="inside">
             <div class="wrap">
                 <header class="section-head reveal">
-                    <p class="eyebrow">Por dentro</p>
                     <h2>Cómo está construido.</h2>
                 </header>
                 <div class="bento">
@@ -239,8 +235,8 @@
                         <p>migraciones Flyway. Una migración aplicada no se vuelve a tocar.</p>
                     </article>
                     <article class="cell cell-origin reveal">
-                        <h3>Nace para renovar un ERP en Visual FoxPro.</h3>
-                        <p>Las 150 opciones de menú de DimproCristalWin se inventariaron leyendo su código fuente, y se traen a PERA comprobando cada regla con datos reales.</p>
+                        <h3>Cada regla, comprobada con datos reales.</h3>
+                        <p>Presupuestos, series, cobros, comisiones o Veri*Factu: cada cálculo se prueba con datos de empresas reales antes de darlo por bueno.</p>
                     </article>
                     <article class="cell cell-stack reveal">
                         <h3>Multiempresa desde la base.</h3>
@@ -250,18 +246,6 @@
                             <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Vitest</li><li>JWT</li>
                         </ul>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="video" class="video">
-            <div class="wrap">
-                <h2 class="reveal">PERA en cuarenta segundos.</h2>
-                <div class="video-frame reveal">
-                    <video controls preload="none" playsinline poster="/proyecto/pera-erp/media/video-poster.webp" width="1920" height="1080">
-                        <source src="/proyecto/pera-erp/media/pera-erp.mp4" type="video/mp4">
-                        Tu navegador no puede reproducir el vídeo. <a href="/proyecto/pera-erp/media/pera-erp.mp4">Descárgalo aquí</a>.
-                    </video>
                 </div>
             </div>
         </section>

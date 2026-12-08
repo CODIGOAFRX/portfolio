@@ -1,0 +1,1 @@
+import{h as e,v as t}from"./DataState-BbvD7li-.js";var n=t();function r({es:t,en:r}){let{language:i}=e();return(0,n.jsx)(`caption`,{className:`sr-only`,children:i===`es`?t:r})}export{r as t};

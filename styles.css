@@ -3049,21 +3049,31 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 /* ------------------------------------------------------------------
-   PERA ERP: proyecto destacado. Bloque con el verde de la marca de PERA
-   (el de la propia aplicación) para que se lea como proyecto principal,
-   igual que AFR-MIND tiene su bloque oscuro. Pantallas reales de la demo.
+   PERA ERP: proyecto destacado. Bloque en la tinta de PERA con su índigo
+   y su letra (Hanken Grotesk), los de la propia aplicación, para que se lea
+   como proyecto principal, igual que AFR-MIND tiene su bloque oscuro.
+   Pantallas reales de la demo.
    ------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Hanken Grotesk';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('/proyecto/pera-erp/fonts/hanken-grotesk-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .pera {
     margin-bottom: clamp(5rem, 12vh, 9rem);
     padding: clamp(2.2rem, 6vw, 6rem);
-    background: #13261b;
-    color: #eef4ee;
+    background: #0b0b0c;
+    color: #f2f2f3;
     position: relative;
     overflow: hidden;
 }
 
 .pera .pera-index {
-    color: #9db5a3;
+    color: #a4a4aa;
     margin-bottom: 1.5rem;
 }
 
@@ -3074,7 +3084,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     height: 7px;
     margin-right: 0.7rem;
     border-radius: 50%;
-    background: #5fd68a;
+    background: #aaadff;
     transform: translateY(-1px);
 }
 
@@ -3091,17 +3101,18 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .pera-mark {
     width: clamp(56px, 8vw, 120px);
     height: auto;
-    border-radius: 22%;
+    border-radius: 27%;
+    box-shadow: 0 0 0 1px #2a2a2f;
     flex: 0 0 auto;
 }
 
 .pera-title {
-    font-family: var(--font-heading);
-    color: #eef4ee;
+    font-family: 'Hanken Grotesk', var(--font-body, Arial), sans-serif;
+    color: #f2f2f3;
     font-size: clamp(4rem, 10vw, 11rem);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 0.85;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.055em;
     white-space: nowrap;
 }
 
@@ -3114,15 +3125,15 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .pera-sub {
-    font-family: var(--font-heading);
+    font-family: 'Hanken Grotesk', var(--font-body, Arial), sans-serif;
     font-size: clamp(1.6rem, 2.6vw, 2.5rem);
-    font-style: italic;
+    font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
 
 .pera-intro p {
-    color: #b3c6b8;
+    color: #b4b4ba;
     font-size: 1.05rem;
     line-height: 1.7;
 }
@@ -3132,7 +3143,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .pera-intro strong {
-    color: #eef4ee;
+    color: #f2f2f3;
     font-weight: 600;
 }
 
@@ -3146,8 +3157,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .pera-browser {
     display: block;
     overflow: hidden;
-    border: 1px solid #2c4335;
-    background: #0d1a12;
+    border: 1px solid #2a2a2f;
+    background: #141416;
     box-shadow: 0 50px 120px rgba(0, 0, 0, 0.45);
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -3163,8 +3174,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    border-bottom: 1px solid #2c4335;
-    color: #9db5a3;
+    border-bottom: 1px solid #2a2a2f;
+    color: #a4a4aa;
     font-family: 'Courier New', monospace;
     font-size: 0.72rem;
 }
@@ -3176,7 +3187,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .pera-bar strong {
-    color: #eef4ee;
+    color: #f2f2f3;
     font: inherit;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -3187,7 +3198,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     position: relative;
     display: block;
     aspect-ratio: 16 / 10;
-    background: #f5f7f3;
+    background: #fafafa;
 }
 
 .pera-screen img {
@@ -3222,9 +3233,9 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     bottom: 0;
     width: 21%;
     overflow: hidden;
-    border: 7px solid #0d1a12;
+    border: 7px solid #141416;
     border-radius: 30px;
-    background: #0d1a12;
+    background: #141416;
     box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
 }
 
@@ -3251,21 +3262,21 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top left;
-    border: 1px solid #2c4335;
+    border: 1px solid #2a2a2f;
     margin-bottom: 1.2rem;
 }
 
 .pera-modules h4 {
-    font-family: var(--font-heading);
+    font-family: 'Hanken Grotesk', var(--font-body, Arial), sans-serif;
     font-size: 1.35rem;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
 }
 
 .pera-modules p {
     margin-top: 0.5rem;
-    color: #b3c6b8;
+    color: #b4b4ba;
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -3288,38 +3299,38 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 
 .pera-figures strong {
     display: block;
-    font-family: var(--font-heading);
+    font-family: 'Hanken Grotesk', var(--font-body, Arial), sans-serif;
     font-size: clamp(3rem, 5vw, 4.6rem);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: #8ee6ab;
+    color: #aaadff;
 }
 
 .pera-figures span {
     display: block;
     margin-top: 0.6rem;
-    color: #b3c6b8;
+    color: #b4b4ba;
     font-size: 0.92rem;
     line-height: 1.5;
 }
 
 .pera .pera-facts {
     margin: 0;
-    border-top-color: #2c4335;
+    border-top-color: #2a2a2f;
 }
 
 .pera .pera-facts div {
     grid-template-columns: 160px 1fr;
-    border-bottom-color: #2c4335;
+    border-bottom-color: #2a2a2f;
 }
 
 .pera .pera-facts dt {
-    color: #9db5a3;
+    color: #a4a4aa;
 }
 
 .pera .pera-facts dd {
-    color: #d5e2d8;
+    color: #d4d4d7;
 }
 
 .pera-links {
@@ -3330,15 +3341,15 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .pera-links a {
-    color: #eef4ee;
+    color: #f2f2f3;
 }
 
 .pera-links a:first-child {
-    border-bottom-color: #5fd68a;
+    border-bottom-color: #aaadff;
 }
 
 .text-link-pera {
-    border-bottom-color: #1d8a44;
+    border-bottom-color: #4b4fd1;
 }
 
 @media (max-width: 900px) {

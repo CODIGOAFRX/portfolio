@@ -1,0 +1,1 @@
+import{v as e}from"./DataState-BbvD7li-.js";var t=e();function n({art:e,title:n,description:r,aside:i,as:a=`h2`}){return(0,t.jsxs)(`div`,{className:`section-intro`,children:[e,(0,t.jsxs)(`div`,{className:`section-intro-copy`,children:[(0,t.jsx)(a,{children:n}),(0,t.jsx)(`p`,{children:r})]}),i&&(0,t.jsx)(`div`,{className:`section-intro-aside`,children:i})]})}export{n as t};
