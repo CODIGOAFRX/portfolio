@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261208-pera">
+    <link rel="stylesheet" href="styles.css?v=20261209-mealsaf2">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -863,7 +863,8 @@
                         </article>
                         </div>
 
-                        <!-- RIPCLOUD: nube de música propia con Worker, D1 y R2, a página completa -->
+                        <!-- RIPCLOUD y MealsAF: dos apps full-stack en Workers, una junto a otra -->
+                        <div class="mundos mundos--apps">
                         <article id="ripcloud" class="ripcloud-destacado" aria-labelledby="ripcloud-title">
                             <div class="ripcloud-cabeza hidden-element">
                                 <p class="case-index ripcloud-index">Aplicación full-stack / Workers + D1 + R2</p>
@@ -898,6 +899,39 @@
                                 </div>
                             </div>
                         </article>
+
+                        <article id="mealsaf" class="mealsaf-destacado" aria-labelledby="mealsaf-title">
+                            <div class="mealsaf-cabeza hidden-element">
+                                <p class="case-index mealsaf-index">App diaria / Workers + D1 + PayPal</p>
+                                <h3 id="mealsaf-title" class="mealsaf-titulo">MealsAF</h3>
+                                <p class="mealsaf-sub">El menú de la semana y la compra de Mercadona que sale de él, en envases enteros y con el total sin trampas.</p>
+                            </div>
+                            <figure class="mealsaf-app">
+                                <div class="mealsaf-muestra" aria-hidden="true">
+                                    <div class="mealsaf-barra"><strong>Semana del 14 al 20 de diciembre</strong><em>Ejemplo</em></div>
+                                    <div class="mealsaf-escala"><i class="hecho"></i><i class="sobras"></i><i class="casa"></i><i class="fuera"></i><i class="casa"></i><i class="sinplan"></i><i class="vacio"></i></div>
+                                    <div class="mealsaf-dias">
+                                        <div class="mealsaf-turno hecho"><span>Lun 14</span><b>Lentejas estofadas</b><em>Hecho</em></div>
+                                        <div class="mealsaf-turno sobras"><span>Mar 15</span><b>Sobras: lentejas</b><em>Sobras</em></div>
+                                        <div class="mealsaf-turno casa"><span>Mié 16</span><b>Merluza al horno</b><em>En casa</em></div>
+                                        <div class="mealsaf-turno fuera"><span>Jue 17</span><b>Comen fuera</b><em>Fuera</em></div>
+                                    </div>
+                                    <div class="mealsaf-compra">
+                                        <p><span>Compra · 14 líneas</span><b>31,46 €</b></p>
+                                        <div class="mealsaf-total"><i class="v"></i><i class="u"></i><i class="n"></i></div>
+                                        <small>31,46 € verificado + 4,10 € sin verificar + 1 sin valorar</small>
+                                    </div>
+                                </div>
+                                <figcaption>Cada estado tiene un color y nada más lo usa: hecho, en casa, sobras, fuera y sin planificar. Datos de ejemplo.</figcaption>
+                            </figure>
+                            <div class="mealsaf-pie hidden-element">
+                                <p>Un Worker en JavaScript con D1, sin framework. Convierte los ingredientes en envases reales (750&nbsp;g en bandejas de 500&nbsp;g son 2 bandejas y sobran 250&nbsp;g), descuenta solo la despensa confirmada y nunca cuenta un precio que falta como cero. Guarda lo que de verdad se cocinó para repetirlo, cobra 5&nbsp;€ una vez con PayPal y deja que mi agente publique la semana con una credencial limitada. En el iPhone se añade a la pantalla de inicio.</p>
+                                <div class="case-links mealsaf-links">
+                                    <a href="/proyecto/mealsaf/">Abrir MealsAF</a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
 
                         <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
                         <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">

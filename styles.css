@@ -7863,3 +7863,133 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     .ripcloud-estante ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ripcloud-pista .ripcloud-versiones { margin-left: 0; }
 }
+
+/* ---------- MealsAF: el blanco, la tinta y la escala de estados de la app, con su Geist ---------- */
+@font-face {
+    font-family: 'Geist MealsAF';
+    src: url('media/mealsaf/geist.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.mealsaf-destacado {
+    --ma-fondo: #ffffff;
+    --ma-lienzo: #f4f5f6;
+    --ma-tinta: #0f1720;
+    --ma-tinta-2: #3d4652;
+    --ma-tenue: #5f6874;
+    --ma-linea: #e7e9ec;
+    --ma-hecho: #1e8f4e;   --ma-hecho-t: #16703c;
+    --ma-casa: #8cc63f;    --ma-casa-t: #44700f;
+    --ma-sobras: #f2b705;  --ma-sobras-t: #7f5a00;
+    --ma-fuera: #e8722a;   --ma-fuera-t: #a8440c;
+    --ma-sinplan: #d6372b;
+    --relleno: clamp(2.2rem, 6vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: clamp(5rem, 12vh, 9rem);
+    padding: var(--relleno);
+    background: var(--ma-fondo);
+    color: var(--ma-tinta);
+    border: 1px solid var(--ma-linea);
+    font-family: 'Geist MealsAF', Arial, Helvetica, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.mealsaf-destacado ::selection { background: #c9e5a3; color: var(--ma-tinta); }
+.mealsaf-cabeza { container-type: inline-size; }
+.mealsaf-destacado .mealsaf-index { color: var(--ma-tenue); margin-bottom: 1.2rem; }
+
+.mealsaf-titulo {
+    font-family: inherit;
+    font-size: clamp(3rem, 15cqi, 9.5rem);
+    font-weight: 650;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    color: var(--ma-tinta);
+}
+
+.mealsaf-sub {
+    max-width: 34ch;
+    margin-top: clamp(1.4rem, 3vh, 2.2rem);
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    line-height: 1.45;
+    color: var(--ma-tinta-2);
+}
+
+.mealsaf-app { margin: clamp(2rem, 6vh, 4rem) 0 0; }
+.mealsaf-muestra {
+    padding: clamp(0.9rem, 1.8vw, 1.25rem);
+    border: 1px solid var(--ma-linea);
+    border-radius: 14px;
+    background: var(--ma-lienzo);
+}
+.mealsaf-barra { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
+.mealsaf-barra strong { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.mealsaf-barra em { font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ma-tenue); }
+
+.mealsaf-escala { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; height: 10px; margin-bottom: 0.9rem; }
+.mealsaf-escala i, .mealsaf-total i { border-radius: 3px; }
+.mealsaf-escala .hecho { background: var(--ma-hecho); }
+.mealsaf-escala .casa { background: var(--ma-casa); }
+.mealsaf-escala .sobras { background: var(--ma-sobras); }
+.mealsaf-escala .fuera { background: var(--ma-fuera); }
+.mealsaf-escala .sinplan { background: var(--ma-sinplan); }
+.mealsaf-escala .vacio { background: var(--ma-linea); }
+
+.mealsaf-dias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.mealsaf-turno {
+    --st: var(--ma-linea);
+    --st-t: var(--ma-tenue);
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--st) 9%, var(--ma-fondo));
+}
+.mealsaf-turno.hecho { --st: var(--ma-hecho); --st-t: var(--ma-hecho-t); }
+.mealsaf-turno.casa { --st: var(--ma-casa); --st-t: var(--ma-casa-t); }
+.mealsaf-turno.sobras { --st: var(--ma-sobras); --st-t: var(--ma-sobras-t); }
+.mealsaf-turno.fuera { --st: var(--ma-fuera); --st-t: var(--ma-fuera-t); }
+.mealsaf-turno span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ma-tenue); }
+.mealsaf-turno b { overflow: hidden; font-size: 0.92rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.mealsaf-turno em { display: inline-flex; align-items: center; gap: 0.4rem; font-style: normal; font-size: 0.68rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--st-t); }
+.mealsaf-turno em::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--st); }
+
+.mealsaf-compra { display: grid; gap: 0.5rem; margin-top: 0.9rem; padding: 0.85rem 0.9rem; border-radius: 10px; background: var(--ma-fondo); border: 1px solid var(--ma-linea); }
+.mealsaf-compra p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; }
+.mealsaf-compra p span { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ma-tenue); }
+.mealsaf-compra p b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.mealsaf-total { display: grid; grid-template-columns: 31.46fr 4.1fr 2fr; gap: 3px; height: 8px; }
+.mealsaf-total .v { background: var(--ma-hecho); }
+.mealsaf-total .u { background: var(--ma-sobras); }
+.mealsaf-total .n { background: repeating-linear-gradient(135deg, var(--ma-linea) 0 3px, #c3c9d0 3px 5px); }
+.mealsaf-compra small { color: var(--ma-tenue); font-size: 0.8rem; }
+
+.mealsaf-app figcaption { margin-top: 1rem; max-width: 60ch; color: var(--ma-tenue); font-size: 0.85rem; line-height: 1.5; }
+
+.mealsaf-pie { display: grid; gap: 1.6rem; padding-top: clamp(2rem, 5vh, 3.5rem); }
+.mealsaf-pie p { max-width: 62ch; color: var(--ma-tinta-2); font-size: 0.95rem; line-height: 1.7; }
+.mealsaf-links a { color: var(--ma-tinta); border-bottom-color: var(--ma-hecho); }
+.mealsaf-links a:hover { color: var(--ma-hecho-t); }
+.mealsaf-links a:focus-visible { outline: 2px solid var(--ma-tinta); outline-offset: 4px; }
+
+/* RIPCLOUD y MealsAF a media página: cabecera, app y pie apilados; el pie baja al final */
+@media (min-width: 1100px) {
+    /* La regla de RIPCLOUD a página completa alinea al inicio: aquí cada bloque ocupa todo el ancho */
+    .mundos--apps .ripcloud-destacado { align-items: stretch; }
+    .mundos--apps .ripcloud-app { margin-top: clamp(2rem, 4vh, 3rem); }
+    .mundos--apps :is(.ripcloud-pie, .mealsaf-pie) {
+        align-self: stretch;
+        margin-top: auto;
+        padding-top: clamp(2rem, 4vh, 3rem);
+    }
+    .mundos--apps :is(.ripcloud-sub, .mealsaf-sub) { font-size: clamp(1rem, 1.25vw, 1.2rem); }
+    .mundos--apps :is(.ripcloud-pie, .mealsaf-pie) p { font-size: 0.96rem; }
+}
+
+@media (max-width: 520px) {
+    .mealsaf-dias { grid-template-columns: minmax(0, 1fr); }
+    .mealsaf-turno:nth-child(n + 4) { display: none; }
+}
