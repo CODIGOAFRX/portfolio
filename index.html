@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261212-riesgoaf">
+    <link rel="stylesheet" href="styles.css?v=20261212-pareja-af">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -724,28 +724,6 @@
                             </div>
                         </article>
 
-                        <article id="riesgoaf" aria-labelledby="riesgoaf-title">
-                            <div class="raf-intro">
-                                <p class="case-index">Riesgo de carteras / Monte Carlo</p>
-                                <h3 id="riesgoaf-title"><img src="/media/riesgoaf/logo.svg" width="48" height="40" alt="">RiesgoAF</h3>
-                                <p class="raf-lead">¿Qué posiciones concentran las pérdidas si cae la bolsa, suben los tipos o se debilita el dólar?</p>
-                                <p class="raf-detail">Simula 50.000 escenarios, gira la distribución en 3D y compara el peso de cada activo con su aportación al riesgo. Puedes importar tu propio CSV sin enviarlo al servidor.</p>
-                                <div class="case-links">
-                                    <a href="/proyecto/riesgoaf/">Probar RiesgoAF <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-                                    <a href="https://github.com/CODIGOAFRX/RiesgoAF" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                            <figure class="raf-demo">
-                                <div class="raf-key"><span>50 lotes × 1.000 escenarios</span><span>Peor 5 %</span></div>
-                                <video width="1024" height="400" muted playsinline preload="none" controls
-                                    poster="/media/riesgoaf/distribucion.webp" src="/media/riesgoaf/simulacion.mp4"
-                                    aria-label="Distribución de los resultados simulados. Las mayores pérdidas aparecen en coral."></video>
-                                <button type="button" class="raf-play" hidden>Reproducir simulación</button>
-                                <figcaption>En la cartera de ejemplo, el S&amp;P 500 pesa un <strong>30,8 %</strong> y explica el <strong>45,5 %</strong> de la pérdida media en el peor 5 % de los escenarios a diez días.</figcaption>
-                            </figure>
-                            <p class="raf-tech">Java 21 · Spring Boot · TeaVM · Web Workers · Cloudflare</p>
-                        </article>
-
                         <!-- AFORO y Consigna: dos demos en Cloudflare Workers, una junto a otra -->
                         <div class="mundos mundos--demos">
                         <article id="aforo" class="case-study hidden-element">
@@ -955,9 +933,9 @@
                         </article>
                         </div>
 
-                        <!-- LibretAF: tareas y notas en las que también escriben mis agentes, a página completa -->
+                        <div class="pareja-af">
                         <article id="libretaf" class="libretaf-destacado" aria-labelledby="libretaf-title">
-                            <div class="libretaf-cabeza hidden-element">
+                            <div class="libretaf-cabeza">
                                 <p class="case-index libretaf-index">App diaria / Workers + D1 + Durable Objects</p>
                                 <h3 id="libretaf-title" class="libretaf-titulo">Libret<span>AF</span></h3>
                                 <p class="libretaf-sub">Tareas con check y notas rápidas en las que también escriben mis agentes: cada mañana me dejan el día preparado y yo solo voy tachando.</p>
@@ -994,7 +972,7 @@ Authorization: Bearer laf_…
                                 </div>
                                 <figcaption>Al bajar, la petición de un agente llega a la hoja del día. Lo que escribe un agente lleva una raya doble y su nombre; lo hecho se tacha. Datos de ejemplo.</figcaption>
                             </figure>
-                            <div class="libretaf-pie hidden-element">
+                            <div class="libretaf-pie">
                                 <p>Un Worker de Cloudflare en JavaScript, sin framework. Las cuentas, las sesiones y las claves de API van en D1, y cada clave se guarda como hash. Cada cuenta tiene un Durable Object con SQLite para sus tareas y notas, que avisa por WebSocket a todas las pestañas abiertas. La web y los agentes usan la misma API, y cada clave lleva el nombre de su agente, así que siempre se sabe quién escribió qué.</p>
                                 <div class="case-links libretaf-links">
                                     <a href="/proyecto/libretaf/">Abrir LibretAF</a>
@@ -1002,6 +980,31 @@ Authorization: Bearer laf_…
                                 </div>
                             </div>
                         </article>
+
+                        <article id="riesgoaf" aria-labelledby="riesgoaf-title">
+                            <div class="raf-intro">
+                                <p class="case-index">Riesgo de carteras / Monte Carlo</p>
+                                <h3 id="riesgoaf-title"><img src="/media/riesgoaf/logo.svg" width="48" height="40" alt="">RiesgoAF</h3>
+                                <p class="raf-lead">¿Qué posiciones concentran las pérdidas si cae la bolsa, suben los tipos o se debilita el dólar?</p>
+                            </div>
+                            <figure class="raf-demo">
+                                <div class="raf-key"><span>50 lotes × 1.000 escenarios</span><span>Peor 5 %</span></div>
+                                <video width="1024" height="400" muted playsinline preload="none" controls
+                                    poster="/media/riesgoaf/distribucion.webp" src="/media/riesgoaf/simulacion.mp4"
+                                    aria-label="Distribución de los resultados simulados. Las mayores pérdidas aparecen en coral."></video>
+                                <button type="button" class="raf-play" hidden>Reproducir simulación</button>
+                                <figcaption>En la cartera de ejemplo, el S&amp;P 500 pesa un <strong>30,8 %</strong> y explica el <strong>45,5 %</strong> de la pérdida media en el peor 5 % de los escenarios a diez días.</figcaption>
+                            </figure>
+                            <div class="raf-pie">
+                                <p class="raf-detail">Simula 50.000 escenarios, gira la distribución en 3D y compara el peso de cada activo con su aportación al riesgo. Puedes importar tu propio CSV sin enviarlo al servidor.</p>
+                                <p class="raf-tech">Java 21 · Spring Boot · TeaVM · Web Workers · Cloudflare</p>
+                                <div class="case-links">
+                                    <a href="/proyecto/riesgoaf/">Probar RiesgoAF <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+                                    <a href="https://github.com/CODIGOAFRX/RiesgoAF" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
 
                         <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
                         <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">

@@ -8004,6 +8004,26 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     font-display: swap;
 }
 
+.pareja-af {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 1.6vw, 1.75rem);
+    margin-bottom: clamp(5rem, 12vh, 9rem);
+}
+@media (min-width: 880px) {
+    .pareja-af { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.pareja-af > article {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 2.2vw, 2.4rem);
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 3.5rem);
+    scroll-margin-top: 5rem;
+}
+.pareja-af .case-index { margin-bottom: 1.15rem; font-size: .72rem; }
+.pareja-af .case-links { margin-top: auto; gap: .85rem 1.5rem; }
 .libretaf-destacado {
     --la-papel: #ffffff;
     --la-lienzo: #f2f2f0;
@@ -8014,23 +8034,17 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     --la-filete-2: #dededa;
     --la-rojo: #cf2e1d;
     --la-fresco: #f6f3e6;
-    --relleno: clamp(2.2rem, 6vw, 6rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: clamp(5rem, 12vh, 9rem);
-    padding: var(--relleno);
     background: var(--la-papel);
     color: var(--la-tinta);
     border: 1px solid var(--la-filete);
     font-family: 'Archivo LibretAF', Arial, Helvetica, sans-serif;
 }
 .libretaf-destacado ::selection { background: var(--la-tinta); color: var(--la-papel); }
-.libretaf-cabeza { container-type: inline-size; }
-.libretaf-destacado .libretaf-index { color: var(--la-tenue); margin-bottom: 1.2rem; }
+.libretaf-destacado .libretaf-index { color: var(--la-tenue); }
 
 .libretaf-titulo {
     font-family: inherit;
-    font-size: clamp(3.4rem, 16cqi, 10rem);
+    font-size: clamp(3.2rem, 15cqi, 6.5rem);
     font-weight: 900;
     font-stretch: 66%;
     line-height: 0.86;
@@ -8040,21 +8054,21 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .libretaf-titulo span { color: var(--la-rojo); }
 
 .libretaf-sub {
-    max-width: 36ch;
-    margin-top: clamp(1.4rem, 3vh, 2.2rem);
-    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    max-width: 47ch;
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 3.4cqi, 1.2rem);
     line-height: 1.45;
     color: var(--la-tinta-2);
 }
 
 /* La mesa: la petición del agente a un lado y la hoja del día al otro */
-.libretaf-mesa { margin: clamp(2rem, 6vh, 4rem) 0 0; }
+.libretaf-mesa { margin: 0; }
 .libretaf-escena {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
-    gap: clamp(1rem, 3vw, 2.5rem);
-    padding: clamp(1rem, 3vw, 2.5rem);
+    gap: .8rem;
+    padding: clamp(.7rem, 3cqi, 1.25rem);
     border-radius: 14px;
     background: var(--la-lienzo);
 }
@@ -8068,7 +8082,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .libretaf-peticion {
-    padding: 1rem 1.1rem;
+    padding: .8rem;
     border: 1px solid var(--la-filete-2);
     border-radius: 10px;
     background: var(--la-papel);
@@ -8080,17 +8094,18 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     border-block: 1px solid var(--la-filete);
     overflow: hidden;
     font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-    font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+    font-size: clamp(.69rem, 2cqi, .8rem);
     line-height: 1.6;
     color: var(--la-tinta-2);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 .libretaf-peticion pre b { color: var(--la-tinta); }
 .libretaf-respuesta { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--la-tenue); }
 .libretaf-respuesta b { color: var(--la-tinta); }
 
 .libretaf-hoja {
-    padding: 0 clamp(1rem, 2.4vw, 1.8rem) 0.6rem;
+    padding: 0 .9rem .5rem;
     border-radius: 12px;
     background: var(--la-papel);
     box-shadow: 0 1px 0 var(--la-filete-2), 0 24px 50px -36px rgb(0 0 0 / 0.35);
@@ -8109,7 +8124,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     border-bottom: 2px solid var(--la-tinta);
 }
 .libretaf-numeral {
-    font-size: clamp(4.6rem, 8vw, 7.4rem);
+    font-size: clamp(3.3rem, 10cqi, 4.5rem);
     font-weight: 900;
     font-stretch: 62%;
     line-height: 0.78;
@@ -8126,10 +8141,10 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .libretaf-tareas li {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 2.75rem;
+    gap: .48rem;
+    min-height: 2rem;
     border-bottom: 1px solid var(--la-filete);
-    font-size: clamp(0.85rem, 1.1vw, 0.98rem);
+    font-size: clamp(.79rem, 2.25cqi, .92rem);
 }
 .libretaf-tareas li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .libretaf-tareas i { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--la-tinta); border-radius: 4px; }
@@ -8141,8 +8156,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 
 .libretaf-mesa figcaption { margin-top: 1rem; max-width: 64ch; color: var(--la-tenue); font-size: 0.85rem; line-height: 1.5; }
 
-.libretaf-pie { display: grid; gap: 1.6rem; padding-top: clamp(2rem, 5vh, 3.5rem); }
-.libretaf-pie p { max-width: 66ch; color: var(--la-tinta-2); font-size: 0.95rem; line-height: 1.7; }
+.libretaf-pie, .raf-pie { flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
+.libretaf-pie p { max-width: 66ch; color: var(--la-tinta-2); font-size: .91rem; line-height: 1.55; }
 .libretaf-links a { color: var(--la-tinta); border-bottom-color: var(--la-rojo); }
 .libretaf-links a:hover { color: var(--la-rojo); }
 .libretaf-links a:focus-visible { outline: 2px solid var(--la-tinta); outline-offset: 4px; }
@@ -8166,44 +8181,32 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 @keyframes libretaf-llega {
     0%, 35% { min-height: 0; max-height: 0; opacity: 0; border-bottom-color: transparent; transform: translateX(-1.5rem); }
-    70% { max-height: 2.75rem; min-height: 2.75rem; opacity: 1; transform: none; }
-    100% { max-height: 2.75rem; min-height: 2.75rem; opacity: 1; transform: none; }
+    70%, 100% { max-height: 2rem; min-height: 2rem; opacity: 1; transform: none; }
 }
 @keyframes libretaf-envia {
     0% { opacity: 0.35; transform: translateX(-1rem); }
     60%, 100% { opacity: 1; transform: none; }
 }
 
-@media (min-width: 1100px) {
-    /* Arriba, el título y la explicación en dos columnas; debajo, la mesa a todo el ancho */
-    .libretaf-destacado { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
-    .libretaf-cabeza { grid-column: 1; grid-row: 1; }
-    .libretaf-pie { grid-column: 2; grid-row: 1; padding-top: 0; }
-    .libretaf-mesa { grid-column: 1 / -1; grid-row: 2; }
-    .libretaf-escena { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: clamp(2rem, 4vw, 3.5rem); gap: clamp(2rem, 4vw, 3.5rem); }
-    .libretaf-titulo { font-size: clamp(4rem, 26cqi, 9rem); }
-    .libretaf-sub { font-size: clamp(1rem, 1.25vw, 1.2rem); }
-}
-
-@media (max-width: 760px) {
-    .libretaf-escena { grid-template-columns: minmax(0, 1fr); }
-    .libretaf-peticion pre { font-size: 0.74rem; }
-}
-@media (max-width: 520px) {
-    .libretaf-tareas li:nth-child(3), .libretaf-tareas li:last-child { display: none; }
+@container (max-width: 660px) {
     .libretaf-tareas em:not(.prio) { font-size: 0; }
     .libretaf-meta small { display: none; }
+    .libretaf-meta b { font-size: 1rem; }
+    .libretaf-fecha { gap: .65rem; }
+}
+@container (max-width: 490px) {
+    .libretaf-escena { grid-template-columns: minmax(0, 1fr); }
+    .libretaf-peticion { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+    .libretaf-peticion pre { display: none; }
+    .libretaf-quien, .libretaf-respuesta { margin: 0; }
+    .libretaf-tareas li:nth-child(3), .libretaf-tareas li:last-child { display: none; }
+}
+@container (min-width: 345px) and (max-width: 490px) {
+    .libretaf-tareas em:not(.prio) { font-size: .73rem; }
 }
 
 /* RiesgoAF */
 #riesgoaf {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-    align-items: center;
-    gap: clamp(2rem,4vw,4.5rem);
-    padding: clamp(1.35rem,4.4vw,5rem);
-    margin-bottom: clamp(5rem,12vh,9rem);
-    scroll-margin-top: 5rem;
     background: #050608;
     color: #f7f9ff;
     font-family: Arial, Helvetica, sans-serif;
@@ -8214,13 +8217,12 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     align-items: center;
     gap: .16em;
     color: inherit;
-    font: 650 clamp(2.5rem,5vw,5.75rem)/1 Arial, Helvetica, sans-serif;
+    font: 650 clamp(2.2rem,12.9cqi,5.6rem)/1 Arial, Helvetica, sans-serif;
     letter-spacing: -.075em;
 }
 #riesgoaf-title img { width: .98em; height: auto; }
-.raf-lead { margin: 1.6rem 0 1rem; font-size: clamp(1.2rem,1.8vw,1.75rem); line-height: 1.27; letter-spacing: -.035em; }
-.raf-detail, .raf-demo figcaption { color: #adb6ca; font-size: .96rem; line-height: 1.6; }
-#riesgoaf .case-links { margin-top: 1.8rem; }
+.raf-lead { margin: 1.25rem 0 0; font-size: clamp(1.12rem,4cqi,1.5rem); line-height: 1.27; letter-spacing: -.035em; }
+.raf-detail, .raf-demo figcaption { color: #adb6ca; font-size: .92rem; line-height: 1.55; }
 #riesgoaf .case-links a { color: #f6f7fc; border-bottom-color: #638fff; }
 #riesgoaf .case-links a:hover { color: #96baff; }
 #riesgoaf :focus-visible { outline: 2px solid #96baff; outline-offset: 5px; }
@@ -8236,8 +8238,3 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .raf-key span::before { content: ''; display: inline-block; background: #598bff; width: .6em; height: .6em; border-radius: 2px; margin-right: .55em; }
 .raf-key span + span::before { background: #ff886c; }
 .raf-tech { grid-column: 1/-1; border-top: 1px solid #2a2d37; padding-top: 1.35rem; font-size: .85rem; color: #a4afc8; text-wrap: balance; }
-@media (max-width: 850px) {
-    #riesgoaf { grid-template-columns: minmax(0,1fr); }
-    #riesgoaf-title { font-size: clamp(2.2rem,10vw,4rem); }
-    .raf-detail, .raf-demo figcaption { font-size: .9rem; }
-}
