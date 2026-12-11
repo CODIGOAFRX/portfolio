@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261209-mealsaf2">
+    <link rel="stylesheet" href="styles.css?v=20261211-libretaf">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -932,6 +932,54 @@
                             </div>
                         </article>
                         </div>
+
+                        <!-- LibretAF: tareas y notas en las que también escriben mis agentes, a página completa -->
+                        <article id="libretaf" class="libretaf-destacado" aria-labelledby="libretaf-title">
+                            <div class="libretaf-cabeza hidden-element">
+                                <p class="case-index libretaf-index">App diaria / Workers + D1 + Durable Objects</p>
+                                <h3 id="libretaf-title" class="libretaf-titulo">Libret<span>AF</span></h3>
+                                <p class="libretaf-sub">Tareas con check y notas rápidas en las que también escriben mis agentes: cada mañana me dejan el día preparado y yo solo voy tachando.</p>
+                            </div>
+                            <figure class="libretaf-mesa">
+                                <div class="libretaf-escena" aria-hidden="true">
+                                    <div class="libretaf-peticion">
+                                        <p class="libretaf-quien"><span class="libretaf-raya"></span>Organizador · 07:30</p>
+                                        <pre><code><b>POST</b> /api/tasks
+Authorization: Bearer laf_…
+
+{
+  "title": "Reservar la cena",
+  "due": "today"
+}</code></pre>
+                                        <p class="libretaf-respuesta"><b>201</b> · llega a la hoja por WebSocket</p>
+                                    </div>
+                                    <div class="libretaf-hoja">
+                                        <div class="libretaf-perforado"></div>
+                                        <div class="libretaf-fecha">
+                                            <span class="libretaf-numeral">11</span>
+                                            <span class="libretaf-meta"><b>Diciembre</b><span>viernes · hoy</span><small>semana 50 · día 345 · quedan 20</small></span>
+                                            <span class="libretaf-cuenta"><b>2/6</b>hechas</span>
+                                        </div>
+                                        <ul class="libretaf-tareas">
+                                            <li><i></i><span>Revisar el PR de consigna</span><em class="prio">Prioridad</em></li>
+                                            <li><i></i><span>Enviar la factura</span><em><span class="libretaf-raya"></span>Organizador</em></li>
+                                            <li><i></i><span>Llamar al dentista</span></li>
+                                            <li class="libretaf-nueva"><i></i><span>Reservar la cena</span><em><span class="libretaf-raya"></span>Organizador</em></li>
+                                            <li class="hecha"><i></i><span>Preparar la demo de LibretAF</span></li>
+                                            <li class="hecha"><i></i><span>Comprar pilas AAA</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <figcaption>Al bajar, la petición de un agente llega a la hoja del día. Lo que escribe un agente lleva una raya doble y su nombre; lo hecho se tacha. Datos de ejemplo.</figcaption>
+                            </figure>
+                            <div class="libretaf-pie hidden-element">
+                                <p>Un Worker de Cloudflare en JavaScript, sin framework. Las cuentas, las sesiones y las claves de API van en D1, y cada clave se guarda como hash. Cada cuenta tiene un Durable Object con SQLite para sus tareas y notas, que avisa por WebSocket a todas las pestañas abiertas. La web y los agentes usan la misma API, y cada clave lleva el nombre de su agente, así que siempre se sabe quién escribió qué.</p>
+                                <div class="case-links libretaf-links">
+                                    <a href="/proyecto/libretaf/">Abrir LibretAF</a>
+                                    <a href="https://github.com/CODIGOAFRX/libretaf" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
 
                         <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
                         <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">

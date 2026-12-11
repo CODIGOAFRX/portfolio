@@ -7993,3 +7993,204 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     .mealsaf-dias { grid-template-columns: minmax(0, 1fr); }
     .mealsaf-turno:nth-child(n + 4) { display: none; }
 }
+
+/* ---------- LibretAF: la hoja del calendario de taco, con la Archivo y el rojo de la app ---------- */
+@font-face {
+    font-family: 'Archivo LibretAF';
+    src: url('media/libretaf/archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+
+.libretaf-destacado {
+    --la-papel: #ffffff;
+    --la-lienzo: #f2f2f0;
+    --la-tinta: #141414;
+    --la-tinta-2: #575757;
+    --la-tenue: #6b6b6b;
+    --la-filete: #ebebe8;
+    --la-filete-2: #dededa;
+    --la-rojo: #cf2e1d;
+    --la-fresco: #f6f3e6;
+    --relleno: clamp(2.2rem, 6vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: clamp(5rem, 12vh, 9rem);
+    padding: var(--relleno);
+    background: var(--la-papel);
+    color: var(--la-tinta);
+    border: 1px solid var(--la-filete);
+    font-family: 'Archivo LibretAF', Arial, Helvetica, sans-serif;
+}
+.libretaf-destacado ::selection { background: var(--la-tinta); color: var(--la-papel); }
+.libretaf-cabeza { container-type: inline-size; }
+.libretaf-destacado .libretaf-index { color: var(--la-tenue); margin-bottom: 1.2rem; }
+
+.libretaf-titulo {
+    font-family: inherit;
+    font-size: clamp(3.4rem, 16cqi, 10rem);
+    font-weight: 900;
+    font-stretch: 66%;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    color: var(--la-tinta);
+}
+.libretaf-titulo span { color: var(--la-rojo); }
+
+.libretaf-sub {
+    max-width: 36ch;
+    margin-top: clamp(1.4rem, 3vh, 2.2rem);
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    line-height: 1.45;
+    color: var(--la-tinta-2);
+}
+
+/* La mesa: la petición del agente a un lado y la hoja del día al otro */
+.libretaf-mesa { margin: clamp(2rem, 6vh, 4rem) 0 0; }
+.libretaf-escena {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border-radius: 14px;
+    background: var(--la-lienzo);
+}
+
+.libretaf-raya {
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 5px;
+    border-block: 1.5px solid currentColor;
+}
+
+.libretaf-peticion {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--la-filete-2);
+    border-radius: 10px;
+    background: var(--la-papel);
+}
+.libretaf-quien { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.8rem; font-size: 0.82rem; font-weight: 650; }
+.libretaf-peticion pre {
+    margin: 0;
+    padding: 0.85rem 0;
+    border-block: 1px solid var(--la-filete);
+    overflow: hidden;
+    font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+    line-height: 1.6;
+    color: var(--la-tinta-2);
+    white-space: pre-wrap;
+}
+.libretaf-peticion pre b { color: var(--la-tinta); }
+.libretaf-respuesta { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--la-tenue); }
+.libretaf-respuesta b { color: var(--la-tinta); }
+
+.libretaf-hoja {
+    padding: 0 clamp(1rem, 2.4vw, 1.8rem) 0.6rem;
+    border-radius: 12px;
+    background: var(--la-papel);
+    box-shadow: 0 1px 0 var(--la-filete-2), 0 24px 50px -36px rgb(0 0 0 / 0.35);
+}
+/* Los agujeros del taco, recortados en el borde de arriba */
+.libretaf-perforado {
+    height: 8px;
+    margin-bottom: 0.9rem;
+    background: radial-gradient(circle at 7px 0, var(--la-lienzo) 4px, transparent 4.6px) 0 0 / 16px 8px repeat-x;
+}
+.libretaf-fecha {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(0.7rem, 1.4vw, 1.1rem);
+    padding-bottom: 0.9rem;
+    border-bottom: 2px solid var(--la-tinta);
+}
+.libretaf-numeral {
+    font-size: clamp(4.6rem, 8vw, 7.4rem);
+    font-weight: 900;
+    font-stretch: 62%;
+    line-height: 0.78;
+    letter-spacing: -0.035em;
+}
+.libretaf-meta { display: grid; gap: 0.3rem; min-width: 0; padding-bottom: 0.2rem; }
+.libretaf-meta b { font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; }
+.libretaf-meta span { font-size: 0.85rem; color: var(--la-tinta-2); }
+.libretaf-meta small { font-size: 0.7rem; color: var(--la-tenue); font-variant-numeric: tabular-nums; }
+.libretaf-cuenta { margin-left: auto; padding-bottom: 0.2rem; text-align: right; font-size: 0.75rem; color: var(--la-tinta-2); line-height: 1.2; }
+.libretaf-cuenta b { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 75%; color: var(--la-tinta); font-variant-numeric: tabular-nums; }
+
+.libretaf-tareas { margin: 0; padding: 0; list-style: none; }
+.libretaf-tareas li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--la-filete);
+    font-size: clamp(0.85rem, 1.1vw, 0.98rem);
+}
+.libretaf-tareas li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.libretaf-tareas i { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--la-tinta); border-radius: 4px; }
+.libretaf-tareas em { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; font-style: normal; font-size: 0.75rem; color: var(--la-tinta-2); }
+.libretaf-tareas em.prio { color: var(--la-rojo); font-weight: 650; }
+.libretaf-tareas .hecha span { color: #707070; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.libretaf-tareas .hecha i { background: var(--la-tinta) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9.5 16.5 4 11'/></svg>") center / 10px no-repeat; }
+.libretaf-tareas .libretaf-nueva { margin: 0 -0.6rem; padding: 0 0.6rem; background: var(--la-fresco); }
+
+.libretaf-mesa figcaption { margin-top: 1rem; max-width: 64ch; color: var(--la-tenue); font-size: 0.85rem; line-height: 1.5; }
+
+.libretaf-pie { display: grid; gap: 1.6rem; padding-top: clamp(2rem, 5vh, 3.5rem); }
+.libretaf-pie p { max-width: 66ch; color: var(--la-tinta-2); font-size: 0.95rem; line-height: 1.7; }
+.libretaf-links a { color: var(--la-tinta); border-bottom-color: var(--la-rojo); }
+.libretaf-links a:hover { color: var(--la-rojo); }
+.libretaf-links a:focus-visible { outline: 2px solid var(--la-tinta); outline-offset: 4px; }
+
+/* Al bajar, la tarea del agente entra en la hoja y la petición se queda atrás. Sin soporte o con
+   movimiento reducido, todo se ve quieto en su sitio final. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .libretaf-escena { view-timeline: --libretaf-mesa block; }
+        .libretaf-nueva {
+            animation: libretaf-llega linear both;
+            animation-timeline: --libretaf-mesa;
+            animation-range: entry 70% cover 48%;
+        }
+        .libretaf-peticion {
+            animation: libretaf-envia linear both;
+            animation-timeline: --libretaf-mesa;
+            animation-range: entry 40% cover 48%;
+        }
+    }
+}
+@keyframes libretaf-llega {
+    0%, 35% { min-height: 0; max-height: 0; opacity: 0; border-bottom-color: transparent; transform: translateX(-1.5rem); }
+    70% { max-height: 2.75rem; min-height: 2.75rem; opacity: 1; transform: none; }
+    100% { max-height: 2.75rem; min-height: 2.75rem; opacity: 1; transform: none; }
+}
+@keyframes libretaf-envia {
+    0% { opacity: 0.35; transform: translateX(-1rem); }
+    60%, 100% { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1100px) {
+    /* Arriba, el título y la explicación en dos columnas; debajo, la mesa a todo el ancho */
+    .libretaf-destacado { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
+    .libretaf-cabeza { grid-column: 1; grid-row: 1; }
+    .libretaf-pie { grid-column: 2; grid-row: 1; padding-top: 0; }
+    .libretaf-mesa { grid-column: 1 / -1; grid-row: 2; }
+    .libretaf-escena { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: clamp(2rem, 4vw, 3.5rem); gap: clamp(2rem, 4vw, 3.5rem); }
+    .libretaf-titulo { font-size: clamp(4rem, 26cqi, 9rem); }
+    .libretaf-sub { font-size: clamp(1rem, 1.25vw, 1.2rem); }
+}
+
+@media (max-width: 760px) {
+    .libretaf-escena { grid-template-columns: minmax(0, 1fr); }
+    .libretaf-peticion pre { font-size: 0.74rem; }
+}
+@media (max-width: 520px) {
+    .libretaf-tareas li:nth-child(3), .libretaf-tareas li:last-child { display: none; }
+    .libretaf-tareas em:not(.prio) { font-size: 0; }
+    .libretaf-meta small { display: none; }
+}
