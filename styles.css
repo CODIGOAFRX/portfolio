@@ -8194,3 +8194,50 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     .libretaf-tareas em:not(.prio) { font-size: 0; }
     .libretaf-meta small { display: none; }
 }
+
+/* RiesgoAF */
+#riesgoaf {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(2rem,4vw,4.5rem);
+    padding: clamp(1.35rem,4.4vw,5rem);
+    margin-bottom: clamp(5rem,12vh,9rem);
+    scroll-margin-top: 5rem;
+    background: #050608;
+    color: #f7f9ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#riesgoaf .case-index { color: #95b6ff; }
+#riesgoaf-title {
+    display: flex;
+    align-items: center;
+    gap: .16em;
+    color: inherit;
+    font: 650 clamp(2.5rem,5vw,5.75rem)/1 Arial, Helvetica, sans-serif;
+    letter-spacing: -.075em;
+}
+#riesgoaf-title img { width: .98em; height: auto; }
+.raf-lead { margin: 1.6rem 0 1rem; font-size: clamp(1.2rem,1.8vw,1.75rem); line-height: 1.27; letter-spacing: -.035em; }
+.raf-detail, .raf-demo figcaption { color: #adb6ca; font-size: .96rem; line-height: 1.6; }
+#riesgoaf .case-links { margin-top: 1.8rem; }
+#riesgoaf .case-links a { color: #f6f7fc; border-bottom-color: #638fff; }
+#riesgoaf .case-links a:hover { color: #96baff; }
+#riesgoaf :focus-visible { outline: 2px solid #96baff; outline-offset: 5px; }
+.raf-demo { margin: 0; min-width: 0; }
+.raf-demo video { display: block; width: 100%; height: auto; margin: 1rem 0; border-radius: .55rem; }
+.raf-play { cursor: pointer; color: #b6ccff; background: none; font: 600 .85rem Arial, sans-serif; border: 0; margin-bottom: 1rem; }
+.raf-play::before { content: ''; display: inline-block; border-block: .36em solid transparent; border-left: .6em solid; margin-right: .55rem; }
+.raf-play[data-playing]::before { height: .7em; width: .5em; border: 0; border-inline: .16em solid; box-sizing: border-box; }
+.raf-play:hover { color: white; }
+.raf-demo video:not([controls]) { cursor: pointer; }
+.raf-demo strong { color: #fff; }
+.raf-key { display: flex; justify-content: space-between; gap: .65rem; flex-wrap: wrap; font-size: .78rem; color: #c8d2ea; }
+.raf-key span::before { content: ''; display: inline-block; background: #598bff; width: .6em; height: .6em; border-radius: 2px; margin-right: .55em; }
+.raf-key span + span::before { background: #ff886c; }
+.raf-tech { grid-column: 1/-1; border-top: 1px solid #2a2d37; padding-top: 1.35rem; font-size: .85rem; color: #a4afc8; text-wrap: balance; }
+@media (max-width: 850px) {
+    #riesgoaf { grid-template-columns: minmax(0,1fr); }
+    #riesgoaf-title { font-size: clamp(2.2rem,10vw,4rem); }
+    .raf-detail, .raf-demo figcaption { font-size: .9rem; }
+}

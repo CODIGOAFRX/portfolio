@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261211-libretaf">
+    <link rel="stylesheet" href="styles.css?v=20261212-riesgoaf">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -80,7 +80,7 @@
                     <!-- Ficha: los hechos del perfil, los mismos que cuenta el CV -->
                     <dl class="hero-ficha hero-reveal">
                         <div><dt>Ahora</dt><dd>Desarrollador de software en Estación Diseño y docente de IA en su máster.</dd></div>
-                        <div><dt>En vivo</dt><dd>20 proyectos que puedes abrir ahora mismo: aplicaciones con usuarios reales, demos y experiencias web.</dd></div>
+                        <div><dt>En vivo</dt><dd>Más de 20 proyectos que puedes abrir ahora mismo, entre aplicaciones con usuarios reales, demos y experiencias web.</dd></div>
                         <div><dt>Base</dt><dd>Java, Spring Boot y Python, con React y TypeScript en el frontend.</dd></div>
                         <div><dt>Formación</dt><dd>Mejor expediente de DAM y Máster en Big Data e IA.</dd></div>
                     </dl>
@@ -722,6 +722,28 @@
                                 <a href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank" rel="noopener noreferrer">Probar FinanX</a>
                                 <a href="https://github.com/CODIGOAFRX/FinanX" target="_blank" rel="noopener noreferrer">Ver código</a>
                             </div>
+                        </article>
+
+                        <article id="riesgoaf" aria-labelledby="riesgoaf-title">
+                            <div class="raf-intro">
+                                <p class="case-index">Riesgo de carteras / Monte Carlo</p>
+                                <h3 id="riesgoaf-title"><img src="/media/riesgoaf/logo.svg" width="48" height="40" alt="">RiesgoAF</h3>
+                                <p class="raf-lead">¿Qué posiciones concentran las pérdidas si cae la bolsa, suben los tipos o se debilita el dólar?</p>
+                                <p class="raf-detail">Simula 50.000 escenarios, gira la distribución en 3D y compara el peso de cada activo con su aportación al riesgo. Puedes importar tu propio CSV sin enviarlo al servidor.</p>
+                                <div class="case-links">
+                                    <a href="/proyecto/riesgoaf/">Probar RiesgoAF <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+                                    <a href="https://github.com/CODIGOAFRX/RiesgoAF" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                            <figure class="raf-demo">
+                                <div class="raf-key"><span>50 lotes × 1.000 escenarios</span><span>Peor 5 %</span></div>
+                                <video width="1024" height="400" muted playsinline preload="none" controls
+                                    poster="/media/riesgoaf/distribucion.webp" src="/media/riesgoaf/simulacion.mp4"
+                                    aria-label="Distribución de los resultados simulados. Las mayores pérdidas aparecen en coral."></video>
+                                <button type="button" class="raf-play" hidden>Reproducir simulación</button>
+                                <figcaption>En la cartera de ejemplo, el S&amp;P 500 pesa un <strong>30,8 %</strong> y explica el <strong>45,5 %</strong> de la pérdida media en el peor 5 % de los escenarios a diez días.</figcaption>
+                            </figure>
+                            <p class="raf-tech">Java 21 · Spring Boot · TeaVM · Web Workers · Cloudflare</p>
                         </article>
 
                         <!-- AFORO y Consigna: dos demos en Cloudflare Workers, una junto a otra -->
@@ -1576,6 +1598,7 @@ Authorization: Bearer laf_…
     </footer>
 
     <script src="script.js?v=20261201-menu"></script>
+    <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="net.js?v=20261111-quieta" defer></script>
     <script src="scenes.js?v=20261206-ripcloud" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
