@@ -8322,6 +8322,119 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .gambit-enlaces .gambit-jugar:hover { background: #ffabd6; }
 .gambit-enlaces a:focus-visible { outline-color: #7ff4ed; }
 .gambit-stack { font-size: .82rem; color: #aeb8c9; }
+.polo {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    background: #000;
+    color: #eef7f0;
+    border: 1px solid #16351e;
+    overflow: hidden;
+    scroll-margin-top: 6rem;
+}
+.polo-ficha {
+    padding: clamp(2rem, 4vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.polo-genero {
+    font: 600 clamp(.7rem, 1vw, .82rem)/1.4 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #00ff41;
+}
+#polo-title {
+    margin: 1.2rem 0 1.4rem;
+    font: 700 clamp(2.1rem, 3.8vw, 3.6rem)/1.02 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+}
+#polo-title span { display: block; color: #00ff41; }
+.polo-texto { font-size: clamp(1rem, 1.15vw, 1.12rem); line-height: 1.55; color: #d6e4da; max-width: 42ch; }
+.polo-enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.65rem; margin-block: 1.8rem; }
+.polo-enlaces a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: .4em;
+}
+.polo-enlaces .polo-jugar {
+    color: #000;
+    background: #00ff41;
+    padding: .8rem 1.3rem;
+    text-decoration: none;
+    gap: .8rem;
+}
+.polo-jugar::before { content: ''; border-block: .37em solid transparent; border-left: .61em solid; }
+.polo-enlaces a:hover { opacity: 1; text-decoration-color: #00ff41; }
+.polo-enlaces .polo-jugar:hover { background: #5bff84; }
+.polo-enlaces a:focus-visible { outline-color: #00ff41; }
+.polo-stack { font-size: .82rem; color: #9db5a3; }
+.polo-consola {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #16351e;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 3px,
+            rgba(0, 255, 65, .035) 3px 4px
+        ),
+        #030804;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+.polo-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem 1.25rem;
+    border-bottom: 1px solid #16351e;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    color: #8fd4a0;
+}
+.polo-alerta {
+    color: #ff6b66;
+    border: 1px solid rgba(229, 50, 45, .65);
+    padding: .18rem .5rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.polo-cuerpo {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+}
+.polo-terminal {
+    margin: 0;
+    font: 400 .88rem/1.6 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    color: #d6f5dd;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.polo-prompt { color: #00ff41; font-weight: 700; }
+.polo-err { color: #ff6b66; }
+.polo-dim { color: #8da894; }
+.polo-cursor {
+    display: inline-block;
+    width: .55em;
+    height: 1.05em;
+    vertical-align: text-bottom;
+    background: #00ff41;
+}
+.polo-radar {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+}
 .gambit-trailer {
     position: absolute;
     inset: 0 0 0 auto;
@@ -8394,6 +8507,15 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .gambit-texto { max-width: 60ch; }
     .gambit-enlaces { margin-block: 1.3rem; gap: .65rem 1.15rem; }
     .gambit-enlaces .gambit-jugar { padding-inline: 1rem; }
+    .polo { grid-template-columns: 1fr; }
+    .polo-ficha { padding: 1.75rem clamp(1.25rem, 5vw, 3rem); }
+    .polo-consola { border-left: 0; border-top: 1px solid #16351e; }
+    .polo-enlaces { margin-block: 1.3rem; gap: .65rem 1.15rem; }
+    .polo-enlaces .polo-jugar { padding-inline: 1rem; }
+}
+@media (max-width: 620px) {
+    .polo-cuerpo { grid-template-columns: 1fr; }
+    .polo-radar { width: min(100%, 190px); margin-inline: auto; }
 }
 @media (max-width: 768px) {
     .nav-links a[href="#juegos"] { display: block; }
@@ -8401,5 +8523,6 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 @media (max-width: 380px) {
     .nav-links { gap: .75rem; font-size: .84rem; }
     .navbar .logo { font-size: 1rem; }
-    .gambit-enlaces a { font-size: .87rem; }
+    .gambit-enlaces a,
+    .polo-enlaces a { font-size: .87rem; }
 }

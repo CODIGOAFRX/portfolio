@@ -13,6 +13,8 @@ test('Juegos precede a Otros proyectos y permite jugar y consultar el código', 
     assert.ok(section && index.indexOf(section) < index.indexOf('<section id="projects"'));
     assert.ok(section.includes('href="/proyecto/neon-gambit/"'));
     assert.ok(section.includes('href="https://github.com/CODIGOAFRX/neon-gambit"'));
+    assert.ok(section.includes('href="/proyecto/protocolo-polo-norte/"'));
+    assert.ok(section.includes('href="https://github.com/CODIGOAFRX/protocolo-polo-norte"'));
     assert.deepEqual([...index.matchAll(/class="section-label[^"]*"[^>]*>(\d+) \//g)].map(m => Number(m[1])),
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });
