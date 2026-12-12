@@ -7,6 +7,16 @@ const index = read('index.html');
 const script = read('script.js');
 const styles = read('styles.css');
 
+test('Juegos precede a Otros proyectos y permite jugar y consultar el código', () => {
+    assert.match(index, /href="#juegos">Juegos<\/a>\s*<a href="#projects"/);
+    const section = index.match(/<section id="juegos"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(section && index.indexOf(section) < index.indexOf('<section id="projects"'));
+    assert.ok(section.includes('href="/proyecto/neon-gambit/"'));
+    assert.ok(section.includes('href="https://github.com/CODIGOAFRX/neon-gambit"'));
+    assert.deepEqual([...index.matchAll(/class="section-label[^"]*"[^>]*>(\d+) \//g)].map(m => Number(m[1])),
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
 test('the public interfaces do not contain arrow glyphs that iOS can render as emoji', () => {
     const visibleInterface = [index, script, read('login.html'), read('admin.js')].join('\n');
     assert.doesNotMatch(visibleInterface, /[\u2190-\u2199\u21b4-\u21b5\u2b06-\u2b07\u279c-\u27a4]/u);

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Gambit · Ficha para el CV</title>
+  <style>
+    @font-face { font-family: Asap; src: url("cv-assets/Asap-Regular.otf"); }
+    @font-face { font-family: Asap; src: url("cv-assets/Asap-Medium.otf"); font-weight: 500; }
+    body { margin: 0; font: 9.6pt/1.38 Asap, Arial, sans-serif; color: #4a4a4a; }
+    .entry { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; max-width: 191.5mm; padding: 4mm; }
+    .date, .e-title, a { color: #3f3563; }
+    .e-title { font-size: 11pt; font-weight: 500; }
+    .e-stack { font-size: 8.4pt; color: #626262; letter-spacing: .2px; }
+    ul { padding-left: 4mm; margin: .6mm 0 0; }
+  </style>
+</head>
+<body>
+  <!-- Para integrarlo en el CV, copiar solo este bloque .entry en Proyectos. -->
+  <div class="entry">
+    <div class="date">2026</div>
+    <div>
+      <div class="e-title">Neon Gambit — Ajedrez 3D en primera persona</div>
+      <div class="e-stack">TypeScript · Three.js · WebAssembly · Cloudflare Workers ·
+        <a href="https://www.pedrogomez.dev/proyecto/neon-gambit/">Jugar</a> ·
+        <a href="https://github.com/CODIGOAFRX/neon-gambit">GitHub</a>
+      </div>
+      <ul>
+        <li>Desarrollé dos vistas sincronizadas y controles para PC y móvil. Integré Stockfish en un Web Worker para mantener la cámara activa durante el cálculo y validé las jugadas con chess.js.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

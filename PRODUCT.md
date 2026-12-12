@@ -46,7 +46,7 @@ de oficio: transiciones atadas al scroll y escenas hechas a mano, sin plantillas
 - Proyectos en vivo bajo `/proyecto/*` y enlaces a sus repositorios.
 - Premio al mejor expediente del DAM (MEDAC Nevada) y Máster en Big Data e IA (UCAM).
 - Experiencia: Estación Diseño (2026–hoy), Kyndryl para El Corte Inglés (2025).
-- Una recomendación real en la sección 07.
+- Una recomendación real en la sección 09.
 - No hay métricas de uso, clientes ni cifras que no estén ya en la web: no se inventan.
 
 ## Product Principles

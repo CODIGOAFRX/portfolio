@@ -8238,3 +8238,120 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .raf-key span::before { content: ''; display: inline-block; background: #598bff; width: .6em; height: .6em; border-radius: 2px; margin-right: .55em; }
 .raf-key span + span::before { background: #ff886c; }
 .raf-tech { grid-column: 1/-1; border-top: 1px solid #2a2d37; padding-top: 1.35rem; font-size: .85rem; color: #a4afc8; text-wrap: balance; }
+
+/* Juegos. Cada artículo puede conservar la dirección visual de su juego. */
+@font-face {
+    font-family: 'Orbitron Gambit';
+    src: url('media/neon-gambit/orbitron-800.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+.juegos {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    padding-block: clamp(4rem, 9vh, 7rem);
+}
+.juegos .section-label {
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.juegos .section-label::after { content: ''; height: 1px; flex: 1; background: #d7d7d7; }
+.juegos-lista { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.gambit {
+    position: relative;
+    isolation: isolate;
+    background: #080e1a;
+    color: #fff;
+    overflow: hidden;
+    scroll-margin-top: 6rem;
+}
+.gambit-escena {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 65%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #000 21%);
+}
+.gambit-ficha {
+    padding: clamp(2.5rem, 4vw, 4.5rem) 0 clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 4vw, 4.5rem);
+    width: 40%;
+}
+.gambit-genero {
+    font: 600 clamp(.7rem, 1vw, .82rem)/1.4 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #7ff4ed;
+}
+#gambit-title {
+    width: fit-content;
+    margin: 1.4rem 0 1.6rem;
+    font: 800 clamp(3rem, 5.38vw, 5.4rem)/.97 'Orbitron Gambit', var(--font-body);
+    letter-spacing: -.045em;
+    text-transform: uppercase;
+    transform: skew(-8deg);
+    transform-origin: bottom left;
+}
+#gambit-title span { display: block; color: #ff6cb7; }
+.gambit-texto { font-size: clamp(1rem, 1.18vw, 1.14rem); line-height: 1.55; color: #e0e5ef; max-width: 39ch; }
+.gambit-enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.65rem; margin-block: 1.8rem; }
+.gambit-enlaces a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: .4em;
+}
+.gambit-enlaces .gambit-jugar {
+    color: #080e1a;
+    background: #ff80c3;
+    padding: .8rem 1.3rem;
+    text-decoration: none;
+    gap: .8rem;
+}
+.gambit-jugar::before { content: ''; border-block: .37em solid transparent; border-left: .61em solid; }
+.gambit-enlaces a:hover { opacity: 1; text-decoration-color: #ff80c3; }
+.gambit-enlaces .gambit-jugar:hover { background: #ffabd6; }
+.gambit-enlaces a:focus-visible { outline-color: #7ff4ed; }
+.gambit-stack { font-size: .82rem; color: #aeb8c9; }
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-links { gap: 1.35vw; font-size: .86rem; }
+}
+@media (min-width: 769px) and (max-width: 835px) {
+    .nav-links { gap: 1.1vw; font-size: .8rem; }
+    .navbar .logo { font-size: 1.08rem; }
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+    .gambit-escena { mask-image: linear-gradient(90deg, transparent 7%, #000 22%); }
+}
+@media (max-width: 960px) {
+    .gambit { display: flex; flex-direction: column; }
+    .gambit-escena {
+        position: static;
+        width: 100%;
+        height: auto;
+        mask-image: linear-gradient(#000 80%, transparent);
+    }
+    .gambit-ficha { width: 100%; padding: 1rem clamp(1.25rem, 5vw, 3rem) 2rem; }
+    #gambit-title { font-size: clamp(1.45rem, 6.7vw, 3.8rem); margin: .85rem 0 1.2rem; }
+    #gambit-title span { display: inline; }
+    .gambit-texto { max-width: 60ch; }
+    .gambit-enlaces { margin-block: 1.3rem; gap: .65rem 1.15rem; }
+    .gambit-enlaces .gambit-jugar { padding-inline: 1rem; }
+}
+@media (max-width: 768px) {
+    .nav-links a[href="#juegos"] { display: block; }
+}
+@media (max-width: 380px) {
+    .nav-links { gap: .75rem; font-size: .84rem; }
+    .navbar .logo { font-size: 1rem; }
+    .gambit-enlaces a { font-size: .87rem; }
+}
