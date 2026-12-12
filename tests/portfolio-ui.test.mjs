@@ -11,6 +11,8 @@ test('Juegos precede a Otros proyectos y permite jugar y consultar el código', 
     assert.match(index, /href="#juegos">Juegos<\/a>\s*<a href="#projects"/);
     const section = index.match(/<section id="juegos"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.ok(section && index.indexOf(section) < index.indexOf('<section id="projects"'));
+    assert.ok(section.includes('href="/proyectos/EscapAF/"'));
+    assert.ok(section.includes('href="https://github.com/CODIGOAFRX/EscapAF"'));
     assert.ok(section.includes('href="/proyecto/neon-gambit/"'));
     assert.ok(section.includes('href="https://github.com/CODIGOAFRX/neon-gambit"'));
     assert.ok(section.includes('href="/proyecto/protocolo-polo-norte/"'));
