@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261212-juegos">
+    <link rel="stylesheet" href="styles.css?v=20261212-trailer">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -1478,6 +1478,10 @@ Authorization: Bearer laf_…
                         <img class="gambit-escena" src="/media/neon-gambit/azotea.jpg" width="1440" height="900"
                             alt="El rey y la dama de marfil en una azotea bajo la lluvia, con los neones rosas de la ciudad reflejados en el tablero."
                             loading="lazy" decoding="async">
+                        <a class="gambit-trailer" href="/media/neon-gambit/trailer.mp4"
+                            aria-label="Ver tráiler de Neon Gambit, un minuto">
+                            <span>Ver tráiler <time datetime="PT1M">01:00</time></span>
+                        </a>
                         <div class="gambit-ficha">
                             <p class="gambit-genero">Ajedrez en primera persona</p>
                             <h3 id="gambit-title">Neon <span>Gambit</span></h3>
@@ -1491,6 +1495,14 @@ Authorization: Bearer laf_…
                         </div>
                     </article>
                 </div>
+                <dialog id="gambit-cine" aria-labelledby="cine-titulo">
+                    <div class="cine-barra">
+                        <h3 id="cine-titulo">Neon Gambit · Tráiler</h3>
+                        <form method="dialog"><button aria-label="Cerrar vídeo" autofocus>×</button></form>
+                    </div>
+                    <video controls playsinline preload="none" width="1280" height="720"
+                        poster="/media/neon-gambit/azotea.jpg" aria-label="Partida de ajedrez en primera persona con música y efectos de lluvia. Las blancas entregan la dama y dan mate con el caballo."></video>
+                </dialog>
             </div>
         </section>
 
@@ -1627,6 +1639,7 @@ Authorization: Bearer laf_…
 
     <script src="script.js?v=20261201-menu"></script>
     <script src="/media/riesgoaf/preview.js" defer></script>
+    <script src="/media/neon-gambit/trailer.js" defer></script>
     <script src="net.js?v=20261111-quieta" defer></script>
     <script src="scenes.js?v=20261206-ripcloud" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
