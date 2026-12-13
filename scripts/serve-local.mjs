@@ -14,6 +14,7 @@ const config = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'));
 const peraApi = (process.env.PERA_API_URL || 'http://localhost:8080').replace(/\/$/, '');
 const PERA_API_PREFIX = '/proyecto/pera-erp/api/';
 const types = {
+  '.vtt': 'text/vtt; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon',

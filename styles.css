@@ -1149,6 +1149,19 @@ button:focus-visible {
     border-top: 1px solid var(--text-primary);
 }
 
+#af-studio { scroll-margin-top: 5rem; }
+#af-studio .case-browser img { height: auto; aspect-ratio: 8 / 5; }
+#af-studio-title { font-style: italic; }
+#af-studio-title span { color: #e5322d; }
+#af-studio .case-index, #af-studio .case-facts dt { color: #666; }
+@media (max-width: 700px) {
+    #af-studio { padding: 2rem 0; gap: 1.65rem; }
+    #af-studio .case-index, #af-studio-title { margin-bottom: .85rem; }
+    #af-studio .case-facts { margin: 1.2rem 0; }
+    #af-studio .case-facts div { padding: .8rem 0; }
+    #af-studio .case-links { margin-top: 1.5rem; gap: 1.25rem; }
+}
+
 .case-study:last-child {
     border-bottom: 1px solid #d7d7d2;
 }

@@ -131,6 +131,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const hiddenElements = document.querySelectorAll('.hidden-element');
     hiddenElements.forEach((el) => observer.observe(el));
+
+    // Las escenas anteriores cambian de altura al arrancar. Ajustar el enlace
+    // de vuelta desde AF Studio una vez que ya se ha calculado la distribución.
+    if (location.hash === '#af-studio') {
+        const card = document.getElementById('af-studio');
+        const stop = new AbortController();
+        for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+            window.addEventListener(event, () => stop.abort(), { passive: true, signal: stop.signal });
+        }
+        window.addEventListener('load', () => {
+            const until = performance.now() + 650;
+            function align() {
+                if (!card || stop.signal.aborted || location.hash !== '#af-studio') return stop.abort();
+                const delta = card.getBoundingClientRect().top - 80;
+                if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'instant' });
+                if (performance.now() < until) requestAnimationFrame(align);
+                else stop.abort();
+            }
+            requestAnimationFrame(align);
+        }, { once: true });
+    }
     
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
