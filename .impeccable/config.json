@@ -56,6 +56,69 @@
         ],
         "createdAt": "2026-11-25T10:18:51.996Z",
         "reason": "Claude: la chuleta es una herramienta privada sin enlazar, fuera de la marca del portfolio; Geist es su tipografía elegida a propósito"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "proyecto/af-studio/index.html"
+        ],
+        "createdAt": "2026-12-13T09:10:34.042Z",
+        "reason": "Claude: falso positivo, .seccion lleva padding-block var(--aire) de 76 a 136 px que el detector no resuelve; visto en capturas a 1440 y 390"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "proyecto/af-studio/index.html"
+        ],
+        "createdAt": "2026-12-13T09:10:34.379Z",
+        "reason": "Claude: es la letra de la interfaz de AF Studio (studio/neon.css), la pagina usa la identidad de la app"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "proyecto/af-studio/index.html"
+        ],
+        "createdAt": "2026-12-13T09:10:34.720Z",
+        "reason": "Claude: es la letra de la interfaz de AF Studio (studio/neon.css), la pagina usa la identidad de la app"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "files": [
+          "proyecto/af-studio/index.html"
+        ],
+        "createdAt": "2026-12-13T09:10:35.097Z",
+        "reason": "Claude: pila monoespaciada del sistema, solo en teclas y codigo real"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "proyecto/af-studio/estudio.css"
+        ],
+        "createdAt": "2026-12-13T09:10:35.476Z",
+        "reason": "Claude: es la letra de la interfaz de AF Studio (studio/neon.css), la pagina usa la identidad de la app"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "proyecto/af-studio/estudio.css"
+        ],
+        "createdAt": "2026-12-13T09:10:35.867Z",
+        "reason": "Claude: es la letra de la interfaz de AF Studio (studio/neon.css), la pagina usa la identidad de la app"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "files": [
+          "proyecto/af-studio/estudio.css"
+        ],
+        "createdAt": "2026-12-13T09:10:36.236Z",
+        "reason": "Claude: pila monoespaciada del sistema, solo en teclas y codigo real"
       }
     ]
   }

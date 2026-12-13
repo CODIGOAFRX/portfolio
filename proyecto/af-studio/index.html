@@ -1,142 +1,272 @@
 <!doctype html>
-<html lang="es" data-color-mode="dark" data-dark-theme="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AF Studio · Grabación y mezcla para Windows | Pedro Gómez</title>
-  <meta name="description" content="Mi alternativa de código abierto a FL Studio. Graba voz, crea patrones y mezcla pistas en Windows. Vídeo, capturas, código fuente e instalador de AF Studio.">
+  <title>AF Studio · Estudio de grabación y mezcla para Windows</title>
+  <meta name="description" content="AF Studio es un estudio de música gratuito y de código abierto para Windows: secuenciador, Piano roll, grabación de voz, mezclador con efectos y exportación a WAV.">
   <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/af-studio/">
-  <link rel="icon" href="/favicon.png">
-  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/af-studio/favicon.svg">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AF Studio · Pedro Gómez">
-  <meta property="og:description" content="Una alternativa de código abierto a FL Studio para grabar voz y mezclar pistas en Windows.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Pedro Gómez">
+  <meta property="og:title" content="AF Studio · Estudio de grabación y mezcla para Windows">
+  <meta property="og:description" content="Monta la base con patrones, graba la voz encima y saca la mezcla en WAV. Gratuito y de código abierto.">
   <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/af-studio/">
-  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/af-studio/media/vista.png">
-  <meta property="og:image:alt" content="Secuenciador, pistas y mezclador de AF Studio">
+  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/af-studio/media/og.jpg">
+  <meta property="og:image:alt" content="AF Studio con la sesión Medianoche sonando: secuenciador, pistas y mezclador">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/proyecto/af-studio/vendor/base.css">
-  <link rel="stylesheet" href="/proyecto/af-studio/vendor/labels.css">
-  <link rel="stylesheet" href="/proyecto/af-studio/vendor/markdown.css">
-  <link rel="stylesheet" href="/proyecto/af-studio/estudio.css">
-  <script src="/proyecto/af-studio/estudio.js" defer></script>
+  <link rel="preload" href="/proyecto/af-studio/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/proyecto/af-studio/estudio.css?v=20261213">
+  <script src="/proyecto/af-studio/atajos.js?v=20261213" defer></script>
+  <script src="/proyecto/af-studio/motor.js?v=20261213" defer></script>
+  <script src="/proyecto/af-studio/estudio.js?v=20261213" defer></script>
 </head>
 <body>
-<a class="skip" href="#presentacion">Saltar al proyecto</a>
-<header class="mast">
-  <div class="wrap bar">
-    <div class="identity">
-      <a class="brand" href="/" aria-label="Pedro Gómez, inicio"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Pedro Gómez</a>
-      <span class="slash">/</span><strong>AFStudio</strong><span class="IssueLabel">Público</span>
-    </div>
-    <div class="links">
-      <a href="/#af-studio" aria-label="Volver al porfolio"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#arrow-left"></use></svg><span>Volver al porfolio</span></a>
-      <a class="github" href="https://github.com/CODIGOAFRX/AFStudio" aria-label="Ver el código de AF Studio en GitHub"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#mark-github"></use></svg><span>Ver en GitHub</span></a>
-    </div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="caja">
+    <a class="marca" href="#contenido" aria-label="AF Studio, inicio de la página">AF Studio<span>.</span></a>
+    <nav aria-label="Secciones">
+      <a href="#secuenciador">Secuenciador</a>
+      <a href="#mezclador">Mezclador</a>
+      <a href="#atajos">Atajos</a>
+      <a href="#motor">Motor</a>
+      <a href="https://github.com/CODIGOAFRX/AFStudio">Código</a>
+    </nav>
+    <a class="boton boton-corto" href="#descarga">Descargar</a>
   </div>
 </header>
-<main class="wrap layout">
-  <article class="readme">
-    <nav class="tabs" aria-label="Secciones de AF Studio">
-      <a href="#presentacion" aria-current="location"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#book"></use></svg>Presentación</a>
-      <a href="#capturas"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#image"></use></svg>Capturas</a>
-      <a href="#instalacion"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#package"></use></svg>Instalación</a>
-      <a href="#atajos"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#list-unordered"></use></svg>Atajos</a>
-    </nav>
-    <div class="body">
-      <section id="presentacion" aria-labelledby="nombre">
-        <div class="title-line">
-          <h1 id="nombre">AF Studio<span>.</span></h1>
-          <img class="wave" src="/proyecto/af-studio/media/onda.svg" width="528" height="88" alt="">
+
+<main id="contenido">
+  <section class="portada" aria-labelledby="titulo">
+    <div class="caja">
+      <h1 id="titulo">Graba, secuencia y mezcla tu música en Windows.</h1>
+      <div class="portada-fila">
+        <p class="entrada">AF Studio es un estudio de música de escritorio, gratuito y de código abierto. Montas la base con patrones, grabas la voz encima y sacas la mezcla en WAV, con los atajos que ya conoces de FL&nbsp;Studio.</p>
+        <div class="portada-acciones">
+          <div class="botones">
+            <a class="boton" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi">Descargar para Windows</a>
+            <a class="boton boton-hueco" href="#demo" data-ver-demo>Ver la demo</a>
+          </div>
+          <p class="dato">Versión 0.1.0, instalador de 768 KB, licencia MIT</p>
         </div>
-        <p class="lead">Una alternativa de código abierto a FL Studio para grabar voz, crear patrones y mezclar pistas en Windows.</p>
-        <a class="download mobile" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#download"></use></svg>Descargar para Windows</a>
-        <figure class="demo">
-          <div class="screen">
-            <video id="video" aria-label="Demostración de AF Studio con música de la sesión Medianoche" aria-describedby="descripcion" width="1440" height="900" playsinline controls preload="none" poster="/proyecto/af-studio/media/poster.jpg">
-              <source src="/proyecto/af-studio/media/demo.mp4" type="video/mp4">
-              <track kind="captions" label="Español" srclang="es" src="/proyecto/af-studio/media/demo.vtt">
-              <a href="/proyecto/af-studio/media/demo.mp4">Abrir el vídeo</a>
-            </video>
-            <button type="button" class="play" hidden aria-label="Reproducir la demo de 21 segundos con sonido"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#triangle-right"></use></svg></button>
-          </div>
-          <figcaption id="descripcion"><span><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#video"></use></svg><strong>Medianoche</strong> <span>Sesión de ejemplo</span></span><span><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#unmute"></use></svg> 00:21</span></figcaption>
-        </figure>
-      </section>
-      <div class="markdown-body">
-        <section id="capturas">
-          <h2>Capturas</h2>
-          <div class="shots">
-            <a href="/proyecto/af-studio/media/vista.png" aria-label="Ampliar captura de Mesa de mezcla"><img width="1440" height="900" loading="lazy" src="/proyecto/af-studio/media/vista.png" alt="Mezclador con los canales de batería, bajo, piano, melodía y voz"><span>Mesa de mezcla <svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#screen-full"></use></svg></span></a>
-            <a href="/proyecto/af-studio/media/secuenciador.png" aria-label="Ampliar captura de Secuenciador"><img width="1440" height="900" loading="lazy" src="/proyecto/af-studio/media/secuenciador.png" alt="Patrón de batería de dieciséis pasos"><span>Secuenciador <svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#screen-full"></use></svg></span></a>
-            <a href="/proyecto/af-studio/media/piano.png" aria-label="Ampliar captura de Piano roll"><img width="1440" height="900" loading="lazy" src="/proyecto/af-studio/media/piano.png" alt="Notas del piano y eventos de tiempo"><span>Piano roll <svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#screen-full"></use></svg></span></a>
-            <a href="/proyecto/af-studio/media/audio.png" aria-label="Ampliar captura de Ajustes de audio"><img width="1440" height="900" loading="lazy" src="/proyecto/af-studio/media/audio.png" alt="Selector del dispositivo y tamaño del búfer"><span>Ajustes de audio <svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#screen-full"></use></svg></span></a>
-          </div>
-        </section>
-        <section id="instalacion">
-          <h2>Instalación en Windows</h2>
-          <p>Necesitas Windows de 64 bits, .NET Framework 4.6.2 o posterior y <a href="https://developer.microsoft.com/es-es/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>.</p>
-          <ol>
-            <li>Descarga <a href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi">AFStudio-0.1.0-x64.msi</a> y sigue el asistente de instalación.</li>
-            <li>Abre AF Studio desde el menú Inicio y pulsa <kbd>Espacio</kbd> para escuchar <em>Medianoche</em>.</li>
-            <li>En <strong>Options → Audio settings</strong>, elige la entrada de micrófono y la salida de auriculares. Selecciona la pista de voz y pulsa <kbd>R</kbd> para grabar.</li>
-          </ol>
-          <p>También puedes extraer la <a href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-Windows-x64.zip">versión portátil</a> y abrir <code>AFStudio.exe</code> desde su carpeta.</p>
-          <details>
-            <summary>Comprobar el instalador con SHA-256</summary>
-            <p>En la carpeta de descarga, ejecuta <code>Get-FileHash .\AFStudio-0.1.0-x64.msi</code> en PowerShell y compara el resultado con esta huella.</p>
-            <code class="hash">449db17d7b4b1619f0a87c1df254464712e66530069898b55bf6adc348e5e95f</code>
-          </details>
-        </section>
-        <section id="atajos">
-          <h2>Atajos que uso al mezclar</h2>
-          <dl class="keys">
-            <div><dt>Mover o recortar sin rejilla</dt><dd><kbd>Alt</kbd> + arrastrar</dd></div>
-            <div><dt>Duplicar la selección</dt><dd><kbd>Ctrl</kbd> + <kbd>B</kbd></dd></div>
-            <div><dt>Abrir el Piano roll</dt><dd><kbd>F7</kbd></dd></div>
-            <div><dt>Mostrar el mezclador</dt><dd><kbd>F9</kbd></dd></div>
-            <div><dt>Exportar la mezcla a WAV</dt><dd><kbd>Ctrl</kbd> + <kbd>R</kbd></dd></div>
-          </dl>
-          <p>Con <kbd>F1</kbd> puedes buscar una combinación y ver si está disponible en la ventana que usas. <a href="https://github.com/CODIGOAFRX/AFStudio/blob/main/Atajos.md">Consultar la tabla de compatibilidad</a>.</p>
-        </section>
+      </div>
+      <div class="pantalla" id="demo">
+        <video id="video" aria-label="Demostración de AF Studio con la sesión Medianoche" width="1440" height="900" playsinline controls preload="none" poster="/proyecto/af-studio/media/vista.webp">
+          <source src="/proyecto/af-studio/media/demo.mp4" type="video/mp4">
+          <track kind="captions" label="Español" srclang="es" src="/proyecto/af-studio/media/demo.vtt">
+          <a href="/proyecto/af-studio/media/demo.mp4">Abrir el vídeo</a>
+        </video>
+        <button type="button" class="reproducir" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3l13 8q1 1 0 2L8 21q-2 1-2-1Z"/></svg>
+          <span>Reproducir con sonido</span><small>21 s</small>
+        </button>
       </div>
     </div>
-  </article>
-  <aside aria-label="Detalles del proyecto">
-    <section class="release">
-      <div class="section-top"><h2>Descarga</h2><a class="version" href="https://github.com/CODIGOAFRX/AFStudio/releases/tag/v0.1.0"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#tag"></use></svg>v0.1.0</a></div>
-      <a class="download" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#download"></use></svg>Descargar para Windows</a>
-      <p class="file-info">Windows x64 <span>·</span> MSI <span>·</span> 768 KB</p>
-      <p class="note">Versión preliminar sin firma digital. Windows puede pedirte confirmación antes de instalarla.</p>
-      <a class="portable" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-Windows-x64.zip"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#file-zip"></use></svg>Versión portátil (.zip)</a>
-    </section>
-    <section>
-      <h2>Sobre el proyecto</h2>
-      <p>Después de años trabajando con FL Studio, hay gestos que me salen solos, como mantener Alt para ajustar una toma sin seguir la rejilla.</p>
-      <p>Creé AF Studio para grabar y mezclar mi música con esos mismos atajos y poder cambiar el programa a medida que lo uso.</p>
-      <div class="resources">
-        <a href="https://github.com/CODIGOAFRX/AFStudio/blob/main/LICENSE"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#law"></use></svg>Licencia MIT</a>
-        <a href="https://github.com/CODIGOAFRX/AFStudio/blob/main/Guia.txt"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#book"></use></svg>Guía de uso</a>
-        <a href="https://github.com/CODIGOAFRX/AFStudio/issues"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#info"></use></svg>Comunicar un problema</a>
+  </section>
+
+  <section class="seccion" id="secuenciador" aria-labelledby="t-secuenciador">
+    <div class="caja">
+      <div class="cabecera">
+        <h2 id="t-secuenciador">Prueba el secuenciador aquí mismo.</h2>
+        <p>Es el patrón de Medianoche, la sesión de ejemplo, y usa el mismo código de síntesis que la aplicación. Dale al play y pon o quita golpes mientras suena.</p>
       </div>
-    </section>
-    <section class="tech">
-      <h2>Lenguajes</h2>
-      <div class="languages" aria-hidden="true"><i style="flex:68.7"></i><i style="flex:19.6"></i><i style="flex:4.5"></i><i style="flex:3.9"></i><i style="flex:2.2"></i><i style="flex:1.2"></i></div>
-      <ul><li><strong>JavaScript</strong> 68,7 %</li><li><strong>CSS</strong> 19,6 %</li><li><strong>PowerShell</strong> 4,5 %</li><li><strong>HTML</strong> 3,9 %</li><li><strong>C#</strong> 2,2 %</li><li><strong>Rust</strong> 1,2 %</li></ul>
-    </section>
-    <section>
-      <h2>Compatibilidad</h2>
-      <p>Los proyectos se guardan en formato <code>.afstudio</code> con el audio incluido. Esta versión admite efectos WebAssembly propios. Aún no abre archivos FLP ni carga plugins VST3.</p>
-      <a class="portable" href="https://github.com/CODIGOAFRX/AFStudio/blob/main/Configuraciones.md"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#gear"></use></svg>Ver ajustes y límites</a>
-    </section>
-  </aside>
+      <div class="rack" data-rack>
+        <noscript><img src="/proyecto/af-studio/media/secuenciador.webp" width="2160" height="1350" alt="Secuenciador de AF Studio con el patrón de batería de dieciséis pasos"></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-clara" id="voz" aria-labelledby="t-voz">
+    <div class="caja dos dos-imagen-derecha">
+      <div class="texto">
+        <h2 id="t-voz">Graba la voz encima de la base.</h2>
+        <p>Elige el micrófono, ponte los auriculares y pulsa <kbd>R</kbd>. La toma entra en su propia pista y AF Studio estima el retardo del equipo para colocarla a tiempo.</p>
+        <ul class="puntos">
+          <li>Cuenta previa de uno o dos compases</li>
+          <li>Corrección manual de hasta 500 ms en cada sentido</li>
+          <li>El proyecto se guarda en un solo archivo, con el audio dentro</li>
+        </ul>
+      </div>
+      <a class="captura" href="/proyecto/af-studio/media/voz.webp" data-ampliar>
+        <img src="/proyecto/af-studio/media/voz.webp" width="1236" height="690" loading="lazy" alt="Pistas de Medianoche con la batería, el bajo, el piano y la melodía, y la pista Voz principal lista para grabar">
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion" id="piano" aria-labelledby="t-piano">
+    <div class="caja dos dos-imagen-izquierda">
+      <a class="captura" href="/proyecto/af-studio/media/piano.webp" data-ampliar>
+        <img src="/proyecto/af-studio/media/piano.webp" width="1560" height="1466" loading="lazy" alt="Piano roll con una melodía de diez notas entre La3 y La4">
+      </a>
+      <div class="texto">
+        <h2 id="t-piano">Escribe la melodía en el Piano roll.</h2>
+        <p>Dibuja las notas sobre la rejilla y cambia la intensidad o el momento exacto de cada una. Son dieciocho sonidos, del bombo a la campana, y todos se generan en el propio programa.</p>
+        <ul class="puntos">
+          <li>Importa el primer compás de un MIDI y exporta el canal</li>
+          <li>Muestra las notas de los otros canales de fondo</li>
+          <li>Toca con un teclado MIDI o con el del ordenador</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-clara" id="mezclador" aria-labelledby="t-mezclador">
+    <div class="caja">
+      <div class="cabecera">
+        <h2 id="t-mezclador">Un mezclador con efectos en cada canal.</h2>
+        <p>Cada pista lleva su filtro de graves, ecualizador, eco y hasta 59 efectos más. Si una pesa demasiado, la congelas y suena ya procesada.</p>
+      </div>
+      <a class="captura captura-ancha" href="/proyecto/af-studio/media/mezclador.webp" data-ampliar>
+        <img src="/proyecto/af-studio/media/mezclador.webp" width="2440" height="704" loading="lazy" alt="Mezclador con los medidores en marcha y la cadena de efectos del canal Melodía">
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion" id="atajos" aria-labelledby="t-atajos">
+    <div class="caja dos dos-atajos">
+      <div class="texto">
+        <h2 id="t-atajos">Los atajos de FL Studio, revisados uno a uno.</h2>
+        <p>Llevo años trabajando con FL Studio y hay gestos que me salen solos. Repasé las 345 entradas de su tabla de teclado y ratón para saber cuáles responden aquí.</p>
+        <dl class="teclas">
+          <div><dt>Mover o recortar sin rejilla</dt><dd><kbd>Alt</kbd> y arrastrar</dd></div>
+          <div><dt>Duplicar la selección</dt><dd><kbd>Ctrl</kbd> <kbd>B</kbd></dd></div>
+          <div><dt>Abrir el Piano roll</dt><dd><kbd>F7</kbd></dd></div>
+          <div><dt>Mostrar el mezclador</dt><dd><kbd>F9</kbd></dd></div>
+          <div><dt>Exportar la mezcla a WAV</dt><dd><kbd>Ctrl</kbd> <kbd>R</kbd></dd></div>
+        </dl>
+      </div>
+      <div class="tabla-atajos">
+        <ul class="leyenda">
+          <li><i class="c1" aria-hidden="true"></i><strong>192</strong> funcionan</li>
+          <li><i class="c2" aria-hidden="true"></i><strong>75</strong> a medias</li>
+          <li><i class="c0" aria-hidden="true"></i><strong>78</strong> pendientes</li>
+        </ul>
+        <div class="cuadros" data-cuadros aria-hidden="true"></div>
+        <p class="lectura" data-lectura aria-hidden="true">Elige un cuadro para ver su atajo.</p>
+        <a class="enlace" href="https://github.com/CODIGOAFRX/AFStudio/blob/main/Atajos.md">Ver la tabla completa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-clara" id="motor" aria-labelledby="t-motor">
+    <div class="caja">
+      <div class="cabecera">
+        <h2 id="t-motor">Un motor de efectos en Rust.</h2>
+        <p>La ventana es C# con WebView2 y la interfaz es JavaScript sin frameworks. El sonido de cada canal pasa por Rust compilado a WebAssembly, en un hilo aparte de la interfaz.</p>
+      </div>
+      <ol class="cadena" aria-label="Recorrido del sonido de una pista">
+        <li>Pista</li>
+        <li class="rust">Filtro de graves</li>
+        <li class="rust">Ecualizador</li>
+        <li class="rust">Eco</li>
+        <li class="rust">Efectos</li>
+        <li class="rust">Plugins</li>
+        <li>Panorama y volumen</li>
+        <li>Máster</li>
+        <li>WAV</li>
+      </ol>
+      <div class="motor-dos">
+        <div>
+          <h3>Escribe tu propio efecto</h3>
+          <p>Un plugin es un módulo WebAssembly con dos funciones. Este es el ejemplo que viene en el repositorio: abre la imagen estéreo.</p>
+          <pre tabindex="0" aria-label="Código de plugin.rs"><code><b>static mut</b> BUFFER: [f32; 256] = [0.; 256];
+
+#[no_mangle]
+<b>pub extern "C" fn</b> audio() -> *<b>mut</b> f32 {
+    std::ptr::addr_of_mut!(BUFFER).cast()
+}
+
+#[no_mangle]
+<b>pub extern "C" fn</b> process(amount: f32, _sample_rate: f32) {
+    <b>let</b> samples = <b>unsafe</b> { &amp;<b>mut</b> *std::ptr::addr_of_mut!(BUFFER) };
+    <b>for</b> i <b>in</b> 0..128 {
+        <b>let</b> side = (samples[i] - samples[i + 128]) * amount * 0.5;
+        samples[i] += side;
+        samples[i + 128] -= side;
+    }
+}</code></pre>
+        </div>
+        <div>
+          <h3>Lo que tarda cada bloque</h3>
+          <p>A 48 kHz hay 2,67 ms para procesar 128 muestras. Medí 3.000 bloques por fila en mi portátil, solo los efectos, sin interfaz ni tarjeta de sonido.</p>
+          <div class="tabla" tabindex="0" role="region" aria-label="Tabla de tiempos del motor">
+            <table>
+              <thead><tr><th scope="col">Pistas</th><th scope="col">Efectos</th><th scope="col">Mediana</th><th scope="col">Percentil 99</th><th scope="col">Tarde</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">8</th><td>64</td><td>0,14 ms</td><td>0,39 ms</td><td>1</td></tr>
+                <tr><th scope="row">16</th><td>128</td><td>0,29 ms</td><td>0,61 ms</td><td>0</td></tr>
+                <tr><th scope="row">32</th><td>256</td><td>0,61 ms</td><td>1,35 ms</td><td>5</td></tr>
+                <tr><th scope="row">64</th><td>512</td><td>1,22 ms</td><td>3,33 ms</td><td>44</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="enlace" href="https://github.com/CODIGOAFRX/AFStudio#medición-local-del-13-de-diciembre-de-2026">Leer cómo está medido</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion descarga" id="descarga" aria-labelledby="t-descarga">
+    <div class="caja">
+      <div class="descarga-cabeza">
+        <h2 id="t-descarga">Descarga AF&nbsp;Studio 0.1.0.</h2>
+        <div>
+          <div class="botones">
+            <a class="boton" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi">Descargar para Windows</a>
+            <a class="boton boton-hueco" href="https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-Windows-x64.zip">Versión portátil</a>
+          </div>
+          <p class="dato">Necesita Windows de 64 bits, .NET Framework 4.6.2 y <a href="https://developer.microsoft.com/es-es/microsoft-edge/webview2/">WebView2</a>. El instalador aún no lleva firma digital y Windows puede pedirte confirmación.</p>
+        </div>
+      </div>
+      <div class="descarga-detalle">
+        <div>
+          <h3>Primeros pasos</h3>
+          <ol class="pasos">
+            <li>Abre AF Studio y pulsa <kbd>Espacio</kbd> para escuchar Medianoche.</li>
+            <li>Con <kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>F10</kbd> eliges micrófono y auriculares.</li>
+            <li>Selecciona la pista de voz y pulsa <kbd>R</kbd> para grabar.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Lo que todavía no hace</h3>
+          <ul class="puntos">
+            <li>Abrir proyectos FLP</li>
+            <li>Cargar plugins VST3 o CLAP</li>
+            <li>Usar controladores ASIO</li>
+            <li>Escuchar tu voz en directo mientras grabas</li>
+          </ul>
+        </div>
+      </div>
+      <details>
+        <summary>Comprobar el instalador con SHA-256</summary>
+        <p>Ejecuta <code>Get-FileHash .\AFStudio-0.1.0-x64.msi</code> en PowerShell, en la carpeta de descarga. Debe darte esta huella:</p>
+        <code class="huella">449db17d7b4b1619f0a87c1df254464712e66530069898b55bf6adc348e5e95f</code>
+      </details>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><a href="/#af-studio"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#arrow-left"></use></svg> Pedro Gómez</a><a href="https://github.com/CODIGOAFRX/AFStudio"><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#mark-github"></use></svg> CODIGOAFRX/AFStudio</a></footer>
-<dialog aria-labelledby="foto-titulo">
-  <div class="toolbar"><strong id="foto-titulo"></strong><button type="button" aria-label="Cerrar" data-close><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#x"></use></svg></button></div>
-  <img alt="">
-  <div class="toolbar"><button type="button" aria-label="Anterior" data-prev><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#chevron-left"></use></svg></button><span aria-live="polite"></span><button type="button" aria-label="Siguiente" data-next><svg class="icon" aria-hidden="true" width="16" height="16"><use href="/proyecto/af-studio/vendor/octicons.svg#chevron-right"></use></svg></button></div>
+
+<footer>
+  <div class="caja">
+    <p><a class="marca" href="#contenido" aria-label="AF Studio, volver arriba">AF Studio<span>.</span></a></p>
+    <nav aria-label="Enlaces del proyecto">
+      <a href="/#af-studio">Porfolio de Pedro Gómez</a>
+      <a href="https://github.com/CODIGOAFRX/AFStudio">Código en GitHub</a>
+      <a href="https://github.com/CODIGOAFRX/AFStudio/blob/main/Guia.txt">Guía de uso</a>
+      <a href="https://github.com/CODIGOAFRX/AFStudio/blob/main/LICENSE">Licencia MIT</a>
+      <a href="https://github.com/CODIGOAFRX/AFStudio/issues">Avisar de un fallo</a>
+    </nav>
+    <p class="aviso">Proyecto independiente. FL Studio es una marca de Image-Line.</p>
+  </div>
+</footer>
+
+<dialog class="visor" closedby="any" aria-label="Captura ampliada">
+  <button type="button" data-cerrar aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </dialog>
 </body>
 </html>
