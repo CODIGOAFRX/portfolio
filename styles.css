@@ -8662,6 +8662,18 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .gambit-enlaces a:focus-visible { outline-color: #7ff4ed; }
 .gambit-stack { font-size: .82rem; color: #aeb8c9; }
 .escapaf { background: #040a0e; }
+.rafaga { background: #05141c; }
+.rafaga .gambit-escena { object-position: 87% top; }
+.rafaga .gambit-genero { color: #ff9044; }
+.rafaga .gambit-trailer span::before { background: #ff641e; }
+.rafaga .gambit-trailer:hover span { border-color: #ff9044; }
+.rafaga .gambit-trailer:focus-visible { outline-color: #ff9044; }
+#rafaga-title { width: min(94%, 360px); margin-block: 1.25rem 1.75rem; transform: rotate(-4deg); }
+#rafaga-title img { display: block; width: 100%; height: auto; }
+.rafaga .gambit-jugar { background: #ff641e; }
+.rafaga .gambit-jugar:hover { background: #ffac69; }
+.rafaga .gambit-enlaces a:focus-visible { outline-color: #ff9044; }
+
 .escapaf .gambit-escena { object-position: 76% center; }
 .escapaf .gambit-genero, #escapaf-title span { color: #edc388; }
 #escapaf-title {

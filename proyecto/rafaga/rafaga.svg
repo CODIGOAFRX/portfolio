@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 174" fill="#fff3d8" fill-rule="evenodd">
+  <title>Ráfaga</title>
+  <defs>
+    <path id="a" d="M0 132 22 0H99L112 132H73L72 110H42L39 132ZM46 81H70L66 31H54Z"/>
+    <filter id="tinta" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".31 .57" numOctaves="3" seed="12"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -7.6"/>
+    </filter>
+    <mask id="grano">
+      <rect width="100%" height="100%" fill="white"/>
+      <rect width="100%" height="100%" filter="url(#tinta)" opacity=".82"/>
+      <path fill="black" d="m0 115 131-9-132 15 M14 159l195-8-200 13M21 57l65 3-89 2m99 66 133-13-64 8m100-69 116-6-44 4m-116 88 208-14-170 14m191-48 146-8-97 8m76 50 130-16-147 21M507 65l176-9-141 11M318 159l156-6-147 10"/>
+    </mask>
+  </defs>
+  <g mask="url(#grano)">
+    <g transform="translate(46 34) skewX(-17)">
+      <path d="M0 132V0H88L105 16V67L90 82L105 132H65L53 88H39V132ZM39 59H66V30H39Z"/>
+      <use href="#a" x="106"/>
+      <path d="M143-7 165-33H212L177-7Z"/>
+      <path d="M225 132V0H316L311 33H264V55H305L300 87H264V132Z"/>
+      <use href="#a" x="300"/>
+      <path d="M437 0H506L522 16V45H483V31H456V101H483V83H469V56H522V116L506 132H435L417 115V18Z"/>
+      <use href="#a" x="522"/>
+    </g>
+  </g>
+</svg>
