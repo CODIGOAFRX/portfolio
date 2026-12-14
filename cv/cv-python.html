@@ -138,6 +138,7 @@
         <li><strong>Arnés de cada proyecto:</strong> CLAUDE.md, subagentes, hooks, permisos, servidores MCP y plugins.</li>
         <li><strong>Skills:</strong> mantengo AFR · Claude Skills, un catálogo de 96 skills (web y backend).</li>
         <li><strong>Verificación:</strong> tests, revisión de código y de seguridad y Playwright antes de dar nada por bueno.</li>
+        <li><strong>Agentes en mis apps:</strong> con credenciales limitadas, me preparan la agenda en LibretAF y el menú y la compra de Mercadona en MealsAF.</li>
       </ul></dd>
   </dl>
 </section>
@@ -185,10 +186,12 @@
   <div class="entry">
     <div class="date">2026</div>
     <div>
-      <div class="e-title">Poda — Gestor de almacenamiento para Windows · Disponible</div>
-      <div class="e-stack">Python (solo biblioteca estándar) · threading · ctypes · winreg · PyInstaller · HTML · CSS · JavaScript · pedrogomez.dev/proyecto/poda</div>
+      <div class="e-title">Trilogía AF — Tres motores de negocio con arquitectura hexagonal · Demos en vivo</div>
+      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF · /bookaf · /sagaaf</div>
       <ul>
-        <li>Recorre <strong>926.000 archivos en 17 s</strong> (antes 70 s) con 8 hilos y os.scandir; encuentra lo que más pesa, cachés, node_modules, duplicados (BLAKE2b) y programas sin uso.</li>
+        <li><strong>PayAF</strong>: enrutador de pagos multi-PSP (Stripe, Adyen, Redsys) con <strong>failover automático</strong>, <strong>circuit breaker</strong>, <strong>idempotencia</strong> y <strong>outbox transaccional</strong>; 488 tests.</li>
+        <li><strong>BookAF</strong>: motor de órdenes bursátiles con casación <strong>precio-tiempo</strong>, riesgo pre-trade, <strong>circuit breaker LULD</strong> y <strong>doble partida</strong> encadenada con SHA-256; 305 tests.</li>
+        <li><strong>SagaAF</strong>: orquestador del <strong>patrón Saga</strong> que coordina cinco servicios y, si un paso falla, ejecuta las <strong>compensaciones en orden inverso</strong>, con Dead-Letter Queue y replay; 360 tests.</li>
       </ul>
     </div>
   </div>
@@ -196,13 +199,25 @@
   <div class="entry">
     <div class="date">2026</div>
     <div>
-      <div class="e-title">FinanX — Finanzas personales · Demo en producción</div>
-      <div class="e-stack">React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright · GitHub Actions · pedrogomez.dev/proyecto/FinanX</div>
+      <div class="e-title">RiesgoAF — Riesgo de carteras con Monte Carlo · Demo en vivo</div>
+      <div class="e-stack">Java 21 · Spring Boot · TeaVM · Web Workers · Cloudflare Workers · pedrogomez.dev/proyecto/riesgoaf</div>
       <ul>
-        <li>Alternativa personal al Excel con importación CSV sin duplicados; unitarias con <strong>Vitest</strong> y E2E con <strong>Playwright</strong> (usuarios, pestañas, móvil) y CI/CD que no despliega si algo falla.</li>
+        <li>Simula <strong>50.000 escenarios</strong>, calcula el <strong>VaR</strong> y reparte el <strong>Expected Shortfall</strong> por posición en carteras de hasta 40 activos; el mismo motor Java corre en Spring Boot y, compilado con <strong>TeaVM</strong>, en el navegador sin enviar datos.</li>
       </ul>
     </div>
   </div>
+
+  <div class="entry">
+    <div class="date">2026</div>
+    <div>
+      <div class="e-title">AF Studio — Estudio de grabación y mezcla para Windows · Disponible</div>
+      <div class="e-stack">C# · WinForms · WebView2 · JavaScript · Web Audio · Rust · WebAssembly SIMD · WiX · pedrogomez.dev/proyecto/af-studio</div>
+      <ul>
+        <li>Alternativa propia a FL Studio: secuenciador, piano roll con MIDI, grabación de voz y mezclador con efectos en <strong>Rust compilado a WebAssembly</strong>; formato de proyecto propio y <strong>192 atajos de FL Studio</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="entry">
     <div class="date">2026</div>
     <div>
@@ -217,43 +232,11 @@
   <div class="entry">
     <div class="date">2026</div>
     <div>
-      <div class="e-title">PayAF — Enrutador de pagos multi-PSP con arquitectura hexagonal · Demo en vivo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · ArchUnit · jqwik · Cloudflare Containers · pedrogomez.dev/proyecto/PayAF</div>
-      <ul>
-        <li>Elige la pasarela por comisión, divisa y país con <strong>failover automático</strong>, <strong>circuit breaker</strong> e <strong>idempotencia</strong>; <strong>488 tests</strong> con JUnit, propiedades con <strong>jqwik</strong> y reglas <strong>ArchUnit</strong> que rompen el build si el dominio importa Spring.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">BookAF — Motor de órdenes bursátiles con riesgo y doble partida · Demo en vivo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · pedrogomez.dev/proyecto/bookaf</div>
-      <ul>
-        <li>Casación precio-tiempo, riesgo pre-trade, <strong>circuit breaker LULD</strong> y <strong>doble partida encadenada con SHA-256</strong>; <strong>305 tests</strong> (36 con <strong>Testcontainers</strong>) y secuencias aleatorias con jqwik que comprueban que ΣDébito = ΣCrédito.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">SagaAF — Orquestador de transacciones distribuidas (patrón Saga) · Demo en vivo</div>
-      <div class="e-stack">Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · HMAC-SHA256 · SSE · Cloudflare Containers · pedrogomez.dev/proyecto/sagaaf</div>
-      <ul>
-        <li>Coordina cinco servicios y, si un paso falla, ejecuta las <strong>compensaciones en orden inverso</strong>; reintentos con backoff, <strong>Dead-Letter Queue</strong> con replay, auditoría SHA-256 y <strong>360 tests</strong>.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
       <div class="e-title">Biblioteca y Leads · Estación Diseño — Aplicaciones de la escuela · En producción</div>
       <div class="e-stack">PHP 8.1 · MariaDB · JWT · Docker · React 19 · Vite · Tailwind · PHPUnit · PHPStan · GitHub Actions · biblioteca.estaciondiseno.es</div>
       <ul>
-        <li><strong>Biblioteca:</strong> catálogo y reservas que alumnado y personal usan a diario (más de 1.100 registros); API, modelo de datos, frontend y despliegue.</li>
-        <li><strong>Leads:</strong> suite comercial y CRM, del lead de Meta a la matrícula, con rellamada automática, correo y WhatsApp; PHP sin framework por capas, <strong>283 pruebas</strong> y CI con PHP 8.1 a 8.4.</li>
+        <li><strong>Biblioteca:</strong> catálogo y reservas que alumnado y personal usan a diario (más de 1.100 registros).</li>
+        <li><strong>Leads:</strong> CRM comercial del lead de Meta a la matrícula; PHP sin framework por capas, <strong>283 pruebas</strong> y CI.</li>
       </ul>
     </div>
   </div>
@@ -269,6 +252,13 @@
     </div>
   </div>
 
+  <div class="entry">
+    <div class="date">2026</div>
+    <div>
+      <div class="e-title">Más en pedrogomez.dev</div>
+      <div class="e-sub"><strong>Poda</strong>, gestor de almacenamiento para Windows en Python (926.000 archivos en 17 s) · <strong>RIPCLOUD</strong>, mi nube de música (Workers, D1 y R2) · <strong>FinanX</strong>, finanzas personales (Vitest, Playwright, CI/CD) · <strong>Juegos 3D en el navegador</strong>: ajedrez contra Stockfish, dos escape rooms y motos con físicas propias (Three.js).</div>
+    </div>
+  </div>
 </section>
 
 <section>

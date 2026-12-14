@@ -46,6 +46,7 @@
   <li>Arnés de cada proyecto: CLAUDE.md, subagentes, hooks, permisos, servidores MCP y plugins.</li>
   <li>Skills: mantengo AFR · Claude Skills, un catálogo de 96 skills (web y backend).</li>
   <li>Verificación: tests, revisión de código y de seguridad y Playwright antes de dar nada por bueno.</li>
+  <li>Agentes en mis apps: con credenciales limitadas, me preparan la agenda en LibretAF y el menú semanal y la compra de Mercadona en MealsAF.</li>
 </ul>
 <p><strong>Datos y ML:</strong> Pandas, NumPy, SciPy, Scikit-learn, TensorFlow, pipelines ETL</p>
 
@@ -78,37 +79,20 @@
 <h2>Proyectos</h2>
 
 <div class="item">
+<h3>Trilogía AF — Tres motores de negocio con arquitectura hexagonal (demos en vivo)</h3>
+<p class="meta">pedrogomez.dev/proyecto/PayAF · /bookaf · /sagaaf · Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers · Cloudflare Containers</p>
+<ul>
+  <li>PayAF: enrutador de pagos multi-PSP (Stripe, Adyen, Redsys) con failover automático, circuit breaker, idempotencia y outbox transaccional; 488 tests.</li>
+  <li>BookAF: motor de órdenes bursátiles con casación precio-tiempo, riesgo pre-trade, circuit breaker LULD y doble partida encadenada con SHA-256; 305 tests.</li>
+  <li>SagaAF: orquestador del patrón Saga que coordina cinco servicios y, si un paso falla, ejecuta las compensaciones en orden inverso, con Dead-Letter Queue y replay; 360 tests.</li>
+  <li>En los tres, el dominio no depende de ningún framework y ArchUnit rompe el build si alguien cruza la frontera.</li>
+</ul>
+</div>
+
+<div class="item">
 <h3>PERA ERP — ERP web para pymes con microservicios (demo en producción)</h3>
 <p class="meta">pedrogomez.dev/proyecto/pera-erp · Java 21 · Spring Boot 4.1 · Spring Cloud Gateway · PostgreSQL · Flyway · JUnit · React 19</p>
 <ul><li>Presupuestos, facturas, contabilidad, TPV y almacén con Veri*Factu propio; pasarela y siete servicios con su PostgreSQL, 102 migraciones Flyway y 764 pruebas.</li></ul>
-</div>
-
-<div class="item">
-<h3>PayAF — Enrutador de pagos multi-PSP con arquitectura hexagonal (demo en vivo)</h3>
-<p class="meta">pedrogomez.dev/proyecto/PayAF · Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Cloudflare Containers</p>
-<ul><li>Elige la pasarela por comisión, divisa y país con failover automático, circuit breaker, idempotencia, outbox transaccional y webhooks firmados con HMAC; dominio sin Spring vigilado por ArchUnit y 488 tests.</li></ul>
-</div>
-
-<div class="item">
-<h3>BookAF — Motor de órdenes bursátiles con riesgo y doble partida (demo en vivo)</h3>
-<p class="meta">pedrogomez.dev/proyecto/bookaf · Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · Testcontainers</p>
-<ul><li>Casación precio-tiempo (LIMIT, MARKET, IOC, FOK), riesgo pre-trade, circuit breaker LULD y contabilidad de doble partida encadenada con SHA-256; dominio sin dependencias de framework y 305 tests.</li></ul>
-</div>
-<div class="item">
-<h3>SagaAF — Orquestador de transacciones distribuidas con patrón Saga (demo en vivo)</h3>
-<p class="meta">pedrogomez.dev/proyecto/sagaaf · Java 21 · Spring Boot 4.2 · PostgreSQL · Flyway · ArchUnit · jqwik · HMAC-SHA256 · Cloudflare Containers</p>
-<ul><li>Coordina cinco servicios (vuelo, hotel, pago, póliza con webhook HMAC y notificación) y, si un paso falla, ejecuta las compensaciones en orden inverso; reintentos con backoff, Dead-Letter Queue con replay, auditoría SHA-256 y 360 tests.</li></ul>
-</div>
-
-<div class="item">
-<h3>FinanX — Finanzas personales (demo en producción)</h3>
-<p class="meta">pedrogomez.dev/proyecto/FinanX · React · TypeScript · Cloudflare Workers · D1 · Vitest · Playwright · GitHub Actions</p>
-<ul><li>Cuentas, presupuestos e inversiones con importación CSV sin duplicados; API con cookies HttpOnly y PBKDF2 y CI/CD que no despliega si algo falla.</li></ul>
-</div>
-<div class="item">
-<h3>Consigna — Textos y archivos entre mis dispositivos (en uso diario)</h3>
-<p class="meta">pedrogomez.dev/proyecto/consigna · Cloudflare Workers · Durable Objects · SQLite · WebSocket · Alarms</p>
-<ul><li>Worker con un Durable Object por cuenta que guarda textos y archivos troceados en SQLite, los caduca con una alarma a las 24 horas y avisa a los demás dispositivos por WebSocket; emparejamiento con código de seis cifras.</li></ul>
 </div>
 
 <div class="item">
@@ -119,11 +103,26 @@
   <li>Leads: suite comercial y CRM, del lead de Meta a la matrícula, con rellamada automática, correo y WhatsApp; PHP sin framework por capas, 283 pruebas y CI con PHP 8.1 a 8.4.</li>
 </ul>
 </div>
+<div class="item">
+<h3>AF Studio — Estudio de grabación y mezcla para Windows</h3>
+<p class="meta">pedrogomez.dev/proyecto/af-studio · C# · WinForms · WebView2 · JavaScript · Web Audio · Rust · WebAssembly SIMD · WiX</p>
+<ul><li>Alternativa propia a FL Studio: secuenciador, piano roll con MIDI, grabación de voz con compensación de latencia y mezclador con efectos en Rust compilado a WebAssembly; formato de proyecto propio, 192 atajos de FL Studio e instalador de 768 KB.</li></ul>
+</div>
 
 <div class="item">
-<h3>Poda — Gestor de almacenamiento para Windows</h3>
-<p class="meta">pedrogomez.dev/proyecto/poda · Python (solo biblioteca estándar) · ctypes · winreg · PyInstaller</p>
-<ul><li>Recorre 926.000 archivos en 17 s con 8 hilos; encuentra lo que más pesa, cachés, node_modules, duplicados (BLAKE2b) y programas sin uso, y los manda a la Papelera real.</li></ul>
+<h3>RiesgoAF — Riesgo de carteras con Monte Carlo (demo en vivo)</h3>
+<p class="meta">pedrogomez.dev/proyecto/riesgoaf · Java 21 · Spring Boot · TeaVM · Web Workers · Cloudflare Workers</p>
+<ul><li>Simula 50.000 escenarios, calcula el VaR y reparte el Expected Shortfall por posición en carteras de hasta 40 activos; el mismo motor Java corre en Spring Boot y, compilado con TeaVM, en el navegador sin enviar datos.</li></ul>
+</div>
+
+<div class="item">
+<h3>Consigna — Textos y archivos entre mis dispositivos (en uso diario)</h3>
+<p class="meta">pedrogomez.dev/proyecto/consigna · Cloudflare Workers · Durable Objects · SQLite · WebSocket · Alarms</p>
+<ul><li>Worker con un Durable Object por cuenta que guarda textos y archivos troceados en SQLite, los caduca con una alarma a las 24 horas y avisa a los demás dispositivos por WebSocket; emparejamiento con código de seis cifras.</li></ul>
+</div>
+<div class="item">
+<h3>Más en pedrogomez.dev</h3>
+<p>RIPCLOUD, mi nube de música (Workers, D1 y R2, streaming por rangos) · FinanX, finanzas personales (Vitest, Playwright, CI/CD) · Juegos 3D en el navegador: ajedrez en primera persona contra Stockfish, dos escape rooms y motos con motor de físicas propio (Three.js).</p>
 </div>
 
 <h2>Formación</h2>
