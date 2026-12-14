@@ -11,6 +11,7 @@ Fuentes y PDF de mis CV. Los dos CV en español que se descargan desde pedrogome
 | `cv-java-en.html` | `CV_Pedro_Gomez_Java_EN.pdf` |
 | `cv-python-en.html` | `CV_Pedro_Gomez_Python_QA_EN.pdf` |
 | `carta-presentacion.html` | `Carta_Presentacion_Pedro_Gomez.pdf` |
+| `01_CV_Java_ATS.html` | `01_CV_Java_ATS.pdf` (versión de una columna para filtros ATS) |
 
 ## Regenerar un PDF
 
