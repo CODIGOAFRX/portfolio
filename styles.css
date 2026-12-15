@@ -8662,6 +8662,25 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .gambit-enlaces a:focus-visible { outline-color: #7ff4ed; }
 .gambit-stack { font-size: .82rem; color: #aeb8c9; }
 .escapaf { background: #040a0e; }
+@font-face {
+    font-family: "Anton Impetu";
+    src: url("/proyecto/impetu/recursos/anton-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+}
+.impetu { background: #10171e; }
+#impetu-title {
+    margin: 1.4rem 0 1.6rem;
+    color: #fffaf0;
+    font: 400 clamp(4.25rem, 7.6vw, 8rem)/1 "Anton Impetu", var(--font-body);
+    text-transform: uppercase;
+    transform: skew(-10deg);
+    transform-origin: bottom left;
+}
+.impetu .gambit-genero { color: #ff9566; }
+.impetu .gambit-jugar, .impetu .gambit-trailer span::before { background: #ff632e; }
+.impetu .gambit-jugar:hover { background: #ffab83; }
+.impetu .gambit-trailer:hover span { border-color: #ff9566; }
+.impetu .gambit-enlaces a:focus-visible, .impetu .gambit-trailer:focus-visible { outline-color: #ff9566; }
 .rafaga { background: #05141c; }
 .rafaga .gambit-escena { object-position: 87% top; }
 .rafaga .gambit-genero { color: #ff9044; }
