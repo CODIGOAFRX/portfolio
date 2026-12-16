@@ -35,6 +35,34 @@
       "destination": "/api/horario-page"
     },
     {
+      "source": "/horario/mcp",
+      "destination": "/api/horario-mcp"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/horario/mcp",
+      "destination": "/api/horario-oauth?op=resource"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/horario-oauth?op=server"
+    },
+    {
+      "source": "/horario/oauth/register",
+      "destination": "/api/horario-oauth?op=register"
+    },
+    {
+      "source": "/horario/oauth/authorize",
+      "destination": "/api/horario-oauth?op=authorize"
+    },
+    {
+      "source": "/horario/oauth/token",
+      "destination": "/api/horario-oauth?op=token"
+    },
+    {
+      "source": "/horario/ahora",
+      "destination": "/api/horario-page?view=ahora"
+    },
+    {
       "source": "/horario/login",
       "destination": "/api/horario-page?view=login"
     },
@@ -117,7 +145,7 @@
       ]
     },
     {
-      "source": "/horario(/login|/admin)?",
+      "source": "/horario(/ahora|/login|/admin)?",
       "headers": [
         {
           "key": "Cache-Control",

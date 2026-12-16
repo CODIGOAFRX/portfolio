@@ -18,6 +18,12 @@ const MESSAGES = {
     alta: 'No se ha podido crear la cuenta. Revisa el usuario y la contraseña.'
 };
 
+// El acceso también se sirve en /horario/ahora y al conectar Claude (/horario/oauth/authorize): al
+// entrar se vuelve ahí y no a la semana
+const back = ['/horario/ahora', '/horario/oauth/authorize'].includes(location.pathname.replace(/\/$/, ''))
+    ? location.pathname + location.search : '';
+const destination = home => (back && home !== '/horario/admin' ? back : home || '/horario');
+
 const isSignup = () => modeInput.value === 'signup';
 
 function showError(message) {
@@ -62,7 +68,7 @@ tabs.forEach(tab => tab.addEventListener('click', event => {
 // inicio), se entra directamente sin volver a pedir la contraseña.
 fetch('/api/horario-session', { credentials: 'same-origin', cache: 'no-store' })
     .then(response => (response.ok ? response.json() : null))
-    .then(payload => { if (payload?.ok) location.replace(payload.home || '/horario'); })
+    .then(payload => { if (payload?.ok) location.replace(destination(payload.home)); })
     .catch(() => {});
 
 const params = new URLSearchParams(location.search);
@@ -106,7 +112,7 @@ form.addEventListener('submit', async event => {
         form.classList.remove('is-loading');
         form.classList.add('is-done');
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const target = payload.home || '/horario';
+        const target = destination(payload.home);
         setTimeout(() => document.body.classList.add('is-leaving'), reduce ? 0 : 260);
         setTimeout(() => location.replace(target), reduce ? 0 : 560);
     } catch (failure) {

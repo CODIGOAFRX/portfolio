@@ -1,9 +1,10 @@
 import { horarioAuth } from '../lib/auth.js';
 import { renderHorarioPage } from '../lib/horario-page.js';
+import { renderHorarioAhoraPage } from '../lib/horario-ahora-page.js';
 import { renderHorarioLoginPage } from '../lib/horario-login-page.js';
 import { renderHorarioAdminPage } from '../lib/horario-admin-page.js';
 
-// /horario, /horario/login y /horario/admin (vercel.json). Con sesión se sirve el horario de esa
+// /horario, /horario/ahora, /horario/login y /horario/admin (vercel.json). Con sesión se sirve el horario de esa
 // cuenta (o el panel, al administrador); sin ella, el formulario de acceso con un 200 en la misma
 // URL. No se redirige a otra dirección porque iOS, al añadir la web a la pantalla de inicio,
 // vuelve a pedir la página sin cookies para leer el icono y no sigue redirecciones: con un 302 se
@@ -31,6 +32,8 @@ export default function handler(request, response) {
         ? renderHorarioLoginPage({ mode: request.query?.modo === 'alta' ? 'signup' : 'login' })
         : admin
             ? renderHorarioAdminPage()
+            : view === 'ahora'
+            ? renderHorarioAhoraPage({ account: session.username })
             : renderHorarioPage({ account: session.username, role: session.role || 'owner' });
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
     // no-cache y no no-store: el HTML no lleva datos (llegan por /api/horario) y iOS necesita
