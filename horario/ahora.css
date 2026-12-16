@@ -1,0 +1,315 @@
+/* Ahora — pedrogomez.dev/horario/ahora
+   Usa las variables de horario.css. Lo que toca va en negro y grande; el resto del día, en blanco
+   debajo. Un solo rojo: la línea que avanza con la tarea. */
+
+.ahora {
+    --night: #0a0a0a;
+    --night-ink: #f1f1ef;
+    --night-muted: #a0a0a0;
+    --accent: #e5322d;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+}
+
+.ahora:has(.day[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ahora [hidden] {
+    display: none;
+}
+
+.ahora .toast[hidden] {
+    display: flex;
+}
+
+.focus {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: max(28px, env(safe-area-inset-top)) var(--space) max(32px, env(safe-area-inset-bottom));
+    background: var(--night);
+    color: var(--night-ink);
+}
+
+.focus-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--night-muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-top #date::first-letter {
+    text-transform: uppercase;
+}
+
+.focus-top a {
+    margin: -12px 0;
+    padding: 12px 0;
+    color: var(--night-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.focus-main {
+    margin: auto 0;
+    padding: 32px 0;
+}
+
+.is-loading .focus-main {
+    visibility: hidden;
+}
+
+.focus-label {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.focus-label span {
+    margin-left: 0.5em;
+    color: var(--night-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-title {
+    margin: 0.35em 0 0;
+    font-size: clamp(2.8rem, 6.4vw, 6rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.focus-title.is-long {
+    font-size: clamp(2rem, 4.2vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+}
+
+.focus-when {
+    margin: 1.2rem 0 0;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-notes {
+    max-width: 60ch;
+    max-height: 7.5em;
+    overflow-y: auto;
+    margin: 0.8rem 0 0;
+    color: var(--night-muted);
+    white-space: pre-line;
+}
+
+.focus-bar {
+    height: 3px;
+    margin-top: 2rem;
+    background: #2c2c2c;
+}
+
+.focus-bar::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+}
+
+.focus-status {
+    margin: 0.8rem 0 0;
+    color: var(--night-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-done {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    height: 56px;
+    margin-top: 2rem;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 0;
+    background: var(--night-ink);
+    color: var(--night);
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: background-color 0.2s var(--ease), transform 0.16s var(--ease);
+}
+
+.focus-done:hover {
+    background: #ffffff;
+}
+
+.focus-done:active {
+    transform: scale(0.98);
+}
+
+.focus :focus-visible {
+    outline: 2px solid var(--night-ink);
+    outline-offset: 4px;
+}
+
+.focus-offline {
+    margin: 0;
+    color: var(--night-muted);
+    font-size: 0.9rem;
+}
+
+/* El resto del día */
+
+.day {
+    padding: max(28px, env(safe-area-inset-top)) clamp(16px, 3vw, 44px) 96px;
+}
+
+.day-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.day-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.day-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.day-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+    list-style: none;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 22px 3.1em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    font-size: 1rem;
+    text-align: left;
+}
+
+.row-box {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--ink);
+}
+
+.row-box svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 2.2;
+    opacity: 0;
+}
+
+.row-time,
+.row-tag {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.row-title {
+    overflow-wrap: anywhere;
+}
+
+.is-current .row-title {
+    font-weight: 700;
+}
+
+.is-current .row-time {
+    color: var(--ink);
+}
+
+.is-done .row-box {
+    background: var(--ink);
+}
+
+.is-done .row-box svg {
+    opacity: 1;
+}
+
+.is-done .row-title {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+@media (max-width: 759px) {
+    .ahora {
+        display: block;
+    }
+
+    /* Deja asomar la lista para que se vea que hay más debajo */
+    .focus {
+        position: static;
+        height: auto;
+        min-height: 74vh;
+        min-height: 74svh;
+        padding-top: max(18px, env(safe-area-inset-top));
+        padding-bottom: 24px;
+    }
+
+    .focus-main {
+        padding: 28px 0 0;
+        margin: auto 0 0;
+    }
+
+    .focus-done {
+        width: 100%;
+    }
+
+    .focus-offline {
+        margin-top: 16px;
+    }
+
+    .day {
+        padding-top: 28px;
+    }
+
+    .ahora .toast {
+        width: calc(100vw - 32px);
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .focus-bar::before,
+    .focus-done {
+        transition: none;
+    }
+}

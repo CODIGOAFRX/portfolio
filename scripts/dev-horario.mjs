@@ -61,6 +61,13 @@ const workerEnv = { DB, INTERNAL_API_TOKEN: process.env.WORKER_INTERNAL_TOKEN, I
 // ---------- adaptador de Vercel ----------
 const ROUTES = {
     '/horario': ['horario-page', {}],
+    '/horario/mcp': ['horario-mcp', {}],
+    '/.well-known/oauth-protected-resource/horario/mcp': ['horario-oauth', { op: 'resource' }],
+    '/.well-known/oauth-authorization-server': ['horario-oauth', { op: 'server' }],
+    '/horario/oauth/register': ['horario-oauth', { op: 'register' }],
+    '/horario/oauth/authorize': ['horario-oauth', { op: 'authorize' }],
+    '/horario/oauth/token': ['horario-oauth', { op: 'token' }],
+    '/horario/ahora': ['horario-page', { view: 'ahora' }],
     '/horario/login': ['horario-page', { view: 'login' }],
     '/horario/admin': ['horario-page', { view: 'admin' }]
 };

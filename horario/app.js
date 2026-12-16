@@ -362,12 +362,14 @@ async function save() {
     }
 }
 
-async function pull() {
+// `quiet`: repaso periódico, sin avisos. Con algo a medio editar no se toca nada.
+async function pull({ quiet = false } = {}) {
     try {
         const response = await fetch('/api/horario', { credentials: 'same-origin', cache: 'no-store' });
         if (response.status === 401) return toLogin();
         if (!response.ok) throw new Error(String(response.status));
         const { schedule } = await response.json();
+        if (quiet && (editing || gesture || sync.busy)) return;
 
         if (state.dirty) return save();
         if (!schedule) {
@@ -380,13 +382,16 @@ async function pull() {
             const rebuild = incoming.settings.startHour !== state.schedule.settings.startHour
                 || incoming.settings.endHour !== state.schedule.settings.endHour;
             state.schedule = incoming;
+            // Deshacer desde aquí volvería a un horario sin lo que acaba de llegar
+            state.history = [];
+            state.future = [];
             writeJson(STORAGE_KEY, { schedule: incoming, dirty: false });
             if (rebuild) buildGrid();
             render();
         }
-        setSync('saved');
+        if (!quiet) setSync('saved');
     } catch {
-        setSync('offline');
+        if (!quiet) setSync('offline');
     }
 }
 
@@ -1928,6 +1933,12 @@ function bind() {
     });
 
     setInterval(updateNow, 30_000);
+
+    // Con el horario abierto en el ordenador, lo que se marca desde el móvil (/horario/ahora) llega
+    // solo; si no, el siguiente guardado de aquí lo borraría.
+    setInterval(() => {
+        if (document.visibilityState === 'visible' && !state.dirty && !editing && !gesture) pull({ quiet: true });
+    }, 30_000);
 }
 
 // ---------------------------------------------------------------- inicio
