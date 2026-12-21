@@ -25,9 +25,9 @@
     // ---------- datos: etapas de la trayectoria y notas del CV (las de AFR-MIND) ----------
     const STATIONS = [
         { year: '2023 – 2025', name: 'Formación', nodes: ['Java', 'SQL', 'Python', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'Pandas', 'PySpark', 'Scikit-learn'] },
-        { year: '2025', name: 'Kyndryl', nodes: ['Selenium', 'Splunk', 'IBM ITM', 'Navegaciones sintéticas'] },
-        { year: '2026', name: 'Estación Diseño', nodes: ['PHP', 'MariaDB', 'React', 'Tailwind', 'Docker', 'JWT', 'Docencia de IA'] },
-        { year: 'Hoy', name: 'En producción', nodes: ['Spring Boot', 'PostgreSQL', 'TypeScript', 'Cloudflare Workers', 'D1', 'Playwright', 'GitHub Actions', 'Three.js', 'IA agéntica', 'Git'] },
+        { year: '2025', name: 'Kyndryl', nodes: ['Selenium', 'Splunk', 'IBM ITM', 'Navegaciones sintéticas', 'Git'] },
+        { year: '2026', name: 'Estación Diseño', nodes: ['PHP', 'MariaDB', 'React', 'TypeScript', 'Tailwind', 'Docker', 'Docencia de IA'] },
+        { year: 'Hoy', name: 'En producción', nodes: ['Spring Boot', 'Arquitectura hexagonal', 'PostgreSQL', 'Testcontainers', 'Cloudflare Workers', 'Durable Objects', 'Playwright', 'GitHub Actions', 'Three.js', 'Rust', 'WebAssembly', 'IA agéntica', 'MCP'] },
     ];
     // Cada nota une lo que aparece en ella (resumen de las notas del CV de AFR-MIND)
     const NOTES = [
@@ -45,6 +45,10 @@
         ['Python', 'Pandas', 'Scikit-learn'],
         ['Machine Learning', 'Deep Learning', 'TensorFlow', 'Python'],
         ['Pandas', 'PySpark', 'Scikit-learn', 'SQL'],
+        ['Java', 'Spring Boot', 'Arquitectura hexagonal', 'PostgreSQL', 'Testcontainers'],
+        ['Cloudflare Workers', 'Durable Objects', 'D1'],
+        ['Rust', 'WebAssembly', 'React'],
+        ['IA agéntica', 'MCP', 'Playwright'],
         ['IA agéntica', 'Git', 'Docencia de IA'],
         ['Docker', 'GitHub Actions', 'Git'],
     ];
@@ -143,7 +147,7 @@
             const y = H * 0.74;
             const x0 = padX, x1 = W - padX;
             const colW = (x1 - x0) / STATIONS.length;
-            const gap = Math.min(30, (y - H * 0.3) / 10);
+            const gap = Math.min(30, (y - H * 0.3) / Math.max(...STATIONS.map(st => st.nodes.length)));
             axis = { x0, y0: y, x1, y1: y, horizontal: true };
             stations = STATIONS.map((st, si) => ({ x: x0 + colW * si, y, colW }));
             nodes.forEach(n => {
