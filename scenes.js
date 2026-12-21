@@ -596,6 +596,26 @@
     };
     const settle = x => 1 - (1 - Math.min(1, Math.max(0, x))) ** 4;
 
+    // Alhambra: el scroll mueve el sol, de la primera luz al día, mientras la escena está fija
+    function alhambraScene(card) {
+        const days = card.querySelectorAll('.alhambra-dia');
+        const title = card.querySelector('.alhambra-titulo');
+        let last = -1;
+        return {
+            measure() {},
+            update() {
+                const r = card.getBoundingClientRect();
+                const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+                if (Math.abs(p - last) < 0.002) return false;
+                last = p;
+                const light = p * p * (3 - 2 * p);
+                days.forEach(d => { d.style.opacity = light.toFixed(3); });
+                title.style.transform = `translate3d(-50%, ${(-p * 9).toFixed(2)}%, 0)`;
+                return false;
+            },
+        };
+    }
+
     // Palimpsesto: la cortina pasa de 1956 a hoy mientras el mapa cruza la pantalla, como la que se
     // arrastra en la app
     function cortinaScene(maps) {
@@ -920,6 +940,7 @@
     const production = document.getElementById('production');
     const stack = document.getElementById('stack');
     const boveda = document.querySelector('.boveda-lamina');
+    const alhambra = document.getElementById('alhambra');
     const maps = document.querySelector('.palimpsesto-mapas');
     const disc = document.querySelector('.sphaera-disco');
     const floron = document.querySelector('.ornamentos-floron-forma');
@@ -932,7 +953,7 @@
     const arbol = document.querySelector('.milenario-corte');
     [timeline && timelineScene(timeline), production && portalScene(production), stack && orbitScene(stack),
         trilogia && trilogiaScene(trilogia),
-        boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
+        alhambra && alhambraScene(alhambra), boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
         capas && capasScene(capas), mediatriz && mediatrizScene(mediatriz), ciudad && ciudadScene(ciudad),
         arbol && arbolScene(arbol), podaFig && podaScene(podaFig), dualFig && dualScene(dualFig),
         ripcloudOnda && ripcloudScene(ripcloudOnda)]

@@ -8909,3 +8909,95 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .gambit-enlaces a,
     .polo-enlaces a { font-size: .87rem; }
 }
+
+/* ------------------------------------------------------------------
+   Alhambra: portada a pantalla completa. El título queda entre el cielo
+   y la torre de Comares (el palacio se recorta con una máscara) y el
+   scroll cambia la luz de la noche al día (scenes.js).
+   ------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Ibarra Real Nova';
+    src: url('media/alhambra/ibarra.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+.alhambra-destacado {
+    position: relative;
+    height: 190vh;
+    margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+    background: #0b1433;
+    color: #fff;
+}
+.alhambra-escena {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: clip;
+    container-type: size;
+    /* Lado menor del encuadre 16:9 que cubre la escena: sitúa el título siempre sobre la misma torre */
+    --alto: max(100cqh, 56.25cqw);
+}
+.alhambra-capa { position: absolute; inset: 0; }
+.alhambra-capa img {
+    position: absolute;
+    left: calc((100cqw - var(--alto) * 1.7778) * .485);
+    bottom: 0;
+    width: calc(var(--alto) * 1.7778);
+    max-width: none;
+    height: var(--alto);
+}
+.alhambra-dia { opacity: 0; }
+.alhambra-palacio {
+    mask-image: url('media/alhambra/recorte.webp');
+    mask-size: calc(var(--alto) * 1.7778) var(--alto);
+    mask-position: calc((100cqw - var(--alto) * 1.7778) * .485) 100%;
+    mask-repeat: no-repeat;
+}
+.alhambra-palacio::after {
+    content: '';
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(to top, rgba(7, 13, 36, .94), rgba(7, 13, 36, .62) 45%, rgba(7, 13, 36, 0));
+}
+.alhambra-titulo {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--alto) * .545);
+    transform: translate3d(-50%, 0, 0);
+    font-family: 'Ibarra Real Nova', Georgia, serif;
+    font-size: min(22.5cqw, calc(var(--alto) * .36));
+    font-weight: 500;
+    line-height: .74;
+    letter-spacing: -.03em;
+    color: #fff4e8;
+}
+.alhambra-pie {
+    position: absolute;
+    left: 6vw;
+    bottom: clamp(1.75rem, 5vh, 3.5rem);
+    max-width: min(40rem, 88vw);
+}
+.alhambra-pie p { line-height: 1.55; }
+.alhambra-pie .alhambra-sub {
+    margin-bottom: .9rem;
+    font-family: 'Ibarra Real Nova', Georgia, serif;
+    font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+.alhambra-links { margin-top: 1.25rem; }
+.alhambra-links a { color: #fff; }
+.alhambra-links a:first-child { border-bottom-color: #f3b562; }
+.alhambra-links a:hover { color: #f3b562; }
+.alhambra-pie .alhambra-credito { margin-top: 1.1rem; font-size: .8125rem; color: #c9d2ea; }
+.alhambra-credito a { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+    .alhambra-destacado { height: auto; }
+    .alhambra-escena { position: relative; }
+}
+@media (max-width: 700px) {
+    .alhambra-palacio::after { inset: 24% 0 0; }
+    .alhambra-titulo { bottom: calc(var(--alto) * .6); }
+}
