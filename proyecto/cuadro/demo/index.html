@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" style="color-scheme:dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cuadro · Demo</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/cuadro/demo/icono.svg?v=20261222">
+  <link rel="stylesheet" href="/proyecto/cuadro/demo/estilo.css?v=20261222">
+  <script src="/proyecto/cuadro/demo/mapa.js?v=20261222" type="module"></script>
+</head>
+<body>
+  <header class="barra">
+    <h1>Cuadro</h1>
+    <p id="resumen">Leyendo tu equipo…</p>
+    <form id="busca" role="search">
+      <label for="puerto">¿Qué usa el puerto</label>
+      <input id="puerto" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="3000">
+      <button>Buscar</button>
+      <output for="puerto"></output>
+    </form>
+    <ul class="leyenda" aria-label="Leyenda">
+      <li><svg viewBox="0 0 24 6" aria-hidden="true"><path class="enlace abierto" d="M0 3H24"/></svg>Conectado ahora</li>
+      <li><svg viewBox="0 0 24 6" aria-hidden="true"><path class="enlace" d="M0 3H24"/></svg>Visto antes</li>
+      <li><svg viewBox="0 0 24 6" aria-hidden="true"><path class="enlace roto" d="M0 3H24"/></svg>No responde</li>
+    </ul>
+  </header>
+  <p class="aviso-demo">Demo con un portátil inventado. Nada de lo que hagas aquí toca tu equipo.</p>
+  <section id="escenas" aria-label="Escenas" hidden></section>
+  <div id="tarea" role="status"></div>
+  <div id="avisos" role="status"></div>
+  <div class="cuerpo">
+    <main id="lienzo" tabindex="-1" aria-label="Mapa de servicios">
+      <div id="mapa">
+        <div id="regiones"></div>
+        <svg id="enlaces" aria-hidden="true"><defs><marker id="punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 7.5 4 0 7.5Z" fill="context-stroke"/></marker></defs></svg>
+        <div id="nodos"></div>
+      </div>
+      <p id="vacio" hidden>No hay servicios de desarrollo en marcha. Arranca un proyecto y aparecerá aquí solo.</p>
+    </main>
+    <aside id="ficha" aria-label="Detalle del servicio" hidden></aside>
+  </div>
+</body>
+</html>

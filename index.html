@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261222-alhambra">
+    <link rel="stylesheet" href="styles.css?v=20261222-cuadro-alhambra">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -81,7 +81,7 @@
                     <!-- Ficha: los hechos del perfil, los mismos que cuenta el CV -->
                     <dl class="hero-ficha hero-reveal">
                         <div><dt>Ahora</dt><dd>Desarrollador de software en Estación Diseño y docente de IA en su máster.</dd></div>
-                        <div><dt>En vivo</dt><dd>Más de 20 proyectos que puedes abrir ahora mismo, entre aplicaciones con usuarios reales, demos y experiencias web.</dd></div>
+                        <div><dt>En vivo</dt><dd>Más de 20 proyectos que puedes abrir ahora mismo, entre aplicaciones con usuarios reales, demos y experiencias web. Lo último: <a href="/proyecto/cuadro/">Cuadro</a>.</dd></div>
                         <div><dt>Base</dt><dd>Java, Spring Boot y Python, con React y TypeScript en el frontend.</dd></div>
                         <div><dt>Formación</dt><dd>Mejor expediente de DAM y Máster en Big Data e IA.</dd></div>
                     </dl>
@@ -361,6 +361,41 @@
                                 <div class="case-links pera-links">
                                     <a href="/proyecto/pera-erp">Ver el proyecto completo</a>
                                     <a href="/proyecto/pera-erp/app/">Probar la demo</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Cuadro: aplicación de escritorio para desarrolladores, en el esmalte y el verde de su página.
+                             Página del producto, con la demo viva, en /proyecto/cuadro. -->
+                        <article id="cuadro" class="cdr" aria-labelledby="cuadro-title">
+                            <div class="cdr-heading hidden-element">
+                                <p class="case-index cdr-index">Proyecto destacado / Herramienta para desarrolladores</p>
+                                <h3 id="cuadro-title" class="cdr-title">Cuadro</h3>
+                                <div class="cdr-row">
+                                    <p class="cdr-sub">Enciende tu proyecto entero de una vez.</p>
+                                    <div class="cdr-intro">
+                                        <p>Una aplicación de Windows que dibuja sola lo que corre en tu PC, enseña qué servicio usa a
+                                            cuál y pone un interruptor a cada uno. Sin configurar nada.</p>
+                                        <p>Si algo se cae, dice <strong>quién se ha quedado sin servicio</strong>. Y un proyecto guardado se
+                                            levanta con <strong>un solo botón</strong>, en el orden correcto.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="cdr-window hidden-element" href="/proyecto/cuadro/" aria-label="Probar Cuadro en el navegador">
+                                <img src="/proyecto/cuadro/media/vista.webp" width="2160" height="1350" loading="lazy" alt="Mapa de Cuadro: una tienda con siete servicios conectados, desde la web hasta PostgreSQL">
+                                <img src="/proyecto/cuadro/media/vista-caida.webp" width="2160" height="1350" loading="lazy" alt="El servicio de pagos apagado, en rojo, y un aviso con los dos servicios que lo usan">
+                                <img src="/proyecto/cuadro/media/vista-escena.webp" width="2160" height="1350" loading="lazy" alt="La tienda encendiéndose por orden, con parte de los servicios ya en marcha">
+                            </a>
+                            <div class="cdr-grid hidden-element">
+                                <dl class="case-facts cdr-facts">
+                                    <div><dt>Probado con</dt><dd>PERA ERP: diez servicios encendidos con un botón y un mapa idéntico al de netstat, enlace por enlace.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Detector nativo que cruza conexiones, procesos y repositorios de Git sin permisos de administrador. Ve también contenedores de Docker y servicios en WSL, y cierra cada programa por las buenas antes de forzarlo.</dd></div>
+                                    <div><dt>Stack</dt><dd>Rust · API de Windows · JavaScript sin frameworks · SVG · Docker Engine API · DPAPI</dd></div>
+                                </dl>
+                                <div class="case-links cdr-links">
+                                    <a href="/proyecto/cuadro/">Probarlo en el navegador</a>
+                                    <a href="https://github.com/CODIGOAFRX/cuadro/releases/latest/download/cuadro.exe">Descargar para Windows</a>
+                                    <a href="https://github.com/CODIGOAFRX/cuadro" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
                             </div>
                         </article>

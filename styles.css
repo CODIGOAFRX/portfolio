@@ -3405,6 +3405,160 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 /* ------------------------------------------------------------------
+   Cuadro: ficha grande en el esmalte claro de un cuadro eléctrico, con la
+   ventana oscura de la aplicación y el verde de «encendido».
+   ------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-weight: 600;
+    font-display: swap;
+    src: url('/proyecto/cuadro/fuentes/barlow-semi-condensed-600-latin.woff2') format('woff2');
+}
+
+.cdr {
+    scroll-margin-top: 5rem;
+    margin: clamp(5rem, 12vh, 9rem) 0;
+    padding: clamp(2.2rem, 6vw, 6rem);
+    background: #e3e7e2;
+    color: #15191a;
+    position: relative;
+}
+
+.cdr .cdr-index {
+    color: #4a5452;
+    margin-bottom: 1.5rem;
+}
+
+.cdr-title,
+.cdr-sub {
+    font-family: 'Barlow Semi Condensed', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.cdr-title {
+    font-size: clamp(4.6rem, 13vw, 14rem);
+    line-height: 0.86;
+}
+
+.cdr-sub {
+    font-size: clamp(1.8rem, 3vw, 2.9rem);
+    line-height: 1.08;
+}
+
+.cdr-row,
+.cdr-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+}
+
+.cdr-row {
+    margin-top: clamp(2rem, 4vh, 3rem);
+}
+
+.cdr-intro p {
+    color: #4a5452;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.cdr-intro p + p {
+    margin-top: 1rem;
+}
+
+.cdr-intro strong {
+    color: #15191a;
+    font-weight: 600;
+}
+
+.cdr-window {
+    position: relative;
+    display: block;
+    margin: clamp(3rem, 7vh, 5rem) 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #131518;
+    box-shadow: 0 40px 70px -30px rgba(21, 25, 26, 0.55);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cdr-window img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
+/* Mismo relevo de pantallas que PERA y AF Studio. Sin movimiento se queda la primera. */
+@media (prefers-reduced-motion: no-preference) {
+    .cdr-window:hover {
+        transform: translateY(-6px);
+    }
+
+    .cdr-window img {
+        opacity: 0;
+        animation: pera-screens 15s infinite;
+    }
+
+    .cdr-window img:nth-child(2) { animation-delay: 5s; }
+    .cdr-window img:nth-child(3) { animation-delay: 10s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cdr-window img:not(:first-child) { display: none; }
+}
+
+.cdr .cdr-facts div {
+    border-color: #c3cac3;
+}
+
+.cdr .cdr-facts dt {
+    color: #4a5452;
+}
+
+.cdr .cdr-facts dd {
+    color: #15191a;
+}
+
+.cdr-links a {
+    color: #15191a;
+}
+
+.cdr-links a:first-child {
+    border-bottom-color: #087f5b;
+}
+
+.cdr a:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .cdr-row,
+    .cdr-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cdr {
+        margin: 4rem 0;
+        padding: 2.4rem 1.2rem 2.2rem;
+    }
+
+    .cdr-window {
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+    }
+}
+
+/* ------------------------------------------------------------------
    AF Studio: ficha grande con la misma construcción que la de PERA ERP, en la
    tinta y el rosa del tema AF · Tinta de la aplicación y con su firma en
    Georgia cursiva. Capturas reales de la sesión de ejemplo.

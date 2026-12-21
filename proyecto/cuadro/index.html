@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuadro · Tu entorno local, a la vista y con interruptor</title>
+  <meta name="description" content="Cuadro dibuja lo que tienes corriendo en tu PC, enseña qué servicio usa a cuál y enciende o apaga un proyecto entero con un botón. Para Windows, gratis y de código abierto.">
+  <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/cuadro/">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/cuadro/icono.svg">
+  <meta name="theme-color" content="#e3e7e2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Pedro Gómez">
+  <meta property="og:title" content="Cuadro · Tu entorno local, a la vista y con interruptor">
+  <meta property="og:description" content="Dibuja solo lo que corre en tu PC y enciende un proyecto entero con un botón. Pruébalo en el navegador.">
+  <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/cuadro/">
+  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/cuadro/media/og.jpg">
+  <meta property="og:image:alt" content="Mapa de Cuadro con los servicios de una tienda conectados entre sí">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/proyecto/cuadro/fuentes/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/proyecto/cuadro/cuadro.css?v=20261222">
+  <script src="/proyecto/cuadro/cuadro.js?v=20261222" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra caja">
+  <a class="marca" href="#contenido"><img src="/proyecto/cuadro/icono.svg" alt="" width="30" height="30">Cuadro</a>
+  <nav aria-label="Secciones">
+    <a href="#usos">Para qué sirve</a>
+    <a href="#dentro">Cómo está hecho</a>
+    <a href="https://github.com/CODIGOAFRX/cuadro">Código</a>
+    <a href="/#cuadro">Pedro Gómez</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="portada caja" aria-labelledby="titulo">
+    <div class="portada-texto">
+      <h1 id="titulo">Enciende tu proyecto entero de una vez.</h1>
+      <p class="entrada">Cuadro es una aplicación de Windows para desarrolladores. Dibuja sola lo que corre en tu PC, enseña qué servicio usa a cuál y te da un interruptor para cada uno.</p>
+      <div class="botones">
+        <a class="boton" href="https://github.com/CODIGOAFRX/cuadro/releases/latest/download/cuadro.exe">Descargar para Windows</a>
+        <a class="enlace" href="/proyecto/cuadro/demo/">Abrir la demo a pantalla completa</a>
+      </div>
+    </div>
+    <div class="magneto">
+      <input type="checkbox" role="switch" id="palanca" aria-describedby="estado" disabled>
+      <label for="palanca">Encender la tienda</label>
+      <p id="estado" role="status">Cargando la demo…</p>
+    </div>
+  </section>
+
+  <section class="escaparate caja" aria-label="Demo de Cuadro">
+    <iframe id="demo" src="/proyecto/cuadro/demo/" title="Demo interactiva de Cuadro con un portátil inventado"></iframe>
+    <p id="pista">Es la interfaz de la aplicación con un portátil inventado: nada de lo que hagas toca tu equipo.</p>
+  </section>
+
+  <section id="usos" class="usos caja" aria-labelledby="usos-titulo">
+    <h2 id="usos-titulo">Lo que antes mirabas en cuatro terminales</h2>
+    <div class="uso">
+      <div>
+        <h3>«El puerto 3000 ya está en uso»</h3>
+        <p>Escribe el puerto y Cuadro te lleva a quien lo tiene: su proyecto, su rama y la carpeta desde la que se lanzó. Antes de cerrarlo te enseña los procesos que van a caer.</p>
+      </div>
+      <img src="/proyecto/cuadro/media/puerto.webp" width="1500" height="1000" loading="lazy" alt="Panel del servicio api con la lista de procesos que se van a cerrar y los botones Apagar y Cancelar">
+    </div>
+    <div class="uso">
+      <div>
+        <h3>«¿Por qué no responde la API?»</h3>
+        <p>Cuando un servicio se cae, sigue en el mapa en rojo y un aviso dice quién se ha quedado sin él. No hace falta abrir ningún registro para saber por dónde empezar.</p>
+      </div>
+      <img src="/proyecto/cuadro/media/caida.webp" width="1500" height="1000" loading="lazy" alt="El servicio pagos en rojo y un aviso que dice que lo usan pedidos y api">
+    </div>
+    <div class="uso">
+      <div>
+        <h3>«Para arrancar esto hay que abrir…»</h3>
+        <p>Guarda el proyecto como escena mientras funciona. La próxima vez, un botón lo levanta en orden: primero las bases de datos, después lo que depende de ellas.</p>
+      </div>
+      <img src="/proyecto/cuadro/media/escena.webp" width="1500" height="1000" loading="lazy" alt="La escena tienda encendiéndose, con tres de siete servicios en marcha">
+    </div>
+  </section>
+
+  <section class="prueba" aria-labelledby="prueba-titulo">
+    <div class="caja">
+      <h2 id="prueba-titulo">Probado con un ERP de verdad</h2>
+      <p class="entrada">Lo contrasté con <a href="/proyecto/pera-erp">PERA</a>, mi ERP: un frontend, una pasarela, siete servicios en Java y PostgreSQL.</p>
+      <img src="/proyecto/cuadro/media/pera.webp" width="1904" height="1114" loading="lazy" alt="Mapa real de PERA en Cuadro: el frontend llama a la pasarela, esta a siete servicios y todos a PostgreSQL">
+      <dl>
+        <div><dt>Enlaces dibujados</dt><dd>15 de 15, los mismos que da <code>netstat</code></dd></div>
+        <div><dt>Encender los diez servicios</dt><dd>Entre 56 y 78 segundos con un botón, en un portátil de 16&nbsp;GB</dd></div>
+        <div><dt>Apagarlos</dt><dd>2 segundos, con PostgreSQL cerrado limpio</dd></div>
+        <div><dt>Lo que gasta Cuadro</dt><dd id="gasto">10 MB de memoria y un 4 % de un núcleo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="dentro" class="dentro caja" aria-labelledby="dentro-titulo">
+    <h2 id="dentro-titulo">Cómo está hecho</h2>
+    <div class="columnas">
+      <div>
+        <h3>Lee Windows directamente</h3>
+        <p>El detector está escrito en Rust. Mira la tabla de conexiones cada 50 milisegundos y cruza cada una con el proceso que la abrió, su carpeta y su repositorio de Git. No necesita permisos de administrador ni instalar nada en tus proyectos.</p>
+        <h3>Reconoce lo que ya usas</h3>
+        <p>Node.js, Java, Python, PHP, .NET, Ruby, Vite, Astro, PostgreSQL, MariaDB o Redis. También los contenedores de Docker, con sus dependencias de Compose, y lo que corre dentro de WSL.</p>
+      </div>
+      <div>
+        <h3>Apaga con cuidado</h3>
+        <p>Pide el cierre normal, como si pulsaras Ctrl+C, y solo fuerza si el programa no responde. Comprueba que el proceso sigue siendo el mismo y nunca toca los de Windows.</p>
+        <h3>Todo se queda en tu PC</h3>
+        <p>No hay cuenta ni telemetría. Las escenas guardan las variables de entorno para arrancar igual, así que se cifran con tu usuario de Windows. Ninguna web puede darle órdenes.</p>
+      </div>
+    </div>
+    <div class="limites">
+      <h3>Lo que todavía no hace</h3>
+      <ul>
+        <li>Solo funciona en Windows de 64 bits, y está probado en Windows 11.</li>
+        <li>Una llamada suelta de menos de 50 milisegundos puede no verse a la primera.</li>
+        <li>Entre contenedores enseña lo que declara Compose, no el tráfico real.</li>
+        <li>Lo que corre en WSL se ve, pero no se apaga desde aquí.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="descarga caja" aria-labelledby="descarga-titulo">
+    <h2 id="descarga-titulo">Ábrelo y mira qué tienes encendido.</h2>
+    <div>
+      <a class="boton" href="https://github.com/CODIGOAFRX/cuadro/releases/latest/download/cuadro.exe">Descargar para Windows</a>
+      <p>Un solo archivo de <span id="peso">0,9 MB</span>, sin instalador y con licencia MIT. Usa Microsoft Edge para su ventana. Como no está firmado, Windows avisará de que el editor es desconocido; el <a href="https://github.com/CODIGOAFRX/cuadro">código está en GitHub</a> por si prefieres compilarlo tú.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="caja">
+  <p>Diseñado y desarrollado por <a href="/">Pedro Gómez</a>.</p>
+</footer>
+</body>
+</html>
