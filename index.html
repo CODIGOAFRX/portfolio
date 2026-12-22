@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261222-caudal">
+    <link rel="stylesheet" href="styles.css?v=20261222-pareja">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -365,91 +365,66 @@
                             </div>
                         </article>
 
-                        <!-- Cuadro: aplicación de escritorio para desarrolladores, en el esmalte y el verde de su página.
-                             Página del producto, con la demo viva, en /proyecto/cuadro. -->
-                        <article id="cuadro" class="cdr" aria-labelledby="cuadro-title">
-                            <div class="cdr-heading hidden-element">
-                                <p class="case-index cdr-index">Proyecto destacado / Herramienta para desarrolladores</p>
-                                <h3 id="cuadro-title" class="cdr-title">Cuadro</h3>
-                                <div class="cdr-row">
-                                    <p class="cdr-sub">Enciende tu proyecto entero de una vez.</p>
-                                    <div class="cdr-intro">
-                                        <p>Una aplicación de Windows que dibuja sola lo que corre en tu PC, enseña qué servicio usa a
-                                            cuál y pone un interruptor a cada uno. Sin configurar nada.</p>
-                                        <p>Si algo se cae, dice <strong>quién se ha quedado sin servicio</strong>. Y un proyecto guardado se
-                                            levanta con <strong>un solo botón</strong>, en el orden correcto.</p>
-                                    </div>
+                        <!-- Cuadro y Caudal: las dos aplicaciones de escritorio, en tarjetas a media página que comparten filas.
+                             Cada una conserva la letra y los colores de su página, en /proyecto/cuadro y /proyecto/caudal. -->
+                        <div class="pareja-pc">
+                            <article id="cuadro" class="cdr hidden-element" aria-labelledby="cuadro-title">
+                                <div class="pc-cabeza">
+                                    <p class="case-index">Herramienta para desarrolladores</p>
+                                    <h3 id="cuadro-title" class="pc-titulo">Cuadro</h3>
                                 </div>
-                            </div>
-                            <a class="cdr-window hidden-element" href="/proyecto/cuadro/" aria-label="Probar Cuadro en el navegador">
-                                <img src="/proyecto/cuadro/media/vista.webp" width="2160" height="1350" loading="lazy" alt="Mapa de Cuadro: una tienda con siete servicios conectados, desde la web hasta PostgreSQL">
-                                <img src="/proyecto/cuadro/media/vista-caida.webp" width="2160" height="1350" loading="lazy" alt="El servicio de pagos apagado, en rojo, y un aviso con los dos servicios que lo usan">
-                                <img src="/proyecto/cuadro/media/vista-escena.webp" width="2160" height="1350" loading="lazy" alt="La tienda encendiéndose por orden, con parte de los servicios ya en marcha">
-                            </a>
-                            <div class="cdr-grid hidden-element">
-                                <dl class="case-facts cdr-facts">
-                                    <div><dt>Probado con</dt><dd>PERA ERP: diez servicios encendidos con un botón y un mapa idéntico al de netstat, enlace por enlace.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Detector nativo que cruza conexiones, procesos y repositorios de Git sin permisos de administrador. Ve también contenedores de Docker y servicios en WSL, y cierra cada programa por las buenas antes de forzarlo.</dd></div>
-                                    <div><dt>Stack</dt><dd>Rust · API de Windows · JavaScript sin frameworks · SVG · Docker Engine API · DPAPI</dd></div>
+                                <div class="pc-texto">
+                                    <p class="pc-sub">Enciende tu proyecto entero de una vez.</p>
+                                    <p>Una aplicación de Windows que dibuja sola lo que corre en tu PC y qué servicio usa a cuál. Si algo se cae,
+                                        dice <strong>quién se ha quedado sin servicio</strong>, y levanta un proyecto con <strong>un solo botón</strong>.</p>
+                                </div>
+                                <a class="pc-ventana" href="/proyecto/cuadro/" aria-label="Probar Cuadro en el navegador">
+                                    <img src="/proyecto/cuadro/media/vista.webp" width="2160" height="1350" loading="lazy" alt="Mapa de Cuadro: una tienda con siete servicios conectados, desde la web hasta PostgreSQL">
+                                    <img src="/proyecto/cuadro/media/vista-caida.webp" width="2160" height="1350" loading="lazy" alt="El servicio de pagos apagado, en rojo, y un aviso con los dos servicios que lo usan">
+                                    <img src="/proyecto/cuadro/media/vista-escena.webp" width="2160" height="1350" loading="lazy" alt="La tienda encendiéndose por orden, con parte de los servicios ya en marcha">
+                                </a>
+                                <dl class="case-facts">
+                                    <div><dt>Probado con</dt><dd>PERA ERP: diez servicios encendidos con un botón y un mapa idéntico al de netstat.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Cruza conexiones, procesos y repositorios de Git sin permisos de administrador. Ve también Docker y WSL.</dd></div>
+                                    <div><dt>Stack</dt><dd>Rust · API de Windows · JavaScript sin frameworks · SVG · Docker Engine API</dd></div>
                                 </dl>
-                                <div class="case-links cdr-links">
+                                <div class="case-links">
                                     <a href="/proyecto/cuadro/">Probarlo en el navegador</a>
                                     <a href="https://github.com/CODIGOAFRX/cuadro/releases/latest/download/cuadro.exe">Descargar para Windows</a>
                                     <a href="https://github.com/CODIGOAFRX/cuadro" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
-                            </div>
-                        </article>
+                            </article>
 
-                        <!-- Caudal: ficha del tamaño de la de PERA ERP, con la consola y los tres colores de la aplicación.
-                             Capturas de la demo inventada. Página completa en /proyecto/caudal. -->
-                        <article id="caudal" class="cau" aria-labelledby="caudal-title">
-                            <div class="cau-heading hidden-element">
-                                <p class="case-index cau-index">Proyecto destacado / Gestión de agentes de código</p>
-                                <div class="cau-title-row">
-                                    <img src="/proyecto/caudal/icono.svg" alt="" width="120" height="120">
-                                    <h3 id="caudal-title" class="cau-title">Caudal</h3>
-                                </div>
-                                <div class="cau-row">
-                                    <p class="cau-sub">Cuánto te queda y en qué se ha ido.</p>
-                                    <div class="cau-intro">
-                                        <p>Una aplicación de Windows que junta los límites de Claude, Codex y Antigravity y reparte cada
-                                            token por proyecto, aunque abras todas las sesiones desde la misma carpeta.</p>
-                                        <p>Y enseña <strong>a tus agentes trabajando en directo</strong>: si leen, escriben, prueban o
-                                            te están esperando.</p>
+                            <article id="caudal" class="cau hidden-element" aria-labelledby="caudal-title">
+                                <div class="pc-cabeza">
+                                    <p class="case-index">Gestión de agentes de código</p>
+                                    <div class="cau-marca">
+                                        <img src="/proyecto/caudal/icono.svg" alt="" width="120" height="120">
+                                        <h3 id="caudal-title" class="pc-titulo">Caudal</h3>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="cau-showcase hidden-element">
-                                <a class="cau-window" href="/proyecto/caudal/" aria-label="Ver la página de Caudal">
+                                <div class="pc-texto">
+                                    <p class="pc-sub">Cuánto te queda y en qué se ha ido.</p>
+                                    <p>Una aplicación de Windows que junta los límites de Claude, Codex y Antigravity, reparte cada token por
+                                        proyecto y enseña <strong>a tus agentes trabajando en directo</strong>.</p>
+                                </div>
+                                <a class="pc-ventana" href="/proyecto/caudal/" aria-label="Probar Caudal en el navegador">
                                     <img src="/proyecto/caudal/media/ahora.webp" width="2160" height="1350" loading="lazy" alt="Pantalla principal: lo que queda de cada suscripción y tres agentes trabajando a la vez">
                                     <img src="/proyecto/caudal/media/proyectos.webp" width="2160" height="1350" loading="lazy" alt="Lista de proyectos con los tokens gastados en cada servicio">
                                     <img src="/proyecto/caudal/media/registro.webp" width="1600" height="1000" loading="lazy" alt="Registro de treinta días de uso, con barras por servicio">
                                 </a>
-                                <div class="cau-phone">
-                                    <img src="/proyecto/caudal/media/movil.webp" width="1170" height="2532" loading="lazy" alt="Los límites de las tres suscripciones en una ventana estrecha">
-                                </div>
-                            </div>
-
-                            <figure class="cau-pianola hidden-element">
-                                <img src="/proyecto/caudal/media/pianola.webp" width="2400" height="196" loading="lazy" alt="Actividad de un agente en seis carriles: piensa, lee, escribe, ejecuta, navega y delega">
-                                <figcaption>Cada celda es una acción real del agente en los últimos minutos.</figcaption>
-                            </figure>
-
-                            <div class="cau-grid hidden-element">
-                                <dl class="case-facts cau-facts">
+                                <dl class="case-facts">
                                     <div><dt>Contrastado</dt><dd>Un 0,2 % de diferencia con la cuenta interna de Codex, sumando 38 sesiones.</dd></div>
-                                    <div><dt>Sistema</dt><dd>Tres lectores incrementales (JSON por líneas, zstd y protobuf dentro de SQLite), histórico propio y límites preguntados al cliente oficial de cada servicio. Sin guardar claves y sin gastar tokens.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Tres lectores incrementales: JSON por líneas, zstd y protobuf dentro de SQLite. Sin guardar claves ni gastar tokens.</dd></div>
                                     <div><dt>Stack</dt><dd>Node.js · Electron · SQLite · Canvas · JavaScript sin frameworks</dd></div>
                                 </dl>
-                                <div class="case-links cau-links">
-                                    <a href="/proyecto/caudal/">Ver el proyecto completo</a>
-                                    <a href="/proyecto/caudal/demo/">Probar la demo</a>
+                                <div class="case-links">
+                                    <a href="/proyecto/caudal/">Probarlo en el navegador</a>
                                     <a href="https://github.com/CODIGOAFRX/caudal/releases/latest/download/Instalar-Caudal.exe">Descargar para Windows</a>
                                     <a href="https://github.com/CODIGOAFRX/caudal" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
-                            </div>
-                        </article>
+                            </article>
+                        </div>
 
                         <!-- Trilogía AF: bloque unificado de Arquitectura Hexagonal (BookAF, SagaAF y PayAF)
                              con scroll horizontal sticky en escritorio y carrusel táctil (scroll-snap) en móvil. -->

@@ -3405,8 +3405,9 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 /* ------------------------------------------------------------------
-   Cuadro: ficha grande en el esmalte claro de un cuadro eléctrico, con la
-   ventana oscura de la aplicación y el verde de «encendido».
+   Cuadro y Caudal: las dos aplicaciones de escritorio, a media página. Las tarjetas
+   comparten filas, así que título, captura, datos y enlaces van a la misma altura.
+   Cada una lleva la letra y los colores de su página. Se apilan en tableta y móvil.
    ------------------------------------------------------------------ */
 @font-face {
     font-family: 'Barlow Semi Condensed';
@@ -3415,78 +3416,132 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     src: url('/proyecto/cuadro/fuentes/barlow-semi-condensed-600-latin.woff2') format('woff2');
 }
 
-.cdr {
-    scroll-margin-top: 5rem;
+@font-face {
+    font-family: 'Cascadia Code';
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('/proyecto/caudal/fuentes/cascadia-code-latin-wght-normal.woff2') format('woff2');
+}
+
+.pareja-pc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(1rem, 1.6vw, 1.75rem);
     margin: clamp(5rem, 12vh, 9rem) 0;
-    padding: clamp(2.2rem, 6vw, 6rem);
-    background: #e3e7e2;
-    color: #15191a;
-    position: relative;
 }
 
-.cdr .cdr-index {
-    color: #4a5452;
-    margin-bottom: 1.5rem;
+.pareja-pc > article {
+    display: grid;
+    row-gap: clamp(1.6rem, 2.4vw, 2.4rem);
+    min-width: 0;
+    padding: clamp(1.4rem, 3.2vw, 3.5rem);
+    background: var(--pc-fondo);
+    color: var(--pc-tinta);
+    scroll-margin-top: 5rem;
 }
 
-.cdr-title,
-.cdr-sub {
-    font-family: 'Barlow Semi Condensed', Arial, sans-serif;
+.pareja-pc > article + article {
+    margin-top: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.cdr {
+    --pc-fondo: #e3e7e2;
+    --pc-tinta: #15191a;
+    --pc-suave: #4a5452;
+    --pc-linea: #c3cac3;
+    --pc-acento: #087f5b;
+    --pc-letra: 'Barlow Semi Condensed', Arial, sans-serif;
+}
+
+.cau {
+    --pc-fondo: #0e0f12;
+    --pc-tinta: #e8e9ec;
+    --pc-suave: #abafb9;
+    --pc-linea: #30343d;
+    --pc-acento: #82aeff;
+    --pc-letra: 'Cascadia Code', Consolas, monospace;
+}
+
+.pc-cabeza {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.pareja-pc .case-index {
+    margin: 0;
+    color: var(--pc-suave);
+    font-size: 0.72rem;
+}
+
+.pc-titulo,
+.pc-sub {
+    font-family: var(--pc-letra);
+    font-variant-ligatures: none;
     font-weight: 600;
+}
+
+.pc-titulo {
+    color: var(--pc-tinta);
+    font-size: clamp(3.6rem, 7.4vw, 7.4rem);
+    line-height: 0.9;
     letter-spacing: -0.025em;
+}
+
+.cau .pc-titulo {
+    font-size: clamp(2.9rem, 5.4vw, 5.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.cau-marca {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.7rem, 1.2vw, 1.2rem);
+}
+
+.cau-marca img {
+    flex: none;
+    width: clamp(48px, 5.4vw, 84px);
+    height: auto;
+}
+
+.pc-sub {
+    font-size: clamp(1.45rem, 1.9vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
-.cdr-title {
-    font-size: clamp(4.6rem, 13vw, 14rem);
-    line-height: 0.86;
+.cau .pc-sub {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    line-height: 1.35;
+    letter-spacing: -0.035em;
 }
 
-.cdr-sub {
-    font-size: clamp(1.8rem, 3vw, 2.9rem);
-    line-height: 1.08;
+.pc-sub + p {
+    margin-top: 0.9rem;
+    color: var(--pc-suave);
+    line-height: 1.65;
 }
 
-.cdr-row,
-.cdr-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-    gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: start;
-}
-
-.cdr-row {
-    margin-top: clamp(2rem, 4vh, 3rem);
-}
-
-.cdr-intro p {
-    color: #4a5452;
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
-
-.cdr-intro p + p {
-    margin-top: 1rem;
-}
-
-.cdr-intro strong {
-    color: #15191a;
+.pc-texto strong {
+    color: var(--pc-tinta);
     font-weight: 600;
 }
 
-.cdr-window {
+.pc-ventana {
     position: relative;
     display: block;
-    margin: clamp(3rem, 7vh, 5rem) 0;
+    align-self: start;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 10px;
+    border: 1px solid var(--pc-linea);
     background: #131518;
-    box-shadow: 0 40px 70px -30px rgba(21, 25, 26, 0.55);
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cdr-window img {
+.pc-ventana img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -3497,282 +3552,82 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 
 /* Mismo relevo de pantallas que PERA y AF Studio. Sin movimiento se queda la primera. */
 @media (prefers-reduced-motion: no-preference) {
-    .cdr-window:hover {
-        transform: translateY(-6px);
-    }
-
-    .cdr-window img {
+    .pc-ventana img {
         opacity: 0;
         animation: pera-screens 15s infinite;
     }
 
-    .cdr-window img:nth-child(2) { animation-delay: 5s; }
-    .cdr-window img:nth-child(3) { animation-delay: 10s; }
+    .pc-ventana img:nth-child(2) { animation-delay: 5s; }
+    .pc-ventana img:nth-child(3) { animation-delay: 10s; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .pc-ventana {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pc-ventana:hover {
+        transform: translateY(-4px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cdr-window img:not(:first-child) { display: none; }
+    .pc-ventana img:not(:first-child) { display: none; }
 }
 
-.cdr .cdr-facts div {
-    border-color: #c3cac3;
+.pareja-pc .case-facts {
+    margin: 0;
+    border-color: var(--pc-linea);
 }
 
-.cdr .cdr-facts dt {
-    color: #4a5452;
+.pareja-pc .case-facts div {
+    grid-template-columns: 104px minmax(0, 1fr);
+    border-color: var(--pc-linea);
 }
 
-.cdr .cdr-facts dd {
-    color: #15191a;
+.pareja-pc .case-facts dt {
+    color: var(--pc-suave);
 }
 
-.cdr-links a {
-    color: #15191a;
+.pareja-pc .case-facts dd,
+.pareja-pc .case-links a {
+    color: var(--pc-tinta);
 }
 
-.cdr-links a:first-child {
-    border-bottom-color: #087f5b;
+.pareja-pc .case-links {
+    align-content: start;
+    gap: 0.85rem 1.5rem;
 }
 
-.cdr a:focus-visible {
-    outline: 3px solid #087f5b;
+.pareja-pc .case-links a:first-child {
+    border-bottom-color: var(--pc-acento);
+}
+
+.pareja-pc a:focus-visible {
+    outline: 3px solid var(--pc-acento);
     outline-offset: 4px;
 }
 
-@media (max-width: 900px) {
-    .cdr-row,
-    .cdr-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
+/* En el móvil la captura se recorta por la derecha para que se lea algo más grande. */
 @media (max-width: 600px) {
-    .cdr {
-        margin: 4rem 0;
-        padding: 2.4rem 1.2rem 2.2rem;
-    }
-
-    .cdr-window {
-        aspect-ratio: 4 / 3;
-        border-radius: 8px;
+    .pc-ventana {
+        aspect-ratio: 5 / 4;
     }
 }
 
-/* ------------------------------------------------------------------
-   Caudal: ficha del tamaño de la de PERA ERP, con la consola, la letra y los tres
-   colores de la aplicación. Capturas de la demo, que usa datos inventados.
-   ------------------------------------------------------------------ */
-@font-face {
-    font-family: 'Cascadia Code';
-    font-weight: 200 700;
-    font-display: swap;
-    src: url('/proyecto/caudal/fuentes/cascadia-code-latin-wght-normal.woff2') format('woff2');
-}
-
-.cau {
-    scroll-margin-top: 5rem;
-    margin: clamp(5rem, 12vh, 9rem) 0;
-    padding: clamp(2.2rem, 6vw, 6rem);
-    background: #0e0f12;
-    color: #e8e9ec;
-    position: relative;
-    overflow: hidden;
-}
-
-.cau .cau-index {
-    color: #abafb9;
-    margin-bottom: 1.5rem;
-}
-
-.cau-title,
-.cau-sub {
-    font-family: 'Cascadia Code', Consolas, monospace;
-    font-variant-ligatures: none;
-    font-weight: 600;
-}
-
-.cau-title-row {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.8rem, 2vw, 2rem);
-}
-
-.cau-title-row img {
-    width: clamp(54px, 9vw, 150px);
-    height: auto;
-    flex: none;
-}
-
-.cau-title {
-    color: #e8e9ec;
-    font-size: clamp(3.4rem, 11vw, 11.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-}
-
-.cau-sub {
-    font-size: clamp(1.4rem, 2.3vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-}
-
-.cau-row,
-.cau-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-    gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: start;
-}
-
-.cau-row {
-    margin-top: clamp(2rem, 4vh, 3rem);
-}
-
-.cau-intro p {
-    color: #abafb9;
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
-
-.cau-intro p + p {
-    margin-top: 1rem;
-}
-
-.cau-intro strong {
-    color: #e8e9ec;
-    font-weight: 600;
-}
-
-.cau-showcase {
-    position: relative;
-    margin-top: clamp(3.5rem, 8vh, 6rem);
-    padding: 0 9% 4% 0;
-}
-
-.cau-window {
-    position: relative;
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid #30343d;
-    background: #0e0f12;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cau-window img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left top;
-}
-
-.cau-phone {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 21%;
-    overflow: hidden;
-    border: 1px solid #454a56;
-    background: #0e0f12;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
-}
-
-.cau-phone img,
-.cau-pianola img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.cau-pianola {
-    margin: clamp(3rem, 7vh, 5rem) 0;
-}
-
-.cau-pianola figcaption {
-    margin-top: 1rem;
-    color: #abafb9;
-    font-size: 0.95rem;
-}
-
-/* Mismo relevo de pantallas que PERA y Cuadro. Sin movimiento se queda la primera. */
-@media (prefers-reduced-motion: no-preference) {
-    .cau-window:hover {
-        transform: translateY(-6px);
+@media (min-width: 900px) {
+    .pareja-pc {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .cau-window img {
-        opacity: 0;
-        animation: pera-screens 15s infinite;
+    .pareja-pc > article {
+        grid-row: span 5;
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-rows: subgrid;
     }
 
-    .cau-window img:nth-child(2) { animation-delay: 5s; }
-    .cau-window img:nth-child(3) { animation-delay: 10s; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cau-window img:not(:first-child) { display: none; }
-}
-
-.cau .cau-facts div {
-    border-color: #30343d;
-}
-
-.cau .cau-facts dt {
-    color: #abafb9;
-}
-
-.cau .cau-facts dd {
-    color: #e8e9ec;
-}
-
-.cau-links a {
-    color: #e8e9ec;
-}
-
-.cau-links a:first-child {
-    border-bottom-color: #82aeff;
-}
-
-.cau a:focus-visible {
-    outline: 3px solid #82aeff;
-    outline-offset: 4px;
-}
-
-@media (max-width: 900px) {
-    .cau-row,
-    .cau-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .cau {
-        margin: 4rem 0;
-        padding: 2.4rem 1.2rem 2.2rem;
-    }
-
-    .cau-showcase {
-        padding: 0 0 5rem;
-    }
-
-    .cau-window {
-        aspect-ratio: 4 / 3;
-    }
-
-    .cau-phone {
-        width: 38%;
-    }
-
-    .cau-pianola {
-        overflow: hidden;
-    }
-
-    .cau-pianola img {
-        width: 230%;
-        max-width: none;
+    .pareja-pc > article + article {
+        margin-top: 0;
     }
 }
 
