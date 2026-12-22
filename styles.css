@@ -8879,6 +8879,26 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .gambit-stack { font-size: .82rem; color: #aeb8c9; }
 .escapaf { background: #040a0e; }
 @font-face {
+    font-family: "Anybody Lodo";
+    src: url("/media/lodo/anybody.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 50% 150%;
+    font-display: swap;
+}
+.lodo { background: #150e0a; }
+.lodo .gambit-escena { object-position: 82% center; }
+#lodo-title {
+    margin: 1.2rem 0 1.5rem;
+    color: #f6f1e9;
+    font: 900 clamp(4rem, 7.4vw, 7.8rem)/.95 "Anybody Lodo", var(--font-body);
+    font-stretch: 150%;
+    letter-spacing: -.03em;
+}
+.lodo .gambit-genero { color: #ff8a57; }
+.lodo .gambit-jugar { background: #ff5a1f; color: #150e0a; }
+.lodo .gambit-jugar:hover { background: #ff9468; }
+.lodo .gambit-enlaces a:focus-visible { outline-color: #ff8a57; }
+@font-face {
     font-family: "Anton Impetu";
     src: url("/proyecto/impetu/recursos/anton-latin-400-normal.woff2") format("woff2");
     font-display: swap;
