@@ -59,8 +59,8 @@ p { text-wrap: pretty; }
 .uso h2 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
 .uso p { margin-top: 16px; color: var(--suave); }
 .uso img { border: 1px solid var(--linea); }
-.uso:nth-child(2) > div { order: 2; }
-.uso:nth-child(2) { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.uso:nth-child(even) > div { order: 2; }
+.uso:nth-child(even) { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
 
 .dentro { padding-block: clamp(80px, 14vh, 150px); }
 .columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(36px, 7vw, 110px); margin-top: 12px; }
@@ -77,8 +77,8 @@ footer { padding-block: 28px; border-top: 1px solid var(--linea); color: var(--s
 @media (max-width: 860px) {
   :root { font-size: 16px; }
   .caja { width: calc(100% - 36px); }
-  .portada, .uso, .uso:nth-child(2), .columnas, .descarga { grid-template-columns: minmax(0, 1fr); }
-  .uso:nth-child(2) > div { order: 0; }
+  .portada, .uso, .uso:nth-child(even), .columnas, .descarga { grid-template-columns: minmax(0, 1fr); }
+  .uso:nth-child(even) > div { order: 0; }
   .barra nav { gap: 18px; }
   .escaparate iframe { height: 760px; }
   .rollo { grid-template-columns: 8ch minmax(0, 1fr); font-size: .85rem; }
