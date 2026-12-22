@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=202612221037-publicador">
+    <link rel="stylesheet" href="styles.css?v=20261222-cobraf">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -1032,6 +1032,31 @@
                         </article>
                         </div>
 
+                        <article id="cobraf" class="cobraf-destacado" aria-labelledby="cobraf-title">
+                            <div class="cobraf-cabeza hidden-element">
+                                <p class="case-index cobraf-index">App para autónomos / Workers + D1 + Durable Objects</p>
+                                <h3 id="cobraf-title" class="cobraf-titulo">CobrAF</h3>
+                                <p class="cobraf-sub">Quién me debe, qué está vencido y a quién toca escribir hoy. El dinero se ve píxel a píxel: cada uno es un euro.</p>
+                            </div>
+                            <figure class="cobraf-app">
+                                <p class="cobraf-total"><output data-total>2.150 €</output><span>por cobrar</span></p>
+                                <div class="cobraf-campo"><img src="/media/cobraf/campo.webp" width="2190" height="688" loading="lazy" decoding="async" alt="Campo de píxeles: 1.600 euros cobrados en bloques sólidos, 1.250 pendientes en puntos y 900 vencidos que se deshacen."></div>
+                                <p class="cobraf-leyenda"><span>Cobrado <b data-suma="paid">1.600 €</b></span><span>Pendiente <b data-suma="open">1.250 €</b></span><span>Vencido <b data-suma="late">900 €</b></span></p>
+                                <ul class="cobraf-pagos">
+                                    <li data-pago="900" data-estado="late"><b>Estudio Albor</b><span>Segundo pago, web del estudio</span><em class="vencido">Vencido hace 4 días</em><strong>900 €</strong><button type="button" hidden aria-label="Ya cobrado: Estudio Albor, Segundo pago, web del estudio">Ya cobrado</button></li>
+                                    <li data-pago="300" data-estado="open"><b>Nara Vidal</b><span>Al entregar, mezcla del EP</span><em>Para el 29 dic</em><strong>300 €</strong><button type="button" hidden aria-label="Ya cobrado: Nara Vidal, Al entregar, mezcla del EP">Ya cobrado</button></li>
+                                    <li data-pago="150" data-estado="open"><b>Luna Baja</b><span>Pago único, mezcla del single</span><em>Para hoy</em><strong>150 €</strong><button type="button" hidden aria-label="Ya cobrado: Luna Baja, Pago único, mezcla del single">Ya cobrado</button></li>
+                                </ul>
+                                <figcaption>Marca un pago como cobrado y sus píxeles pasan a sólidos. Los clientes son inventados.</figcaption>
+                            </figure>
+                            <div class="cobraf-pie hidden-element">
+                                <p>Un Worker de Cloudflare en JavaScript, sin framework. Las cuentas van en D1 y cada una tiene su propio Durable Object con SQLite, así que sus clientes no se mezclan con los de nadie. Los importes se calculan en céntimos enteros. Cada trabajo guarda su próximo paso, reparte el presupuesto en pagos y deja escrito el mensaje para el cliente, que se envía desde el correo o WhatsApp de cada uno. El campo se dibuja en un canvas y cambia de escala para que quepa cualquier cartera.</p>
+                                <div class="case-links cobraf-links">
+                                    <a href="/proyecto/cobraf/">Abrir CobrAF</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <!-- RIPCLOUD y MealsAF: dos apps full-stack en Workers, una junto a otra -->
                         <div class="mundos mundos--apps">
                         <article id="ripcloud" class="ripcloud-destacado" aria-labelledby="ripcloud-title">
@@ -1945,6 +1970,7 @@ codigos_misiles.enc
     <script src="script.js?v=20261213-afstudio"></script>
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
+    <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
     <script src="net.js?v=20261222-cv" defer></script>
     <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
