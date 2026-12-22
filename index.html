@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261222-cobraf">
+    <link rel="stylesheet" href="styles.css?v=20261222-finanx">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -741,39 +741,57 @@
                             </div>
                         </article>
 
-                        <!-- FinanX: ficha grande, con más explicación que las demás -->
-                        <article id="finanx" class="finanx-destacado" aria-labelledby="finanx-title">
-                            <div class="finanx-cabeza hidden-element">
-                                <p class="case-index finanx-index">Proyecto destacado / Finanzas personales</p>
-                                <h3 id="finanx-title" class="finanx-titulo">FinanX</h3>
-                                <p class="finanx-sub">Tu dinero, con perspectiva. Una alternativa personal al Excel que reúne cuentas, gastos, inversiones y objetivos de ahorro en un solo panel.</p>
-                            </div>
-                            <a class="case-browser finanx-pantalla" href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank"
+                        <!-- FinanX y CobrAF: el dinero propio y el que te deben, una junto a otra -->
+                        <div class="mundos mundos--dinero">
+                        <article id="finanx" class="case-study hidden-element" aria-labelledby="finanx-title">
+                            <a class="case-browser" href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank"
                                 rel="noopener noreferrer" aria-label="Probar FinanX">
                                 <span class="case-browser-bar"><span>pedrogomez.dev/proyecto/FinanX</span><strong>Demo interactiva</strong></span>
                                 <img src="/case-finanx.png" alt="Panel de FinanX con patrimonio, evolución de gastos, categorías y cuentas" loading="lazy" width="1216" height="825">
                             </a>
-                            <div class="finanx-cuerpo hidden-element">
-                                <div class="finanx-texto">
-                                    <h4>Qué resuelve</h4>
-                                    <p>Ingresos, gastos y transferencias entre cuentas sin que una transferencia cuente como gasto. El periodo empieza el día que cobras, el mes se compara con el mismo día del anterior y el ahorro se reparte en objetivos sin duplicar el patrimonio. El CSV del banco se importa con vista previa y se salta los movimientos repetidos; los cargos fijos se generan solos cada mes.</p>
-                                </div>
-                                <div class="finanx-texto">
-                                    <h4>Cómo está hecho</h4>
-                                    <p>El dinero se guarda en céntimos enteros y la lógica financiera vive en un módulo sin React ni red, probado con Vitest. La API es un Worker de Cloudflare con D1: sesiones en cookies HttpOnly, contraseñas con PBKDF2 y revisión optimista, así que si otra pestaña ha guardado antes devuelve un 409 en vez de pisar tus datos.</p>
-                                </div>
-                                <dl class="case-facts finanx-facts">
+                            <div class="case-copy">
+                                <p class="case-index">Proyecto destacado / Finanzas personales</p>
+                                <h3 id="finanx-title">FinanX</h3>
+                                <p class="case-lead">Tu dinero, con perspectiva. Una alternativa personal al Excel que reúne cuentas, gastos, inversiones y objetivos de ahorro en un solo panel.</p>
+                                <dl class="case-facts">
                                     <div><dt>Mi aportación</dt><dd>Diseño de producto, identidad visual, modelo financiero, API y despliegue.</dd></div>
-                                    <div><dt>Demo</dt><dd>Abierta y sin registro: los cambios se quedan en tu pestaña. Las cuentas privadas empiezan vacías.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Importa el CSV del banco sin repetir movimientos, genera los cargos fijos y no cuenta una transferencia como gasto. Si otra pestaña ha guardado antes, avisa en vez de pisar tus datos.</dd></div>
+                                    <div><dt>Demo</dt><dd>Abierta y sin registro: los cambios se quedan en tu pestaña.</dd></div>
                                     <div><dt>Stack</dt><dd>React · TypeScript · Cloudflare Workers · D1 · Recharts · Vitest · Playwright.</dd></div>
-                                    <div><dt>Despliegue</dt><dd>Cada push a main pasa las pruebas, aplica las migraciones de D1 y publica el Worker.</dd></div>
                                 </dl>
-                            </div>
-                            <div class="case-links finanx-links hidden-element">
-                                <a href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank" rel="noopener noreferrer">Probar FinanX</a>
-                                <a href="https://github.com/CODIGOAFRX/FinanX" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                <div class="case-links">
+                                    <a href="https://pedrogomez.dev/proyecto/FinanX/" target="_blank" rel="noopener noreferrer">Probar FinanX</a>
+                                    <a href="https://github.com/CODIGOAFRX/FinanX" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
                             </div>
                         </article>
+
+                        <article id="cobraf" class="cobraf-destacado" aria-labelledby="cobraf-title">
+                            <div class="cobraf-cabeza hidden-element">
+                                <p class="case-index cobraf-index">App para autónomos / Workers + D1 + Durable Objects</p>
+                                <h3 id="cobraf-title" class="cobraf-titulo">CobrAF</h3>
+                                <p class="cobraf-sub">Quién me debe, qué está vencido y a quién toca escribir hoy. El dinero se ve píxel a píxel: cada uno es un euro.</p>
+                            </div>
+                            <figure class="cobraf-app">
+                                <p class="cobraf-total"><output data-total>2.150 €</output><span>por cobrar</span></p>
+                                <div class="cobraf-campo"><img src="/media/cobraf/campo.webp" width="2190" height="688" loading="lazy" decoding="async" alt="Campo de píxeles: 1.600 euros cobrados en bloques sólidos, 1.250 pendientes en puntos y 900 vencidos que se deshacen."></div>
+                                <p class="cobraf-leyenda"><span>Cobrado <b data-suma="paid">1.600 €</b></span><span>Pendiente <b data-suma="open">1.250 €</b></span><span>Vencido <b data-suma="late">900 €</b></span></p>
+                                <ul class="cobraf-pagos">
+                                    <li data-pago="900" data-estado="late"><b>Estudio Albor</b><span>Segundo pago, web del estudio</span><em class="vencido">Vencido hace 4 días</em><strong>900 €</strong><button type="button" hidden aria-label="Ya cobrado: Estudio Albor, Segundo pago, web del estudio">Ya cobrado</button></li>
+                                    <li data-pago="300" data-estado="open"><b>Nara Vidal</b><span>Al entregar, mezcla del EP</span><em>Para el 29 dic</em><strong>300 €</strong><button type="button" hidden aria-label="Ya cobrado: Nara Vidal, Al entregar, mezcla del EP">Ya cobrado</button></li>
+                                    <li data-pago="150" data-estado="open"><b>Luna Baja</b><span>Pago único, mezcla del single</span><em>Para hoy</em><strong>150 €</strong><button type="button" hidden aria-label="Ya cobrado: Luna Baja, Pago único, mezcla del single">Ya cobrado</button></li>
+                                </ul>
+                                <figcaption>Marca un pago como cobrado y sus píxeles pasan a sólidos. Los clientes son inventados.</figcaption>
+                            </figure>
+                            <div class="cobraf-pie hidden-element">
+                                <p>Un Worker de Cloudflare sin framework. Las cuentas van en D1 y cada una guarda sus clientes en su propio Durable Object con SQLite. Cada trabajo tiene siempre un próximo paso y deja escrito el mensaje para el cliente.</p>
+                                <div class="case-links cobraf-links">
+                                    <a href="/proyecto/cobraf/">Abrir CobrAF</a>
+                                    <a href="https://github.com/CODIGOAFRX/cobraf" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
+                        </div>
 
                         <!-- AFORO y Consigna: dos demos en Cloudflare Workers, una junto a otra -->
                         <div class="mundos mundos--demos">
@@ -913,32 +931,6 @@
                             </div>
                         </article>
                         </div>
-
-                        <article id="cobraf" class="cobraf-destacado" aria-labelledby="cobraf-title">
-                            <div class="cobraf-cabeza hidden-element">
-                                <p class="case-index cobraf-index">App para autónomos / Workers + D1 + Durable Objects</p>
-                                <h3 id="cobraf-title" class="cobraf-titulo">CobrAF</h3>
-                                <p class="cobraf-sub">Quién me debe, qué está vencido y a quién toca escribir hoy. El dinero se ve píxel a píxel: cada uno es un euro.</p>
-                            </div>
-                            <figure class="cobraf-app">
-                                <p class="cobraf-total"><output data-total>2.150 €</output><span>por cobrar</span></p>
-                                <div class="cobraf-campo"><img src="/media/cobraf/campo.webp" width="2190" height="688" loading="lazy" decoding="async" alt="Campo de píxeles: 1.600 euros cobrados en bloques sólidos, 1.250 pendientes en puntos y 900 vencidos que se deshacen."></div>
-                                <p class="cobraf-leyenda"><span>Cobrado <b data-suma="paid">1.600 €</b></span><span>Pendiente <b data-suma="open">1.250 €</b></span><span>Vencido <b data-suma="late">900 €</b></span></p>
-                                <ul class="cobraf-pagos">
-                                    <li data-pago="900" data-estado="late"><b>Estudio Albor</b><span>Segundo pago, web del estudio</span><em class="vencido">Vencido hace 4 días</em><strong>900 €</strong><button type="button" hidden aria-label="Ya cobrado: Estudio Albor, Segundo pago, web del estudio">Ya cobrado</button></li>
-                                    <li data-pago="300" data-estado="open"><b>Nara Vidal</b><span>Al entregar, mezcla del EP</span><em>Para el 29 dic</em><strong>300 €</strong><button type="button" hidden aria-label="Ya cobrado: Nara Vidal, Al entregar, mezcla del EP">Ya cobrado</button></li>
-                                    <li data-pago="150" data-estado="open"><b>Luna Baja</b><span>Pago único, mezcla del single</span><em>Para hoy</em><strong>150 €</strong><button type="button" hidden aria-label="Ya cobrado: Luna Baja, Pago único, mezcla del single">Ya cobrado</button></li>
-                                </ul>
-                                <figcaption>Marca un pago como cobrado y sus píxeles pasan a sólidos. Los clientes son inventados.</figcaption>
-                            </figure>
-                            <div class="cobraf-pie hidden-element">
-                                <p>Un Worker de Cloudflare en JavaScript, sin framework. Las cuentas van en D1 y cada una tiene su propio Durable Object con SQLite, así que sus clientes no se mezclan con los de nadie. Los importes se calculan en céntimos enteros. Cada trabajo guarda su próximo paso, reparte el presupuesto en pagos y deja escrito el mensaje para el cliente, que se envía desde el correo o WhatsApp de cada uno. El campo se dibuja en un canvas y cambia de escala para que quepa cualquier cartera.</p>
-                                <div class="case-links cobraf-links">
-                                    <a href="/proyecto/cobraf/">Abrir CobrAF</a>
-                                    <a href="https://github.com/CODIGOAFRX/cobraf" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
 
                         <!-- RIPCLOUD y MealsAF: dos apps full-stack en Workers, una junto a otra -->
                         <div class="mundos mundos--apps">

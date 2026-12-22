@@ -1408,83 +1408,6 @@ button:focus-visible {
     margin-top: auto;
 }
 
-/* ------------------------------------------------------------------
-   FinanX: la ficha grande. Titular a escala de portada, la captura a
-   todo el ancho y debajo qué resuelve, cómo está hecho y los datos.
-   El verde es el de su propia interfaz.
-   ------------------------------------------------------------------ */
-.finanx-destacado {
-    --fx-verde: #355b40;
-    padding: clamp(4rem, 9vh, 8rem) 0 clamp(5rem, 12vh, 9rem);
-    border-top: 1px solid var(--text-primary);
-}
-
-.finanx-cabeza {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 1.4rem clamp(3rem, 7vw, 7rem);
-    align-items: end;
-    margin-bottom: clamp(3rem, 7vh, 5rem);
-}
-
-.finanx-index {
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-    color: var(--fx-verde);
-}
-
-.finanx-titulo {
-    font-size: clamp(5rem, 13vw, 12.5rem);
-    line-height: 0.82;
-    letter-spacing: -0.065em;
-}
-
-.finanx-sub {
-    max-width: 34ch;
-    padding-bottom: 0.5em;
-    color: var(--text-secondary);
-    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-    line-height: 1.55;
-}
-
-.finanx-pantalla {
-    box-shadow: 0 40px 120px rgba(17, 17, 17, 0.16);
-}
-
-.finanx-cuerpo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
-    gap: clamp(2rem, 4vw, 4.5rem);
-    align-items: start;
-    margin-top: clamp(3rem, 8vh, 5.5rem);
-}
-
-.finanx-texto h4 {
-    margin-bottom: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--text-primary);
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.finanx-texto p {
-    color: #454545;
-    font-size: 1rem;
-    line-height: 1.7;
-}
-
-.finanx-facts {
-    margin: 0;
-    border-top-color: var(--text-primary);
-}
-
-.finanx-links {
-    margin-top: clamp(2.5rem, 5vh, 3.5rem);
-}
-
 /* AFORO junto a Consigna: la ficha se enmarca como las demás medias páginas */
 @media (min-width: 1100px) {
     .mundos > .case-study {
@@ -1514,8 +1437,7 @@ button:focus-visible {
 }
 
 @media (max-width: 1100px) {
-    .duo-cabeza,
-    .finanx-cabeza {
+    .duo-cabeza {
         grid-template-columns: 1fr;
     }
 
@@ -1523,22 +1445,10 @@ button:focus-visible {
         grid-template-columns: 1fr;
         gap: clamp(4rem, 9vh, 6rem);
     }
-
-    .finanx-cuerpo {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .finanx-facts {
-        grid-column: 1 / -1;
-    }
 }
 
 @media (max-width: 700px) {
     .duo .case-facts div {
-        grid-template-columns: 1fr;
-    }
-
-    .finanx-cuerpo {
         grid-template-columns: 1fr;
     }
 }
@@ -8461,19 +8371,24 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .cobraf-titulo { font-family: inherit; font-size: clamp(3.4rem, 15cqi, 10rem); font-weight: 400; line-height: 0.9; letter-spacing: -0.05em; color: #fff; }
 .cobraf-sub { max-width: 38ch; margin-top: clamp(1.4rem, 3vh, 2.2rem); font-size: clamp(1rem, 1.6vw, 1.35rem); line-height: 1.45; color: var(--co-tenue); }
 
-.cobraf-app { margin: clamp(3rem, 8vh, 5.5rem) 0 0; }
-.cobraf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.1rem; margin: 0 0 clamp(2.4rem, 5vh, 3.4rem); color: var(--co-tenue); font-size: clamp(1rem, 1.4vw, 1.2rem); }
-.cobraf-total output { font-size: clamp(3rem, 6vw, 5.75rem); line-height: 0.9; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
-.cobraf-campo { --campo: 280px; min-height: var(--campo); }
+.cobraf-app { margin: clamp(2.2rem, 5vh, 3.4rem) 0 0; container-type: inline-size; }
+.cobraf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.1rem; margin: 0 0 clamp(2rem, 4vh, 2.6rem); color: var(--co-tenue); font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.cobraf-total output { font-size: clamp(3rem, 4.6vw, 4.6rem); line-height: 0.9; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
+.cobraf-campo { --campo: 200px; min-height: var(--campo); }
 .cobraf-campo img, .cobraf-campo canvas { display: block; }
 .cobraf-campo img { width: 100%; height: auto; }
-.cobraf-leyenda { display: flex; flex-wrap: wrap; gap: 0.3rem clamp(1.2rem, 4vw, 3.5rem); margin: 1.5rem 0 clamp(1.8rem, 4vh, 2.6rem); font-size: 0.95rem; color: var(--co-tenue); }
+.cobraf-leyenda { display: flex; flex-wrap: wrap; gap: 0.3rem clamp(1.2rem, 4vw, 3.5rem); margin: 1.2rem 0 1.4rem; font-size: 0.95rem; color: var(--co-tenue); }
 .cobraf-leyenda b { margin-left: 0.35rem; font-weight: 500; color: #fff; }
 
 .cobraf-pagos { margin: 0; padding: 0; list-style: none; }
-.cobraf-pagos li { display: grid; grid-template-columns: 1fr 1.6fr 11rem 6rem 7.5rem; align-items: center; gap: 0.3rem 1.5rem; min-height: 4rem; border-top: 1px solid var(--co-linea); font-size: 0.95rem; color: var(--co-tenue); }
+.cobraf-pagos li { display: grid; grid-template-columns: 1fr auto 4rem auto; align-items: center; gap: 0 0.9rem; min-height: 4.2rem; padding: 0.5rem 0; border-top: 1px solid var(--co-linea); font-size: 0.95rem; color: var(--co-tenue); }
 .cobraf-pagos b { font-size: 1.05rem; font-weight: 500; color: #fff; }
-.cobraf-pagos em { justify-self: start; font-style: normal; }
+.cobraf-pagos b { grid-area: 1 / 1; align-self: end; }
+.cobraf-pagos span { grid-area: 2 / 1; align-self: start; }
+.cobraf-pagos em { grid-area: 1 / 2 / 3; }
+.cobraf-pagos strong { grid-area: 1 / 3 / 3; }
+.cobraf-pagos button { grid-area: 1 / 4 / 3; white-space: nowrap; }
+.cobraf-pagos em { font-style: normal; white-space: nowrap; }
 .cobraf-pagos .vencido { padding: 0.2rem 0.5rem; border-radius: 2px; background: var(--co-claro); color: var(--co-fondo); font-weight: 500; }
 .cobraf-pagos strong { font-weight: 500; text-align: right; color: #fff; }
 .cobraf-pagos button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 3px; background: #232325; color: var(--co-tinta); font: 500 0.94rem 'Host Grotesk CobrAF', Arial, sans-serif; cursor: pointer; touch-action: manipulation; transition: background-color 0.15s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
@@ -8484,20 +8399,21 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 .cobraf-pagos [data-cobrado] strong, .cobraf-pagos [data-cobrado] b { color: var(--co-tenue); }
 .cobraf-app figcaption { margin-top: 1.4rem; max-width: 64ch; font-size: 0.88rem; line-height: 1.5; color: var(--co-tenue); }
 
-.cobraf-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem 4rem; margin-top: clamp(2.5rem, 7vh, 4.5rem); }
-.cobraf-pie p { max-width: 68ch; line-height: 1.6; color: #cfcfd2; }
+.cobraf-pie { display: grid; gap: 1.6rem; margin-top: auto; padding-top: clamp(2rem, 4vh, 3rem); }
+.cobraf-pie p { max-width: 68ch; font-size: 0.98rem; line-height: 1.6; color: #cfcfd2; }
 .cobraf-links a { color: #fff; border-bottom-color: #fff; }
 .cobraf-links a:hover { color: var(--co-tenue); }
 
-@media (max-width: 760px) {
+@container (max-width: 480px) {
     .cobraf-campo { --campo: 172px; }
-    .cobraf-pagos li { grid-template-columns: 1fr auto; padding: 0.9rem 0; }
-    .cobraf-pagos :is(b, span) { grid-column: 1; }
-    .cobraf-pagos em { grid-column: 1 / -1; }
-    .cobraf-pagos strong { grid-column: 2; grid-row: 1; }
-    .cobraf-pagos em { white-space: nowrap; }
-    .cobraf-pagos button { grid-column: 2; grid-row: 2; align-self: center; min-width: 7rem; }
-    .cobraf-pie { grid-template-columns: minmax(0, 1fr); }
+    .cobraf-pagos li { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+    .cobraf-pagos em { grid-area: 3 / 1 / 4 / 3; justify-self: start; }
+    .cobraf-pagos strong { grid-area: 1 / 2; }
+    .cobraf-pagos button { grid-area: 2 / 2; min-width: 7rem; }
+}
+@media (min-width: 1100px) {
+    .mundos .cobraf-titulo { font-size: clamp(3.4rem, 5.6vw, 6rem); }
+    .mundos .cobraf-sub { font-size: clamp(1.1rem, 1.3vw, 1.3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
     .cobraf-pagos button { transition: none; }
