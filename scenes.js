@@ -605,7 +605,10 @@
             measure() {},
             update() {
                 const r = card.getBoundingClientRect();
-                const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+                // En móvil la escena es más alta que la pantalla y se queda fija. En escritorio comparte fila con
+                // Palimpsesto, y el sol avanza mientras la pareja cruza la pantalla.
+                const fija = r.height > window.innerHeight * 1.5;
+                const p = fija ? Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight))) : smooth(0.22, 0.62, crossing(card));
                 if (Math.abs(p - last) < 0.002) return false;
                 last = p;
                 const light = p * p * (3 - 2 * p);

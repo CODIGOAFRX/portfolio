@@ -9229,19 +9229,29 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .alhambra-titulo { bottom: calc(var(--alto) * .6); }
 }
 
-/* Publicador: tarjetas generadas por el panel. Comparten la construcción de Cuadro y Caudal; cada una
-   trae sus colores en el atributo style. Con una sola, ocupa la fila entera a dos columnas. */
-.gen { --pc-letra: Georgia, 'Times New Roman', serif; }
-.gen .pc-titulo { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; overflow-wrap: anywhere; }
+/* ------------------------------------------------------------------
+   Granada, dos veces: Alhambra y Palimpsesto a la misma altura en
+   escritorio. Comparten la fila y miden lo mismo; el amanecer deja de
+   fijarse a la pantalla y avanza mientras la pareja la cruza (scenes.js).
+   Por debajo de 1100px van apiladas y la Alhambra conserva su escena.
+   ------------------------------------------------------------------ */
+.granada { margin-bottom: clamp(1rem, 1.5vw, 1.5rem); }
+.granada .palimpsesto-destacado { margin-bottom: 0; }
 
-@media (min-width: 900px) {
-    .pareja-pc--sola { grid-template-columns: minmax(0, 1fr); }
-    .pareja-pc--sola > article {
-        grid-row: auto;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        grid-template-rows: auto auto 1fr auto;
-        column-gap: clamp(2rem, 4vw, 4.5rem);
+@media (min-width: 1100px) {
+    .granada {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1rem, 1.5vw, 1.5rem);
+        padding-inline: clamp(1rem, 2.2vw, 2.5rem);
     }
-    .pareja-pc--sola > article > * { grid-column: 1; }
-    .pareja-pc--sola > article > .pc-ventana { grid-column: 2; grid-row: 1 / -1; }
+    .granada > article { height: auto; min-width: 0; margin-bottom: 0; }
+    .granada .alhambra-escena { position: relative; height: 100%; }
+    .granada .alhambra-pie { left: clamp(2rem, 3.4vw, 3.6rem); max-width: calc(100% - 2 * clamp(2rem, 3.4vw, 3.6rem)); bottom: clamp(2rem, 3.4vw, 3.6rem); }
+    .granada .alhambra-pie .alhambra-sub { font-size: clamp(1.5rem, 2.1vw, 2.1rem); }
+    .granada .palimpsesto-destacado { --relleno: clamp(2rem, 3.4vw, 3.6rem); display: flex; flex-direction: column; }
+    .granada .palimpsesto-titulo { font-size: clamp(3.4rem, 5.6vw, 6rem); }
+    .granada .palimpsesto-sub { font-size: clamp(1.2rem, 1.45vw, 1.55rem); }
+    .granada .palimpsesto-pie { grid-template-columns: 1fr; gap: 1.4rem; margin-top: auto; padding-top: clamp(2rem, 4vh, 3rem); }
+    .granada .palimpsesto-pie p { font-size: .98rem; }
 }

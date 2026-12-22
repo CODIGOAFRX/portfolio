@@ -1174,37 +1174,13 @@ Authorization: Bearer laf_…
                             </div>
                         </article>
                         </div>
-
-                        <!-- Palimpsesto: mapa histórico con Worker, a página completa -->
-                        <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">
-                            <div class="palimpsesto-cabeza hidden-element">
-                                <p class="case-index palimpsesto-index">Mapa interactivo / Granada en dos épocas</p>
-                                <h3 id="palimpsesto-title" class="palimpsesto-titulo">Palimpsesto</h3>
-                                <p class="palimpsesto-sub">La misma ciudad en dos épocas, una encima de otra, con una cortina que se arrastra.</p>
-                            </div>
-                            <figure class="palimpsesto-cortina">
-                                <div class="palimpsesto-mapas">
-                                    <img src="/media/palimpsesto/granada-hoy.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El centro de Granada hoy, en ortofoto: la ciudad llega hasta la ronda y la Alhambra asoma entre el verde">
-                                    <img class="palimpsesto-antes" src="/media/palimpsesto/granada-1956.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El mismo trozo de Granada en 1956, en blanco y negro: donde hoy hay manzanas, al oeste, había huertas">
-                                    <span class="palimpsesto-linea" aria-hidden="true"><span>1956</span><span>Hoy</span></span>
-                                </div>
-                                <figcaption>El centro de Granada en el vuelo americano de 1956 y en la ortofoto de hoy. Al bajar, la cortina pasa de una época a otra. © Instituto Geográfico Nacional.</figcaption>
-                            </figure>
-                            <div class="palimpsesto-pie hidden-element">
-                                <p>Siete capas del Instituto Geográfico Nacional, de las planimetrías de 1870 a la ortofoto de hoy, con cortina, lupa y fundido. Un Worker convierte cada tesela en su petición al IGN y la guarda en caché; funciona en toda España.</p>
-                                <div class="case-links palimpsesto-links">
-                                    <a href="/proyecto/palimpsesto/">Abrir Palimpsesto</a>
-                                    <a href="https://github.com/CODIGOAFRX/palimpsesto" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                </div>
-                            </div>
-                        </article>
                     </div>
                 </div>
                 <div class="portal-spacer" aria-hidden="true"></div>
             </div>
         </section>
 
-        <!-- Visual Lab Section: la Alhambra a pantalla completa y otras doce piezas, de tres en tres -->
+        <!-- Visual Lab Section: Alhambra y Palimpsesto en pareja y el resto de piezas, de dos en dos -->
         <section id="visual" class="visual-lab" aria-labelledby="visual-title">
             <div class="content-wrapper">
                 <div class="visual-heading hidden-element">
@@ -1212,31 +1188,57 @@ Authorization: Bearer laf_…
                         <h3 class="section-label">05 / Laboratorio visual</h3>
                         <h2 id="visual-title">Código para mirar y tocar.</h2>
                     </div>
-                    <p>Trece piezas hechas a mano: láminas antiguas, geometría, astronomía y mundos 3D en Three.js que avanzan con el scroll, junto a una web de skills y una guía de instalación.</p>
+                    <p>Catorce piezas hechas a mano: láminas antiguas, mapas, geometría, astronomía y mundos 3D en Three.js que avanzan con el scroll, junto a una web de skills y una guía de instalación.</p>
                 </div>
             </div>
-            <article id="alhambra" class="alhambra-destacado" aria-labelledby="alhambra-title">
-                <div class="alhambra-escena">
-                    <div class="alhambra-capa" aria-hidden="true">
-                        <img src="/media/alhambra/noche.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
-                        <img class="alhambra-dia" src="/media/alhambra/dia.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
-                    </div>
-                    <h3 id="alhambra-title" class="alhambra-titulo">Alhambra</h3>
-                    <div class="alhambra-capa alhambra-palacio" aria-hidden="true">
-                        <img src="/media/alhambra/noche.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
-                        <img class="alhambra-dia" src="/media/alhambra/dia.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
-                    </div>
-                    <div class="alhambra-pie">
-                        <p class="alhambra-sub">Un día entero en los palacios de Granada. El scroll mueve el sol.</p>
-                        <p>Ocho escenas en WebGL, del alba a la noche: el agua de Comares, los azulejos que se deforman, una cúpula que se monta con más de cinco mil piezas y los versos de la Fuente de los Leones. Una propuesta independiente para la ciudad.</p>
-                        <div class="case-links alhambra-links">
-                            <a href="/proyecto/alhambra/">Entrar al alba</a>
-                            <a href="https://github.com/CODIGOAFRX/alhambra" target="_blank" rel="noopener noreferrer">Ver código</a>
+            <!-- Granada dos veces: Alhambra y Palimpsesto, a la misma altura en escritorio -->
+            <div class="granada">
+                <article id="alhambra" class="alhambra-destacado" aria-labelledby="alhambra-title">
+                    <div class="alhambra-escena">
+                        <div class="alhambra-capa" aria-hidden="true">
+                            <img src="/media/alhambra/noche.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
+                            <img class="alhambra-dia" src="/media/alhambra/dia.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
                         </div>
-                        <p class="alhambra-credito">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:Nasrid_Palaces_and_Palace_of_Charles_V._Alhambra,_Granada._Spain.jpg" target="_blank" rel="noopener noreferrer">Ввласенко</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, modificada.</p>
+                        <h3 id="alhambra-title" class="alhambra-titulo">Alhambra</h3>
+                        <div class="alhambra-capa alhambra-palacio" aria-hidden="true">
+                            <img src="/media/alhambra/noche.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
+                            <img class="alhambra-dia" src="/media/alhambra/dia.webp" width="1760" height="990" loading="lazy" decoding="async" alt="">
+                        </div>
+                        <div class="alhambra-pie">
+                            <p class="alhambra-sub">Un día entero en los palacios de Granada. El scroll mueve el sol.</p>
+                            <p>Ocho escenas en WebGL, del alba a la noche: el agua de Comares, los azulejos que se deforman, una cúpula que se monta con más de cinco mil piezas y los versos de la Fuente de los Leones. Una propuesta independiente para la ciudad.</p>
+                            <div class="case-links alhambra-links">
+                                <a href="/proyecto/alhambra/">Entrar al alba</a>
+                                <a href="https://github.com/CODIGOAFRX/alhambra" target="_blank" rel="noopener noreferrer">Ver código</a>
+                            </div>
+                            <p class="alhambra-credito">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:Nasrid_Palaces_and_Palace_of_Charles_V._Alhambra,_Granada._Spain.jpg" target="_blank" rel="noopener noreferrer">Ввласенко</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, modificada.</p>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
+
+                <article id="palimpsesto" class="palimpsesto-destacado" aria-labelledby="palimpsesto-title">
+                    <div class="palimpsesto-cabeza hidden-element">
+                        <p class="case-index palimpsesto-index">Mapa interactivo / Granada en dos épocas</p>
+                        <h3 id="palimpsesto-title" class="palimpsesto-titulo">Palimpsesto</h3>
+                        <p class="palimpsesto-sub">La misma ciudad en dos épocas, una encima de otra, con una cortina que se arrastra.</p>
+                    </div>
+                    <figure class="palimpsesto-cortina">
+                        <div class="palimpsesto-mapas">
+                            <img src="/media/palimpsesto/granada-hoy.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El centro de Granada hoy, en ortofoto: la ciudad llega hasta la ronda y la Alhambra asoma entre el verde">
+                            <img class="palimpsesto-antes" src="/media/palimpsesto/granada-1956.webp" width="1200" height="720" loading="lazy" decoding="async" alt="El mismo trozo de Granada en 1956, en blanco y negro: donde hoy hay manzanas, al oeste, había huertas">
+                            <span class="palimpsesto-linea" aria-hidden="true"><span>1956</span><span>Hoy</span></span>
+                        </div>
+                        <figcaption>El centro de Granada en el vuelo americano de 1956 y en la ortofoto de hoy. Al bajar, la cortina pasa de una época a otra. © Instituto Geográfico Nacional.</figcaption>
+                    </figure>
+                    <div class="palimpsesto-pie hidden-element">
+                        <p>Siete capas del Instituto Geográfico Nacional, de las planimetrías de 1870 a la ortofoto de hoy, con cortina, lupa y fundido. Un Worker convierte cada tesela en su petición al IGN y la guarda en caché; funciona en toda España.</p>
+                        <div class="case-links palimpsesto-links">
+                            <a href="/proyecto/palimpsesto/">Abrir Palimpsesto</a>
+                            <a href="https://github.com/CODIGOAFRX/palimpsesto" target="_blank" rel="noopener noreferrer">Ver código</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
             <div class="visual-grid mundos">
                 <article id="catabasis" class="catabasis" aria-labelledby="catabasis-title">
                             <div class="catabasis-heading hidden-element">
@@ -1928,7 +1930,7 @@ codigos_misiles.enc
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="net.js?v=20261222-cv" defer></script>
-    <script src="scenes.js?v=20261222-alhambra" defer></script>
+    <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
     <script src="intro.js?v=20261020-corte" defer></script>
     <script src="malla.js?v=20261115-malla" defer></script>
