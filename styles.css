@@ -9228,3 +9228,20 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .alhambra-palacio::after { inset: 24% 0 0; }
     .alhambra-titulo { bottom: calc(var(--alto) * .6); }
 }
+
+/* Publicador: tarjetas generadas por el panel. Comparten la construcción de Cuadro y Caudal; cada una
+   trae sus colores en el atributo style. Con una sola, ocupa la fila entera a dos columnas. */
+.gen { --pc-letra: Georgia, 'Times New Roman', serif; }
+.gen .pc-titulo { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; overflow-wrap: anywhere; }
+
+@media (min-width: 900px) {
+    .pareja-pc--sola { grid-template-columns: minmax(0, 1fr); }
+    .pareja-pc--sola > article {
+        grid-row: auto;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-rows: auto auto 1fr auto;
+        column-gap: clamp(2rem, 4vw, 4.5rem);
+    }
+    .pareja-pc--sola > article > * { grid-column: 1; }
+    .pareja-pc--sola > article > .pc-ventana { grid-column: 2; grid-row: 1 / -1; }
+}
