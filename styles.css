@@ -3559,6 +3559,224 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 /* ------------------------------------------------------------------
+   Caudal: ficha del tamaño de la de PERA ERP, con la consola, la letra y los tres
+   colores de la aplicación. Capturas de la demo, que usa datos inventados.
+   ------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Cascadia Code';
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('/proyecto/caudal/fuentes/cascadia-code-latin-wght-normal.woff2') format('woff2');
+}
+
+.cau {
+    scroll-margin-top: 5rem;
+    margin: clamp(5rem, 12vh, 9rem) 0;
+    padding: clamp(2.2rem, 6vw, 6rem);
+    background: #0e0f12;
+    color: #e8e9ec;
+    position: relative;
+    overflow: hidden;
+}
+
+.cau .cau-index {
+    color: #abafb9;
+    margin-bottom: 1.5rem;
+}
+
+.cau-title,
+.cau-sub {
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-variant-ligatures: none;
+    font-weight: 600;
+}
+
+.cau-title-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 2rem);
+}
+
+.cau-title-row img {
+    width: clamp(54px, 9vw, 150px);
+    height: auto;
+    flex: none;
+}
+
+.cau-title {
+    color: #e8e9ec;
+    font-size: clamp(3.4rem, 11vw, 11.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+.cau-sub {
+    font-size: clamp(1.4rem, 2.3vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.cau-row,
+.cau-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+}
+
+.cau-row {
+    margin-top: clamp(2rem, 4vh, 3rem);
+}
+
+.cau-intro p {
+    color: #abafb9;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.cau-intro p + p {
+    margin-top: 1rem;
+}
+
+.cau-intro strong {
+    color: #e8e9ec;
+    font-weight: 600;
+}
+
+.cau-showcase {
+    position: relative;
+    margin-top: clamp(3.5rem, 8vh, 6rem);
+    padding: 0 9% 4% 0;
+}
+
+.cau-window {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid #30343d;
+    background: #0e0f12;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cau-window img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.cau-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 21%;
+    overflow: hidden;
+    border: 1px solid #454a56;
+    background: #0e0f12;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.cau-phone img,
+.cau-pianola img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cau-pianola {
+    margin: clamp(3rem, 7vh, 5rem) 0;
+}
+
+.cau-pianola figcaption {
+    margin-top: 1rem;
+    color: #abafb9;
+    font-size: 0.95rem;
+}
+
+/* Mismo relevo de pantallas que PERA y Cuadro. Sin movimiento se queda la primera. */
+@media (prefers-reduced-motion: no-preference) {
+    .cau-window:hover {
+        transform: translateY(-6px);
+    }
+
+    .cau-window img {
+        opacity: 0;
+        animation: pera-screens 15s infinite;
+    }
+
+    .cau-window img:nth-child(2) { animation-delay: 5s; }
+    .cau-window img:nth-child(3) { animation-delay: 10s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cau-window img:not(:first-child) { display: none; }
+}
+
+.cau .cau-facts div {
+    border-color: #30343d;
+}
+
+.cau .cau-facts dt {
+    color: #abafb9;
+}
+
+.cau .cau-facts dd {
+    color: #e8e9ec;
+}
+
+.cau-links a {
+    color: #e8e9ec;
+}
+
+.cau-links a:first-child {
+    border-bottom-color: #82aeff;
+}
+
+.cau a:focus-visible {
+    outline: 3px solid #82aeff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .cau-row,
+    .cau-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cau {
+        margin: 4rem 0;
+        padding: 2.4rem 1.2rem 2.2rem;
+    }
+
+    .cau-showcase {
+        padding: 0 0 5rem;
+    }
+
+    .cau-window {
+        aspect-ratio: 4 / 3;
+    }
+
+    .cau-phone {
+        width: 38%;
+    }
+
+    .cau-pianola {
+        overflow: hidden;
+    }
+
+    .cau-pianola img {
+        width: 230%;
+        max-width: none;
+    }
+}
+
+/* ------------------------------------------------------------------
    AF Studio: ficha grande con la misma construcción que la de PERA ERP, en la
    tinta y el rosa del tema AF · Tinta de la aplicación y con su firma en
    Georgia cursiva. Capturas reales de la sesión de ejemplo.

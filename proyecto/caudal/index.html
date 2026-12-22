@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caudal · Cuánto te queda y en qué se ha ido</title>
+  <meta name="description" content="Aplicación de Windows que reúne lo que te queda en Claude, Codex y Antigravity, reparte cada token por proyecto y enseña en directo qué está haciendo cada agente.">
+  <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/caudal/">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/caudal/icono.svg">
+  <meta name="theme-color" content="#0e0f12">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Pedro Gómez">
+  <meta property="og:title" content="Caudal · Cuánto te queda y en qué se ha ido">
+  <meta property="og:description" content="Los límites de Claude, Codex y Antigravity, los tokens de cada proyecto y tus agentes trabajando en directo. Pruébalo en el navegador.">
+  <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/caudal/">
+  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/caudal/media/og.jpg">
+  <meta property="og:image:alt" content="Caudal con tres agentes trabajando a la vez">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/proyecto/caudal/fuentes/cascadia-code-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/proyecto/caudal/caudal.css?v=20261222">
+  <script src="/proyecto/caudal/caudal.js?v=20261222" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra caja">
+  <a class="marca" href="#contenido"><img src="/proyecto/caudal/icono.svg" alt="" width="30" height="30">Caudal</a>
+  <nav aria-label="Secciones">
+    <a href="#agentes">Agentes</a>
+    <a href="#dentro">Cómo lo sabe</a>
+    <a href="/#caudal">Pedro Gómez</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="portada caja" aria-labelledby="titulo">
+    <h1 id="titulo">Cuánto te queda y en qué se ha ido.</h1>
+    <div>
+      <p class="entrada">Caudal es una aplicación de Windows que junta tus suscripciones de Claude, Codex y Antigravity. Te dice cuánto queda de cada una, reparte cada token por proyecto y enseña a tus agentes mientras trabajan.</p>
+      <a class="boton" href="/proyecto/caudal/demo/">Abrir la demo a pantalla completa</a>
+    </div>
+  </section>
+
+  <section class="escaparate caja" aria-label="Demo de Caudal">
+    <iframe src="/proyecto/caudal/demo/" title="Demo interactiva de Caudal con un equipo inventado"></iframe>
+    <p>Es la interfaz de la aplicación con proyectos y cifras inventados. Escribe <kbd>/</kbd> en la línea de abajo para ver lo que sabe hacer.</p>
+  </section>
+
+  <section id="agentes" class="pianola" aria-labelledby="pianola-titulo">
+    <div class="escena">
+      <div class="caja">
+        <h2 id="pianola-titulo">Un agente trabajando, sin leer su código</h2>
+        <p class="entrada">Cada carril es un tipo de acción y cada celda, una acción real. De un vistazo sabes si está leyendo, si ya escribe o si lleva un rato dándole vueltas a lo mismo.</p>
+        <div class="rollo">
+          <ul aria-hidden="true"><li>piensa</li><li>lee</li><li>escribe</li><li>ejecuta</li><li>navega</li><li>delega</li></ul>
+          <canvas id="rollo" role="img" aria-label="Ejemplo de una sesión: el agente lee, piensa, escribe, ejecuta pruebas, corrige y vuelve a probar"></canvas>
+        </div>
+        <p id="frase" class="frase">Lee el proyecto para situarse.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="usos caja" aria-label="Qué enseña">
+    <div class="uso">
+      <div>
+        <h2>Sabe si llegas al reinicio</h2>
+        <p>Cada suscripción tiene sus ventanas de cinco horas y de una semana. Caudal calcula tu ritmo y avisa cuando la cuota se va a acabar antes de renovarse, con la hora.</p>
+      </div>
+      <img src="/proyecto/caudal/media/limites.webp" width="1460" height="386" loading="lazy" alt="Barras de bloques con lo que queda en Claude y Codex y un aviso: a este ritmo se acaba">
+    </div>
+    <div class="uso">
+      <div>
+        <h2>Cada token, en su proyecto</h2>
+        <p>Da igual que abras todas las sesiones desde la misma carpeta: Caudal mira qué archivos toca cada agente y reparte el gasto. Desde la ficha apuntas notas y abres un agente ya situado.</p>
+      </div>
+      <img src="/proyecto/caudal/media/ficha.webp" width="1600" height="1000" loading="lazy" alt="Ficha de un proyecto: tokens por servicio, gráfica por días y botones para abrir Claude o Antigravity">
+    </div>
+    <div class="uso">
+      <div>
+        <h2>Un registro que no se borra</h2>
+        <p>Los clientes limpian o comprimen sus sesiones con el tiempo. Caudal guarda su propio histórico, por día, servicio y modelo, y lo exporta a CSV.</p>
+      </div>
+      <img src="/proyecto/caudal/media/registro.webp" width="1600" height="1000" loading="lazy" alt="Registro de treinta días con barras apiladas por servicio y la lista de sesiones">
+    </div>
+  </section>
+
+  <section id="dentro" class="dentro caja" aria-labelledby="dentro-titulo">
+    <h2 id="dentro-titulo">Cómo lo sabe</h2>
+    <div class="columnas">
+      <div>
+        <h3>Pregunta al programa oficial</h3>
+        <p>Los límites los da cada cliente con su propia sesión: <code>/usage</code> en Claude, el servidor local de Codex y <code>agy usage</code> en Antigravity. Caudal no pide ni guarda claves, y preguntar no gasta tokens.</p>
+        <h3>Lee tres formatos distintos</h3>
+        <p>Claude escribe JSON por líneas, Codex lo comprime con zstd y Antigravity guarda protobuf dentro de SQLite. Un lector para cada uno y sólo se vuelve a leer lo que ha crecido.</p>
+      </div>
+      <div>
+        <h3>No cuenta dos veces</h3>
+        <p>Reanudar una sesión copia su historial y una respuesta puede ocupar varias líneas. Cada una se identifica y se suma una vez. Contrastado con la cuenta interna de Codex en 38 sesiones, la diferencia es del 0,2 %.</p>
+        <h3>Todo se queda en tu equipo</h3>
+        <p>Ni cuenta, ni telemetría, ni puertos abiertos. La primera lectura, con 1,6 GB de registros, tarda unos 18 segundos en mi portátil. Después repasa los cambios cada dos segundos.</p>
+      </div>
+    </div>
+    <h3>Lo que conviene saber</h3>
+    <ul>
+      <li>Funciona en Windows y está probado en Windows 11.</li>
+      <li>El proyecto se deduce de los archivos que toca el agente. Lo que no apunta a ninguno aparece como «Sin proyecto».</li>
+      <li>Lo que gastas en las webs de ChatGPT, Claude o Gemini cuenta en los límites, pero no se puede repartir por proyecto.</li>
+      <li>El formato de Antigravity no está documentado: si cambia, habrá que ajustar su lector.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="caja">
+  <p>Diseñado y desarrollado por <a href="/">Pedro Gómez</a>. Claude, Codex, ChatGPT, Gemini y Antigravity son marcas de sus dueños; Caudal es un proyecto independiente.</p>
+</footer>
+</body>
+</html>

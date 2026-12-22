@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261222-cuadro-alhambra">
+    <link rel="stylesheet" href="styles.css?v=20261222-caudal">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -81,7 +81,7 @@
                     <!-- Ficha: los hechos del perfil, los mismos que cuenta el CV -->
                     <dl class="hero-ficha hero-reveal">
                         <div><dt>Ahora</dt><dd>Desarrollador de software en Estación Diseño y docente de IA en su máster.</dd></div>
-                        <div><dt>En vivo</dt><dd>Más de 20 proyectos que puedes abrir ahora mismo, entre aplicaciones con usuarios reales, demos y experiencias web. Lo último: <a href="/proyecto/cuadro/">Cuadro</a>.</dd></div>
+                        <div><dt>En vivo</dt><dd>Más de 20 proyectos que puedes abrir ahora mismo, entre aplicaciones con usuarios reales, demos y experiencias web. Lo último: <a href="/proyecto/caudal/">Caudal</a>.</dd></div>
                         <div><dt>Base</dt><dd>Java, Spring Boot y Python, con React y TypeScript en el frontend.</dd></div>
                         <div><dt>Formación</dt><dd>Mejor expediente de DAM y Máster en Big Data e IA.</dd></div>
                     </dl>
@@ -396,6 +396,55 @@
                                     <a href="/proyecto/cuadro/">Probarlo en el navegador</a>
                                     <a href="https://github.com/CODIGOAFRX/cuadro/releases/latest/download/cuadro.exe">Descargar para Windows</a>
                                     <a href="https://github.com/CODIGOAFRX/cuadro" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Caudal: ficha del tamaño de la de PERA ERP, con la consola y los tres colores de la aplicación.
+                             Capturas de la demo inventada. Página completa en /proyecto/caudal. -->
+                        <article id="caudal" class="cau" aria-labelledby="caudal-title">
+                            <div class="cau-heading hidden-element">
+                                <p class="case-index cau-index">Proyecto destacado / Gestión de agentes de código</p>
+                                <div class="cau-title-row">
+                                    <img src="/proyecto/caudal/icono.svg" alt="" width="120" height="120">
+                                    <h3 id="caudal-title" class="cau-title">Caudal</h3>
+                                </div>
+                                <div class="cau-row">
+                                    <p class="cau-sub">Cuánto te queda y en qué se ha ido.</p>
+                                    <div class="cau-intro">
+                                        <p>Una aplicación de Windows que junta los límites de Claude, Codex y Antigravity y reparte cada
+                                            token por proyecto, aunque abras todas las sesiones desde la misma carpeta.</p>
+                                        <p>Y enseña <strong>a tus agentes trabajando en directo</strong>: si leen, escriben, prueban o
+                                            te están esperando.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cau-showcase hidden-element">
+                                <a class="cau-window" href="/proyecto/caudal/" aria-label="Ver la página de Caudal">
+                                    <img src="/proyecto/caudal/media/ahora.webp" width="2160" height="1350" loading="lazy" alt="Pantalla principal: lo que queda de cada suscripción y tres agentes trabajando a la vez">
+                                    <img src="/proyecto/caudal/media/proyectos.webp" width="2160" height="1350" loading="lazy" alt="Lista de proyectos con los tokens gastados en cada servicio">
+                                    <img src="/proyecto/caudal/media/registro.webp" width="1600" height="1000" loading="lazy" alt="Registro de treinta días de uso, con barras por servicio">
+                                </a>
+                                <div class="cau-phone">
+                                    <img src="/proyecto/caudal/media/movil.webp" width="1170" height="2532" loading="lazy" alt="Los límites de las tres suscripciones en una ventana estrecha">
+                                </div>
+                            </div>
+
+                            <figure class="cau-pianola hidden-element">
+                                <img src="/proyecto/caudal/media/pianola.webp" width="2400" height="196" loading="lazy" alt="Actividad de un agente en seis carriles: piensa, lee, escribe, ejecuta, navega y delega">
+                                <figcaption>Cada celda es una acción real del agente en los últimos minutos.</figcaption>
+                            </figure>
+
+                            <div class="cau-grid hidden-element">
+                                <dl class="case-facts cau-facts">
+                                    <div><dt>Contrastado</dt><dd>Un 0,2 % de diferencia con la cuenta interna de Codex, sumando 38 sesiones.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Tres lectores incrementales (JSON por líneas, zstd y protobuf dentro de SQLite), histórico propio y límites preguntados al cliente oficial de cada servicio. Sin guardar claves y sin gastar tokens.</dd></div>
+                                    <div><dt>Stack</dt><dd>Node.js · Electron · SQLite · Canvas · JavaScript sin frameworks</dd></div>
+                                </dl>
+                                <div class="case-links cau-links">
+                                    <a href="/proyecto/caudal/">Ver el proyecto completo</a>
+                                    <a href="/proyecto/caudal/demo/">Probar la demo</a>
                                 </div>
                             </div>
                         </article>
