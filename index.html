@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=202612222200-lodo">
+    <link rel="stylesheet" href="styles.css?v=202612242000-caseflow">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -288,7 +288,35 @@
                 </div>
                 <div class="portal-cases">
                     <div class="content-wrapper">
-                        <!-- PERA ERP: el primero de «En producción», con su mini landing y la tinta e índigo de su
+                        <!-- CaseFlow: un agente que atiende casos. El vídeo sale de la propia escena 3D y avanza y retrocede
+                             con el scroll (media/caseflow/tarjeta.js). Sin JS o con movimiento reducido, imagen fija. -->
+                        <article id="caseflow" class="caseflow" aria-labelledby="caseflow-title">
+                            <div class="caseflow-escenario">
+                                <div class="caseflow-texto">
+                                    <h3 id="caseflow-title" class="caseflow-titulo">CaseFlow</h3>
+                                    <p class="caseflow-sub">Un agente de atención al cliente al que se ve trabajar. Pulsas Caos, entran diez casos y Payico los resuelve usando herramientas de verdad sobre una base de datos de verdad.</p>
+                                    <ol class="caseflow-pasos" aria-label="Los pasos de un caso">
+                                        <li>Lee el mensaje</li>
+                                        <li>Busca el pedido</li>
+                                        <li>Repasa las normas</li>
+                                        <li>Aparta la talla</li>
+                                        <li>Contesta al cliente</li>
+                                        <li>Toca la campana</li>
+                                    </ol>
+                                    <p class="caseflow-nota">Rust, SQLite, Codex app-server y Three.js. Las normas las aplica el servidor, no el prompt, y por encima de 100&nbsp;€ decide una persona.</p>
+                                    <div class="case-links caseflow-links">
+                                        <a href="/proyecto/caseflow/">Entrar en la oficina</a>
+                                        <a href="/proyecto/caseflow/como-funciona/">Cómo funciona</a>
+                                        <a href="https://github.com/CODIGOAFRX/caseflow" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                    </div>
+                                </div>
+                                <div class="caseflow-oficina">
+                                    <img src="/media/caseflow/oficina.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Una oficina en miniatura vista desde arriba. Payico, con gafas y bufanda, toca la campana junto a su escritorio.">
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- PERA ERP: con su mini landing y la tinta e índigo de su
                              marca para que destaque. Página completa en /proyecto/pera-erp. -->
                         <article id="pera" class="pera" aria-labelledby="pera-title">
                             <div class="pera-heading hidden-element">
@@ -1981,6 +2009,7 @@ codigos_misiles.enc
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
+    <script src="/media/caseflow/tarjeta.js?v=20261224" type="module"></script>
     <script src="net.js?v=20261222-cv" defer></script>
     <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
