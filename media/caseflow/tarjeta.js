@@ -1,5 +1,6 @@
 // Tarjeta de CaseFlow: Mateo resuelve un caso al ritmo del scroll, hacia delante y hacia atrás.
 const card = document.getElementById('caseflow');
+const track = card.querySelector('.caseflow-recorrido');
 const steps = [...card.querySelectorAll('.caseflow-pasos li')];
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -13,7 +14,7 @@ function mark(progress) {
 }
 
 function progress() {
-    const box = card.getBoundingClientRect();
+    const box = track.getBoundingClientRect();
     return Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
 }
 
@@ -44,7 +45,7 @@ async function start() {
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         if (visible && !frame) frame = requestAnimationFrame(tick);
-    }).observe(card);
+    }).observe(track);
 }
 
 const still = () => { card.dataset.fija = ''; mark(1); };

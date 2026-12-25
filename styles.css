@@ -9486,13 +9486,13 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     --cf-tinta: #1d2a31;
     --cf-tenue: #3b5662;
     --cf-verde: #1a8a50;
-    height: 260vh;
     margin-bottom: clamp(5rem, 12vh, 9rem);
     background: var(--cf-fondo);
     color: var(--cf-tinta);
     font-family: 'Hanken Grotesk CaseFlow', Arial, Helvetica, sans-serif;
     scroll-margin-top: 0;
 }
+.caseflow-recorrido { height: 260vh; }
 .caseflow ::selection { background: var(--cf-tinta); color: #fff; }
 .caseflow-escenario { position: sticky; top: 0; display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(1rem, 2vw, 2.5rem); height: 100vh; height: 100svh; padding: 4.5rem 0 1.5rem clamp(1.6rem, 4vw, 4.5rem); overflow: hidden; }
 .caseflow-titulo { font-family: inherit; font-size: clamp(3.2rem, 6vw, 6.4rem); font-weight: 750; line-height: 0.95; letter-spacing: -0.045em; }
@@ -9510,9 +9510,18 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 .caseflow-links a:focus-visible { outline: 2px solid #135f64; outline-offset: 4px; }
 .caseflow-oficina { min-width: 0; }
 .caseflow-oficina :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+/* Capturas: una grande y una tira que cuadra a la misma altura porque cada una crece según su forma. */
+.caseflow-capturas { display: grid; gap: clamp(2rem, 3.4vw, 3.4rem); padding: clamp(1rem, 3vw, 3rem) clamp(1.6rem, 4vw, 4.5rem) clamp(2.6rem, 5vw, 5rem); }
+.caseflow-capturas figure { min-width: 0; margin: 0; }
+.caseflow-capturas img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 50px -30px rgb(28 62 77 / 0.55); }
+.caseflow-capturas figcaption { max-width: 46ch; margin-top: 0.95rem; font-size: 1rem; line-height: 1.45; color: var(--cf-tenue); }
+.caseflow-capturas strong { font-weight: 700; color: var(--cf-tinta); }
+.caseflow-tira { display: flex; align-items: flex-start; gap: clamp(1rem, 1.8vw, 1.75rem); }
+.caseflow-tira figure { flex: var(--forma) 1 0; }
+.caseflow-tira:focus-visible { outline: 2px solid #135f64; outline-offset: 6px; }
 
 @media (max-width: 900px) {
-    .caseflow { height: 230vh; }
+    .caseflow-recorrido { height: 230vh; }
     .caseflow-escenario { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0.6rem; padding: 4.5rem 1.4rem 1.2rem; }
     .caseflow-oficina { order: -1; margin: 0 -1.4rem; }
     .caseflow-titulo { font-size: clamp(2.6rem, 12vw, 3.8rem); }
@@ -9522,11 +9531,14 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .caseflow-pasos li::before { width: 1.2rem; height: 1.2rem; border-radius: 0.35rem; }
     .caseflow-nota { display: none; }
     .caseflow-links { margin-top: 0.6rem; }
+    .caseflow-capturas { padding-inline: 1.4rem; }
+    .caseflow-tira { overflow-x: auto; margin-inline: -1.4rem; padding: 0 1.4rem 0.8rem; scroll-snap-type: x proximity; scroll-padding-inline: 1.4rem; }
+    .caseflow-tira figure { flex: none; width: calc(21rem * var(--forma)); min-width: 11.5rem; scroll-snap-align: start; }
 }
 @media (max-width: 900px) and (max-height: 700px) { .caseflow-oficina { margin-inline: 12%; } }
-.caseflow[data-fija] { height: auto; }
+.caseflow[data-fija] .caseflow-recorrido { height: auto; }
 .caseflow[data-fija] .caseflow-escenario { position: static; height: auto; padding-block: 4rem; }
 @media (scripting: none), (prefers-reduced-motion: reduce) {
-    .caseflow { height: auto; }
+    .caseflow-recorrido { height: auto; }
     .caseflow-escenario { position: static; height: auto; padding-block: 4rem; }
 }

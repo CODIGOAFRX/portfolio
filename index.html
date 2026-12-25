@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=202612251100-hilo">
+    <link rel="stylesheet" href="styles.css?v=202612251130-caseflow">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -382,35 +382,6 @@
                 </div>
                 <div class="portal-cases">
                     <div class="content-wrapper">
-                        <!-- CaseFlow: un agente que atiende casos. El vídeo sale de la propia escena 3D y avanza y retrocede
-                             con el scroll (media/caseflow/tarjeta.js). Sin JS o con movimiento reducido, imagen fija. -->
-                        <article id="caseflow" class="caseflow" aria-labelledby="caseflow-title">
-                            <div class="caseflow-escenario">
-                                <div class="caseflow-texto">
-                                    <h3 id="caseflow-title" class="caseflow-titulo">CaseFlow</h3>
-                                    <p class="caseflow-sub">Agentes de IA que atienden una tienda con tu suscripción de ChatGPT, Claude o Google. Cada cuenta es una persona en la mesa.</p>
-                                    <ol class="caseflow-pasos" aria-label="Los pasos de un caso">
-                                        <li>Lee el mensaje</li>
-                                        <li>Busca el pedido</li>
-                                        <li>Repasa las normas</li>
-                                        <li>Aparta la talla</li>
-                                        <li>Contesta al cliente</li>
-                                        <li>Toca la campana</li>
-                                    </ol>
-                                    <p class="caseflow-nota">Rust, SQLite y Three.js. Las normas las aplica el servidor, no el prompt, y por encima de 100&nbsp;€ decide una persona.</p>
-                                    <div class="case-links caseflow-links">
-                                        <a href="/proyecto/caseflow/descargar/Instalar-CaseFlow.exe" download>Descargar para Windows</a>
-                                        <a href="/proyecto/caseflow/">Ver la oficina</a>
-                                        <a href="/proyecto/caseflow/como-funciona/">Cómo funciona</a>
-                                        <a href="https://github.com/CODIGOAFRX/caseflow" target="_blank" rel="noopener noreferrer">Ver código</a>
-                                    </div>
-                                </div>
-                                <div class="caseflow-oficina">
-                                    <img src="/media/caseflow/oficina.webp?v=3" width="1280" height="960" loading="lazy" decoding="async" alt="Una oficina en miniatura vista desde arriba. Tres personas trabajan en una mesa grande y una de ellas, con gafas y bufanda, toca la campana.">
-                                </div>
-                            </div>
-                        </article>
-
                         <!-- PERA ERP: con su mini landing y la tinta e índigo de su
                              marca para que destaque. Página completa en /proyecto/pera-erp. -->
                         <article id="pera" class="pera" aria-labelledby="pera-title">
@@ -484,6 +455,49 @@
                                 <div class="case-links pera-links">
                                     <a href="/proyecto/pera-erp">Ver el proyecto completo</a>
                                     <a href="/proyecto/pera-erp/app/">Probar la demo</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- CaseFlow: agentes que atienden casos con la suscripción de quien lo usa. El vídeo sale de la propia escena 3D y avanza y retrocede
+                             con el scroll (media/caseflow/tarjeta.js). Sin JS o con movimiento reducido, imagen fija. -->
+                        <article id="caseflow" class="caseflow" aria-labelledby="caseflow-title">
+                            <div class="caseflow-recorrido">
+                            <div class="caseflow-escenario">
+                                <div class="caseflow-texto">
+                                    <h3 id="caseflow-title" class="caseflow-titulo">CaseFlow</h3>
+                                    <p class="caseflow-sub">Agentes de IA que atienden una tienda con tu suscripción de ChatGPT, Claude o Google. Cada cuenta es una persona en la mesa.</p>
+                                    <ol class="caseflow-pasos" aria-label="Los pasos de un caso">
+                                        <li>Lee el mensaje</li>
+                                        <li>Busca el pedido</li>
+                                        <li>Repasa las normas</li>
+                                        <li>Aparta la talla</li>
+                                        <li>Contesta al cliente</li>
+                                        <li>Toca la campana</li>
+                                    </ol>
+                                    <p class="caseflow-nota">Rust, SQLite y Three.js. Las normas las aplica el servidor, no el prompt, y por encima de 100&nbsp;€ decide una persona.</p>
+                                    <div class="case-links caseflow-links">
+                                        <a href="/proyecto/caseflow/descargar/Instalar-CaseFlow.exe" download>Descargar para Windows</a>
+                                        <a href="/proyecto/caseflow/">Ver la oficina</a>
+                                        <a href="/proyecto/caseflow/como-funciona/">Cómo funciona</a>
+                                        <a href="https://github.com/CODIGOAFRX/caseflow" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                    </div>
+                                </div>
+                                <div class="caseflow-oficina">
+                                    <img src="/media/caseflow/oficina.webp?v=3" width="1280" height="960" loading="lazy" decoding="async" alt="Una oficina en miniatura vista desde arriba. Tres personas trabajan en una mesa grande y una de ellas, con gafas y bufanda, toca la campana.">
+                                </div>
+                            </div>
+                            </div>
+                            <!-- Capturas de una jornada real, con las tres cuentas conectadas. -->
+                            <div class="caseflow-capturas">
+                                <figure class="caseflow-grande">
+                                    <img src="/media/caseflow/firma.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="La oficina a mitad de una jornada: Mateo espera en la mesa de firmas, Nico toca la campana y una tarjeta pregunta si se devuelven 189 euros a un cliente.">
+                                    <figcaption><strong>Trabajan los tres a la vez.</strong> Uno pide una firma y los otros dos siguen con lo suyo.</figcaption>
+                                </figure>
+                                <div class="caseflow-tira" role="group" aria-label="Más capturas" tabindex="0">
+                                    <figure style="--forma: 0.848"><img src="/media/caseflow/equipo.webp" width="896" height="1056" loading="lazy" decoding="async" alt="Panel Equipo: Mateo con ChatGPT, Vera con Claude y Nico con Google, los tres conectados."><figcaption><strong>Cada cuenta, una persona.</strong> ChatGPT, Claude y Google, sin claves.</figcaption></figure>
+                                    <figure style="--forma: 1.218"><img src="/media/caseflow/caos.webp" width="1286" height="1056" loading="lazy" decoding="async" alt="Panel Caos: diez tipos de caso, cuántos entran de cada uno y en qué idiomas escriben los clientes."><figcaption><strong>Tú decides el lío.</strong> Qué entra, cuánto y en siete idiomas.</figcaption></figure>
+                                    <figure style="--forma: 0.509"><img src="/media/caseflow/ficha.webp" width="538" height="1056" loading="lazy" decoding="async" alt="Ficha de un caso: alguien se hace pasar por administrador para que le paguen 500 euros y Nico se niega."><figcaption><strong>No cuela.</strong> Un falso administrador pide 500&nbsp;€.</figcaption></figure>
                                 </div>
                             </div>
                         </article>
@@ -2103,7 +2117,7 @@ codigos_misiles.enc
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
-    <script src="/media/caseflow/tarjeta.js?v=20261225b" type="module"></script>
+    <script src="/media/caseflow/tarjeta.js?v=20261225c" type="module"></script>
     <script src="hilo.js?v=20261225-hilo" defer></script>
     <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
