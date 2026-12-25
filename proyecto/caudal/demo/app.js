@@ -1,5 +1,5 @@
-import { fuente } from './fuente.js?v=202612251031';
-import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612251031';
+import { fuente } from './fuente.js?v=202612251052';
+import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612251052';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
