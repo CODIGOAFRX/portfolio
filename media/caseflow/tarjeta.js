@@ -1,4 +1,4 @@
-// Tarjeta de CaseFlow: Payico resuelve un caso al ritmo del scroll, hacia delante y hacia atrás.
+// Tarjeta de CaseFlow: Mateo resuelve un caso al ritmo del scroll, hacia delante y hacia atrás.
 const card = document.getElementById('caseflow');
 const steps = [...card.querySelectorAll('.caseflow-pasos li')];
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
