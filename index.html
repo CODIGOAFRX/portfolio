@@ -28,7 +28,7 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=202612242000-caseflow">
+    <link rel="stylesheet" href="styles.css?v=202612251100-hilo">
     <script src="intro-boot.js?v=20261020-corte"></script>
 </head>
 
@@ -170,26 +170,120 @@
             </div>
         </section>
 
-        <!-- Transición: la red de AFR-MIND se ordena en el tiempo y acaba en la línea de la trayectoria
-             (net.js, con el scroll). Sin JS no se muestra. -->
-        <section id="red" class="net"
-            aria-label="Transición: las tecnologías de mi CV pasan de la red de AFR-MIND a una línea del tiempo, de la formación a lo que hoy está en producción">
-            <div class="net-stage">
-                <canvas class="net-canvas" aria-hidden="true"></canvas>
-                <!-- Lámina de dominio público: las neuronas que dibujó Cajal, junto a la red que aprende -->
-                <figure class="net-plate lamina-dark">
-                    <img src="/media/laminas/cajal-1894.webp" width="1400" height="1222" loading="lazy" decoding="async"
-                        alt="Dibujo de neuronas de Santiago Ramón y Cajal: células con sus ramificaciones conectadas en capas">
-                    <figcaption><span class="lamina-num">Lámina II</span>Santiago Ramón y Cajal, neuronas del asta de
-                        Ammon, 1894. Las redes neuronales nacieron de mirar estas conexiones.</figcaption>
-                </figure>
-                <!-- Al ordenarse en el tiempo: la trayectoria de un globo, medida hora a hora -->
-                <figure class="net-plate net-plate-globo">
-                    <img src="/media/laminas/globo-1871.webp" width="1400" height="900" loading="lazy" decoding="async"
-                        alt="Gráfico antiguo con la trayectoria de un globo: una línea que sube por encima de las nubes y vuelve a bajar">
-                    <figcaption><span class="lamina-num">Lámina III</span>La trayectoria de un ascenso en globo, hora a
-                        hora. James Glaisher, <cite>Travels in the Air</cite>, 1871.</figcaption>
-                </figure>
+        <!-- Lo que sé, conectado: el hilo (hilo.js, con el scroll). Dos hojas con el mismo muro de
+             palabras: la negra recorre proyectos y la blanca se puede usar. Sin JS o con movimiento
+             reducido sólo queda la blanca. Las palabras se editan aquí; qué usa cada proyecto, en hilo.js. -->
+        <section id="red" class="hilo" aria-labelledby="hilo-titulo">
+            <div class="hilo-escena">
+                <div class="hilo-hoja hilo-dia">
+                    <div class="hilo-lado">
+                        <h2 id="hilo-titulo" class="hilo-titulo">Lo que sé, conectado.</h2>
+                        <p class="hilo-texto">Las tecnologías que uso en mis proyectos y en mi trabajo.</p>
+                        <div class="hilo-ficha" aria-live="polite"></div>
+                    </div>
+                    <ul class="hilo-muro">
+                        <li>Java</li>
+                        <li>Spring Boot</li>
+                        <li>Spring Security</li>
+                        <li>APIs REST</li>
+                        <li>Arquitectura hexagonal</li>
+                        <li>Microservicios</li>
+                        <li>PHP</li>
+                        <li>Python</li>
+                        <li>Rust</li>
+                        <li>C#</li>
+                        <li>Node.js</li>
+                        <li>PostgreSQL</li>
+                        <li>MariaDB</li>
+                        <li>SQLite</li>
+                        <li>D1</li>
+                        <li>R2</li>
+                        <li>JUnit</li>
+                        <li>Testcontainers</li>
+                        <li>PHPUnit</li>
+                        <li>Vitest</li>
+                        <li>Playwright</li>
+                        <li>Selenium</li>
+                        <li>Navegaciones sintéticas</li>
+                        <li>Splunk</li>
+                        <li>IBM ITM</li>
+                        <li>Docker</li>
+                        <li>GitHub Actions</li>
+                        <li>Cloudflare Workers</li>
+                        <li>Durable Objects</li>
+                        <li>WebSocket</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>JavaScript</li>
+                        <li>Tailwind</li>
+                        <li>Three.js</li>
+                        <li>WebGL</li>
+                        <li>WebAssembly</li>
+                        <li>Web Workers</li>
+                        <li>Web Audio</li>
+                        <li>Blender</li>
+                        <li>Electron</li>
+                        <li>Tauri</li>
+                        <li>WebView2</li>
+                        <li>API de Windows</li>
+                        <li>IA agéntica</li>
+                        <li>MCP</li>
+                        <li>Claude Code</li>
+                        <li>Codex</li>
+                        <li>Subagentes</li>
+                        <li>Docencia de IA</li>
+                        <li>Machine Learning</li>
+                        <li>Redes neuronales</li>
+                        <li>TensorFlow</li>
+                        <li>Scikit-learn</li>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                        <li>Monte Carlo</li>
+                    </ul>
+                </div>
+                <div class="hilo-hoja hilo-noche">
+                    <div class="hilo-lado">
+                        <p class="hilo-titulo" aria-hidden="true">Lo que sé, conectado.</p>
+                        <p class="hilo-texto">Cada proyecto une varias de estas tecnologías. El hilo las recorre.</p>
+                        <ol class="hilo-paradas">
+                        <li class="hilo-parada" data-proyecto="Kyndryl">
+                            <p class="hilo-nombre"><span>Kyndryl</span></p>
+                            <p>Monitorización para El Corte Inglés, con recorridos que vigilan sus webs.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="Leads">
+                            <p class="hilo-nombre"><span>Leads</span></p>
+                            <p>El CRM con el que vende el equipo comercial de Estación Diseño.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="PayAF">
+                            <p class="hilo-nombre"><span>PayAF</span></p>
+                            <p>Un enrutador de pagos que cambia de pasarela cuando una se cae.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="LibretAF">
+                            <p class="hilo-nombre"><span>LibretAF</span></p>
+                            <p>Tareas y notas al momento en cada dispositivo, también para agentes de IA.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="AF Studio">
+                            <p class="hilo-nombre"><span>AF Studio</span></p>
+                            <p>Un estudio de grabación y mezcla para Windows.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="LODO">
+                            <p class="hilo-nombre"><span>LODO</span></p>
+                            <p>Carreras en 3D sobre barro, en el navegador.</p>
+                        </li>
+                        <li class="hilo-parada" data-proyecto="CaseFlow">
+                            <p class="hilo-nombre"><span>CaseFlow</span></p>
+                            <p>Una oficina 3D donde agentes de IA atienden casos de verdad.</p>
+                        </li>
+                        </ol>
+                        <!-- Lámina de dominio público: las neuronas que dibujó Cajal -->
+                        <figure class="hilo-cajal lamina-dark">
+                            <img src="/media/laminas/cajal-1894.webp" width="1400" height="1222" loading="lazy" decoding="async"
+                                alt="Dibujo de neuronas de Santiago Ramón y Cajal: células con sus ramificaciones conectadas en capas">
+                            <figcaption><span class="lamina-num">Lámina II</span>Santiago Ramón y Cajal, neuronas del asta
+                                de Ammon, 1894.</figcaption>
+                        </figure>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1885,7 +1979,7 @@ codigos_misiles.enc
                     <figure class="lamina lamina-oscura lamina-kempelen">
                         <img src="/media/laminas/kempelen-1791.webp" width="1300" height="840" loading="lazy" decoding="async"
                             alt="Grabado de las piezas de la máquina parlante de Kempelen: una caja con orificios, un fuelle y su soporte">
-                        <figcaption><span class="lamina-num">Lámina IV</span>Piezas de la máquina parlante de Wolfgang von
+                        <figcaption><span class="lamina-num">Lámina III</span>Piezas de la máquina parlante de Wolfgang von
                             Kempelen, 1791: un fuelle y una caja que imitaban los pulmones y la boca. Una máquina que
                             hablaba dos siglos antes que los asistentes de voz.</figcaption>
                     </figure>
@@ -1953,7 +2047,7 @@ codigos_misiles.enc
                     <figure class="lamina lamina-rueda">
                         <img src="/media/laminas/rueda-1883.webp" width="801" height="1000" loading="lazy" decoding="async"
                             alt="Grabado de un hombre sentado ante una gran rueda de lectura con libros abiertos en sus estantes">
-                        <figcaption><span class="lamina-num">Lámina V</span>Rueda de lectura para tener varios libros
+                        <figcaption><span class="lamina-num">Lámina IV</span>Rueda de lectura para tener varios libros
                             abiertos a mano, según el diseño de Agostino Ramelli de 1588. Gaston Tissandier,
                             <cite>Scientific Amusements</cite>, 1883.</figcaption>
                     </figure>
@@ -1985,7 +2079,7 @@ codigos_misiles.enc
                 <figure class="lamina lamina-palomas">
                     <img src="/media/laminas/palomas-1884.webp" width="1300" height="848" loading="lazy" decoding="async"
                         alt="Grabado de un salón donde una linterna mágica proyecta en la pared un mensaje microscópico mientras varios hombres lo copian">
-                    <figcaption><span class="lamina-num">Lámina VI</span>Despachos microscópicos llegados a París por
+                    <figcaption><span class="lamina-num">Lámina V</span>Despachos microscópicos llegados a París por
                         paloma mensajera, ampliados con una linterna mágica para copiarlos a mano. <cite>Chemistry,
                         Developed by Facts and Principles</cite>, 1884. Escribirme es más sencillo.</figcaption>
                 </figure>
@@ -1999,7 +2093,6 @@ codigos_misiles.enc
             <a href="https://pdimagearchive.org/" target="_blank" rel="noopener noreferrer">Public Domain Image Archive</a>:
             <a href="https://pdimagearchive.org/images/26152c15-8b32-4edb-980e-ffae030cceae/" target="_blank" rel="noopener noreferrer">Leupold, 1727</a>,
             <a href="https://pdimagearchive.org/images/894978be-b5e9-4bff-8b27-b593071929f4/" target="_blank" rel="noopener noreferrer">Ramón y Cajal, 1894</a>,
-            <a href="https://pdimagearchive.org/images/5fe11b04-5ac1-4efd-807c-3bbb43035c6d/" target="_blank" rel="noopener noreferrer">Glaisher, 1871</a>,
             <a href="https://pdimagearchive.org/images/fa8444ae-796d-4d26-9f86-9718a49b8b09/" target="_blank" rel="noopener noreferrer">Kempelen, 1791</a>,
             <a href="https://pdimagearchive.org/images/81921d12-96b9-4b2c-b1d4-e7b6242b9f3a/" target="_blank" rel="noopener noreferrer">Tissandier, 1883</a> y
             <a href="https://pdimagearchive.org/images/22f79abf-41bf-448e-b8df-30fb02ccba5a/" target="_blank" rel="noopener noreferrer">palomas mensajeras, 1884</a>.</p>
@@ -2010,7 +2103,7 @@ codigos_misiles.enc
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
     <script src="/media/caseflow/tarjeta.js?v=20261225" type="module"></script>
-    <script src="net.js?v=20261222-cv" defer></script>
+    <script src="hilo.js?v=20261225-hilo" defer></script>
     <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
     <script src="intro.js?v=20261020-corte" defer></script>

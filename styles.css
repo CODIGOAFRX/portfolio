@@ -2058,94 +2058,342 @@ button:focus-visible {
     }
 }
 
-/* ---------- Red → línea del tiempo: transición con scroll entre AFR-MIND y la trayectoria ----------
-   net.js la dibuja en un lienzo: la red de AFR-MIND sobre su negro se ordena en el tiempo y
-   acaba en el #fafafa de la trayectoria. Sin JS la sección no se muestra; con movimiento
-   reducido se queda quieta en la línea del tiempo, sin fijarse. */
-.net {
+/* ---------- Lo que sé, conectado: el hilo (hilo.js), entre AFR-MIND y la trayectoria ----------
+   Dos hojas a pantalla completa con el mismo muro de palabras en el mismo sitio. La negra va encima
+   y recorre proyectos con el scroll; al recogerse deja ver la blanca, que se puede usar. Sin JS o
+   con movimiento reducido (.is-still) sólo existe la blanca, sin fijarse. */
+.hilo {
+    --hilo-rojo: #e5322d;
+    display: block;
     position: relative;
     z-index: 3;
-    display: none;
     min-height: 0;
     padding: 0;
-    height: 330vh;
-    height: 330lvh;
     background: #fafafa;
 }
 
-.net.is-on {
-    display: block;
+.hilo.is-on:not(.is-still) {
+    height: 420vh;
+    height: 420lvh;
 }
 
-.net.is-still {
-    height: auto;
+.hilo-escena {
+    position: relative;
+    overflow: hidden;
 }
 
-/* Los escenarios a pantalla completa miden 100lvh: en iOS las barras del navegador se
-   esconden al hacer scroll y con 100svh quedaba una franja sin cubrir abajo */
-.net-stage {
+/* 100lvh: en iOS las barras del navegador se esconden al hacer scroll */
+.hilo.is-on:not(.is-still) .hilo-escena {
     position: sticky;
     top: 0;
     height: 100vh;
     height: 100lvh;
-    overflow: hidden;
-    background: #0a0a0a;
 }
 
-.net.is-light .net-stage {
-    background: #fafafa;
+.hilo-hoja {
+    display: grid;
+    grid-template-columns: minmax(0, 27vw) minmax(0, 1fr);
+    column-gap: clamp(4rem, 6vw, 7rem);
+    align-items: start;
+    padding: clamp(6.5rem, 15vh, 9rem) var(--padding-x) 3.5rem;
 }
 
-.net.is-still .net-stage {
-    position: relative;
-}
-
-.net-canvas {
+.hilo.is-on:not(.is-still) .hilo-hoja {
     position: absolute;
     inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
 }
 
-.net-caption {
-    position: absolute;
-    top: clamp(6.5rem, 15vh, 9rem);
-    left: var(--padding-x);
-    max-width: min(34rem, 88vw);
+.hilo-dia {
+    background: #fafafa;
+    color: var(--text-primary);
+}
+
+.hilo-noche {
+    background: #0a0a0a;
     color: #f1f1ef;
-    opacity: 0;
-    pointer-events: none;
 }
 
-.net-caption-title {
+.hilo:not(.is-on) .hilo-noche,
+.hilo.is-still .hilo-noche {
+    display: none;
+}
+
+.hilo-titulo {
     font-family: var(--font-heading);
     font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.03em;
     text-wrap: balance;
 }
 
-.net-caption-text {
-    max-width: 30rem;
+.hilo-texto {
+    max-width: 24rem;
     margin-top: 1rem;
-    font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+    font-size: 1rem;
     line-height: 1.5;
-    opacity: 0.68;
-    text-wrap: pretty;
+    color: var(--text-secondary);
 }
 
-.net-caption:last-of-type {
+.hilo-noche .hilo-texto,
+.hilo-noche .hilo-parada {
+    color: #b4b4b0;
+}
+
+/* El muro: todas las palabras al mismo tamaño; el aire entre filas es por donde pasa el hilo */
+.hilo-muro {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.66em;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-heading);
+    font-size: var(--hilo-fs, clamp(1.1rem, 2.1vw, 2rem));
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    list-style: none;
+}
+
+.hilo-palabra {
+    position: relative;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease;
+}
+
+.hilo-palabra input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* La zona que se pulsa llega hasta la mitad del aire que la rodea */
+.hilo-palabra::after {
+    content: '';
+    position: absolute;
+    inset: -0.25em -0.33em;
+}
+
+.hilo.is-on .hilo-dia .hilo-palabra {
+    color: #707070;
+}
+
+.hilo.is-on .hilo-dia .hilo-palabra.es-afin,
+.hilo.is-on .hilo-dia .hilo-palabra.es-elegida {
     color: var(--text-primary);
 }
 
-.net.is-still .net-caption:last-of-type {
-    opacity: 1 !important;
-    transform: none !important;
+.hilo-palabra:has(:focus-visible) {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
 }
 
-.net.is-still .net-caption:first-of-type {
-    display: none;
+.hilo-noche .hilo-muro.en-gira .hilo-palabra {
+    color: #7b7b78;
+}
+
+.hilo-noche .hilo-muro.en-gira .hilo-palabra.es-encendida {
+    color: #f1f1ef;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hilo.is-on .hilo-dia .hilo-palabra:hover {
+        color: var(--text-primary);
+    }
+}
+
+.hilo-trazo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.hilo-trazo path {
+    fill: none;
+    stroke: var(--hilo-rojo);
+    stroke-width: 1.5;
+}
+
+.hilo-trazo path.es-nueva {
+    stroke-dasharray: 1 2;
+    animation: hilo-tirar 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes hilo-tirar {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Ficha: el proyecto que recorre el hilo o la tecnología elegida */
+.hilo-ficha,
+.hilo-paradas {
+    margin: clamp(2rem, 5vh, 3.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hilo-paradas {
+    display: grid;
+}
+
+.hilo-parada {
+    grid-area: 1 / 1;
+    max-width: 21rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    visibility: hidden;
+}
+
+.hilo-parada.es-activa {
+    visibility: visible;
+}
+
+.hilo-nombre {
+    width: fit-content;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 2.3vw, 2.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.hilo-noche .hilo-nombre {
+    color: #f1f1ef;
+}
+
+.hilo-donde {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hilo-donde a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-color: #c4c4c0;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.16s ease;
+}
+
+.hilo-donde a:hover,
+.hilo-donde a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.hilo-cajal {
+    position: absolute;
+    left: var(--padding-x);
+    bottom: 3.5rem;
+    width: clamp(200px, 19vw, 290px);
+    margin: 0;
+}
+
+.hilo-cajal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.8;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 62%, transparent 100%);
+}
+
+.hilo-cajal figcaption {
+    margin-top: 0.6rem;
+    color: #a3a39f;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.hilo-cajal .lamina-num {
+    color: #8a8a86;
+}
+
+/* Pantallas bajas: la lista más larga (doce proyectos) tiene que caber */
+@media (min-width: 901px) and (max-height: 819px) {
+    .hilo-hoja {
+        padding-top: 6rem;
+    }
+
+    .hilo-ficha,
+    .hilo-paradas {
+        margin-top: 1.5rem;
+    }
+
+    .hilo-donde a {
+        padding: 0.05rem 0;
+        font-size: 0.95rem;
+    }
+}
+
+/* Cajal necesita sitio debajo de la ficha */
+@media (max-width: 1100px), (max-height: 819px) {
+    .hilo-cajal {
+        display: none;
+    }
+}
+
+/* Apilado: título, ficha de altura fija (para que los dos muros coincidan) y muro */
+@media (max-width: 900px) {
+    .hilo-hoja {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        row-gap: 1.1rem;
+        padding-top: 5.6rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .hilo-texto {
+        max-width: none;
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    /* 24 px de alto por palabra en un móvil normal: se aciertan con el dedo */
+    .hilo-muro {
+        row-gap: 0.6em;
+    }
+
+    .hilo-ficha,
+    .hilo-paradas {
+        height: 7.6rem;
+        margin-top: 0.9rem;
+    }
+
+    .hilo-parada {
+        max-width: none;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .hilo-nombre {
+        margin-bottom: 0.2rem;
+        font-size: 1.5rem;
+    }
+
+    .hilo-donde {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.85rem;
+    }
+
+    .hilo-donde a {
+        padding: 0.1rem 0;
+        font-size: 0.95rem;
+    }
 }
 
 /* ---------- Trayectoria: Formación entra por la izquierda y Experiencia por la derecha ----------
@@ -5859,54 +6107,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     }
 }
 
-/* Transición red → línea del tiempo: Cajal acompaña a la red mientras el fondo es negro */
-.net-plate {
-    position: absolute;
-    left: var(--padding-x);
-    bottom: clamp(2.5rem, 8vh, 5rem);
-    width: clamp(240px, 24vw, 370px);
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.net-plate img {
-    display: block;
-    width: 100%;
-    height: auto;
-    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 62%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 62%, transparent 100%);
-}
-
-.net-plate figcaption {
-    margin-top: 0.6rem;
-    color: rgba(241, 241, 239, 0.62);
-    font-size: 0.8rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-}
-
-.net-plate .lamina-num {
-    display: block;
-    margin-bottom: 0.3rem;
-    color: rgba(241, 241, 239, 0.42);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.net.is-still .net-plate,
-.net:not(.is-on) .net-plate {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .net-plate {
-        display: none;
-    }
-}
-
 .footer {
     gap: 1rem 2rem;
     flex-wrap: wrap;
@@ -5928,30 +6128,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     .footer-credits {
         text-align: left;
     }
-}
-
-/* Transición, segundo tramo: la gráfica del globo arriba a la derecha, sobre el blanco */
-.net-plate-globo {
-    /* Encima de las columnas cortas (Kyndryl, Estación Diseño), donde la línea del tiempo deja aire */
-    left: 50%;
-    right: auto;
-    top: clamp(6.5rem, 15vh, 9rem);
-    bottom: auto;
-    width: clamp(200px, 18vw, 270px);
-}
-
-.net-plate-globo img {
-    -webkit-mask-image: none;
-    mask-image: none;
-    mix-blend-mode: multiply;
-}
-
-.net-plate-globo figcaption {
-    color: var(--text-secondary);
-}
-
-.net-plate-globo .lamina-num {
-    color: var(--text-tertiary);
 }
 
 /* Otros proyectos (fondo oscuro): grabado invertido, trazo claro sobre el negro */

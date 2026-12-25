@@ -73,7 +73,7 @@ nunca animaciones que se disparan solas.
 
 - `paper` / `paper-soft`: fondo general y de la trayectoria.
 - `ink`, `ink-secondary`, `ink-tertiary`: texto principal, secundario y metadatos.
-- `night` / `night-ink`: bloque de AFR-MIND y arranque de la transición red → línea del tiempo.
+- `night` / `night-ink`: bloque de AFR-MIND y hoja negra de «Lo que sé, conectado».
 - `accent` (#e5322d): sólo para un elemento por escena. Nunca en fondos grandes ni en texto largo.
 
 ## Typography
@@ -106,7 +106,7 @@ Esquinas rectas. El único círculo es el punto (estado, etapas, nodos).
 ## Do's and Don'ts
 
 - Sí: escenas atadas al scroll, reversibles, con alternativa para movimiento reducido y sin JS.
-- Sí: datos y código reales en las escenas (AFORO en la intro, notas del CV en la red).
+- Sí: datos y código reales en las escenas (AFORO en la intro, qué usa cada proyecto en el hilo).
 - No: animaciones que se reproducen solas al pasar un punto, gradientes de texto, glassmorphism decorativo,
   tarjetas iguales de icono + título + texto, emojis como iconos.
 - No: más de un rojo por escena.

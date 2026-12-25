@@ -45,13 +45,13 @@ test('the globe supports scroll growth, dark contrast and continuous autonomous 
     assert.match(script, /globeShell\.dataset\.phase = phase/);
 });
 
-test('the intro and the network transition follow the scroll position and never play on their own', () => {
-    for (const file of ['intro.js', 'net.js']) {
+test('the intro and the thread scene follow the scroll position and never play on their own', () => {
+    for (const file of ['intro.js', 'hilo.js']) {
         const source = read(file);
         assert.doesNotMatch(source, /setTimeout|setInterval|\.animate\(/, `${file} must not start timed animations`);
         assert.match(source, /getBoundingClientRect\(\)/, `${file} must read the scroll position`);
     }
-    assert.match(index, /<section id="red" class="net"/);
+    assert.match(index, /<section id="red" class="hilo"/);
     assert.doesNotMatch(index, /galaxy/);
-    assert.match(index, /<script src="net\.js\?v=[^"]+" defer><\/script>/);
+    assert.match(index, /<script src="hilo\.js\?v=[^"]+" defer><\/script>/);
 });

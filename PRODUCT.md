@@ -36,8 +36,8 @@ de oficio: transiciones atadas al scroll y escenas hechas a mano, sin plantillas
 ## Capabilities and Constraints
 
 - HTML, CSS y JavaScript sin frameworks ni dependencias en la portada; CSP estricta (`script-src 'self'`).
-- Animaciones con scroll en la portada: intro «Corte transversal» (`intro.js`), red → línea del tiempo
-  (`net.js`), trayectoria, portal de proyectos y órbitas del stack (`scenes.js`), globo de fondo (`script.js`).
+- Animaciones con scroll en la portada: intro «Corte transversal» (`intro.js`), el hilo de «Lo que sé, conectado»
+  (`hilo.js`), trayectoria, portal de proyectos y órbitas del stack (`scenes.js`), globo de fondo (`script.js`).
 - Todo debe funcionar sin JavaScript y con `prefers-reduced-motion` (página normal, sin fijados).
 - Idioma: español de España.
 
