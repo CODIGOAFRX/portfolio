@@ -21,11 +21,11 @@ function progress() {
 async function start() {
     const place = card.querySelector('.caseflow-oficina');
     const video = document.createElement('video');
-    Object.assign(video, { muted: true, playsInline: true, preload: 'auto', width: 1280, height: 960, poster: '/media/caseflow/oficina.webp?v=3' });
+    Object.assign(video, { muted: true, playsInline: true, preload: 'auto', width: 1280, height: 960, poster: '/media/caseflow/oficina.webp?v=4' });
     video.setAttribute('aria-label', place.querySelector('img').alt);
     video.disablePictureInPicture = true;
     // Entero en memoria: así se puede saltar a cualquier fotograma sin pedir trozos al servidor.
-    const reply = await fetch('/media/caseflow/recorrido.mp4?v=3');
+    const reply = await fetch('/media/caseflow/recorrido.mp4?v=4');
     if (!reply.ok) throw new Error(String(reply.status));
     video.src = URL.createObjectURL(await reply.blob());
     await new Promise((ready, fail) => { video.onloadeddata = ready; video.onerror = fail; });

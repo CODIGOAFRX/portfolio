@@ -9472,7 +9472,7 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 }
 /* Publicador: fin */
 
-/* ---------- CaseFlow: la luz de invierno de la oficina, con su Hanken Grotesk ---------- */
+/* ---------- CaseFlow: la oficina encendida en mitad del negro, con su Hanken Grotesk ---------- */
 @font-face {
     font-family: 'Hanken Grotesk CaseFlow';
     src: url('media/caseflow/hanken-grotesk.woff2') format('woff2');
@@ -9482,10 +9482,11 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 }
 
 .caseflow {
-    --cf-fondo: #d3e4ea;
-    --cf-tinta: #1d2a31;
-    --cf-tenue: #3b5662;
+    --cf-fondo: #000;
+    --cf-tinta: #eef3f5;
+    --cf-tenue: #a3b3ba;
     --cf-verde: #1a8a50;
+    --cf-azulado: #63c9cc;
     margin-bottom: clamp(5rem, 12vh, 9rem);
     background: var(--cf-fondo);
     color: var(--cf-tinta);
@@ -9493,32 +9494,32 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     scroll-margin-top: 0;
 }
 .caseflow-recorrido { height: 260vh; }
-.caseflow ::selection { background: var(--cf-tinta); color: #fff; }
+.caseflow ::selection { background: var(--cf-azulado); color: #000; }
 .caseflow-escenario { position: sticky; top: 0; display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(1rem, 2vw, 2.5rem); height: 100vh; height: 100svh; padding: 4.5rem 0 1.5rem clamp(1.6rem, 4vw, 4.5rem); overflow: hidden; }
 .caseflow-titulo { font-family: inherit; font-size: clamp(3.2rem, 6vw, 6.4rem); font-weight: 750; line-height: 0.95; letter-spacing: -0.045em; }
 .caseflow-sub { max-width: 34ch; margin-top: 1.2rem; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.45; }
 .caseflow-pasos { display: grid; gap: 0.15rem; margin: 1.8rem 0; padding: 0; list-style: none; }
 .caseflow-pasos li { display: flex; align-items: center; gap: 0.8rem; min-height: 2.1rem; font-size: 1.05rem; font-weight: 600; color: var(--cf-tenue); transition: color 0.25s ease; }
-.caseflow-pasos li::before { content: ''; flex: none; width: 1.45rem; height: 1.45rem; border-radius: 0.42rem; background: #b9d0d9; transition: background-color 0.25s ease; }
+.caseflow-pasos li::before { content: ''; flex: none; width: 1.45rem; height: 1.45rem; border-radius: 0.42rem; background: #2a3135; transition: background-color 0.25s ease; }
 .caseflow-pasos [data-hecho]::before { background: var(--cf-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 8.600 6.500 11.700 12.600 4.900'/%3E%3C/svg%3E") center / 78% no-repeat; }
 .caseflow-pasos [data-hecho], .caseflow-pasos [aria-current] { color: var(--cf-tinta); }
-.caseflow-pasos [aria-current]::before { background: #1f7a80; }
+.caseflow-pasos [aria-current]::before { background: var(--cf-azulado); }
 .caseflow-nota { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: var(--cf-tenue); }
 .caseflow-links { margin-top: 1.4rem; }
 .caseflow-links a { color: var(--cf-tinta); border-bottom-color: var(--cf-tinta); }
-.caseflow-links a:hover { color: #135f64; border-bottom-color: #135f64; }
-.caseflow-links a:focus-visible { outline: 2px solid #135f64; outline-offset: 4px; }
+.caseflow-links a:hover { color: var(--cf-azulado); border-bottom-color: var(--cf-azulado); }
+.caseflow-links a:focus-visible { outline: 2px solid var(--cf-azulado); outline-offset: 4px; }
 .caseflow-oficina { min-width: 0; }
 .caseflow-oficina :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
 /* Capturas: una grande y una tira que cuadra a la misma altura porque cada una crece según su forma. */
 .caseflow-capturas { display: grid; gap: clamp(2rem, 3.4vw, 3.4rem); padding: clamp(1rem, 3vw, 3rem) clamp(1.6rem, 4vw, 4.5rem) clamp(2.6rem, 5vw, 5rem); }
 .caseflow-capturas figure { min-width: 0; margin: 0; }
-.caseflow-capturas img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 50px -30px rgb(28 62 77 / 0.55); }
+.caseflow-capturas img { display: block; width: 100%; height: auto; border: 1px solid #262d31; border-radius: 14px; }
 .caseflow-capturas figcaption { max-width: 46ch; margin-top: 0.95rem; font-size: 1rem; line-height: 1.45; color: var(--cf-tenue); }
 .caseflow-capturas strong { font-weight: 700; color: var(--cf-tinta); }
 .caseflow-tira { display: flex; align-items: flex-start; gap: clamp(1rem, 1.8vw, 1.75rem); }
 .caseflow-tira figure { flex: var(--forma) 1 0; }
-.caseflow-tira:focus-visible { outline: 2px solid #135f64; outline-offset: 6px; }
+.caseflow-tira:focus-visible { outline: 2px solid var(--cf-azulado); outline-offset: 6px; }
 
 @media (max-width: 900px) {
     .caseflow-recorrido { height: 230vh; }
