@@ -1,4 +1,4 @@
-// Tarjeta de CaseFlow: Mateo resuelve un caso al ritmo del scroll, hacia delante y hacia atrás.
+// Tarjeta de CaseFlow: Sol resuelve un caso al ritmo del scroll, hacia delante y hacia atrás.
 const card = document.getElementById('caseflow');
 const track = card.querySelector('.caseflow-recorrido');
 const steps = [...card.querySelectorAll('.caseflow-pasos li')];
