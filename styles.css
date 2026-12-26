@@ -9517,6 +9517,9 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 .caseflow-capturas img { display: block; width: 100%; height: auto; border: 1px solid #262d31; border-radius: 14px; }
 .caseflow-capturas figcaption { max-width: 46ch; margin-top: 0.95rem; font-size: 1rem; line-height: 1.45; color: var(--cf-tenue); }
 .caseflow-capturas strong { font-weight: 700; color: var(--cf-tinta); }
+.caseflow-pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.75rem); }
+.caseflow-pareja a { display: block; border-radius: 14px; }
+.caseflow-pareja a:focus-visible { outline: 2px solid var(--cf-azulado); outline-offset: 4px; }
 .caseflow-tira { display: flex; align-items: flex-start; gap: clamp(1rem, 1.8vw, 1.75rem); }
 .caseflow-tira figure { flex: var(--forma) 1 0; }
 .caseflow-tira:focus-visible { outline: 2px solid var(--cf-azulado); outline-offset: 6px; }
@@ -9532,6 +9535,7 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
     .caseflow-pasos li::before { width: 1.2rem; height: 1.2rem; border-radius: 0.35rem; }
     .caseflow-nota { display: none; }
     .caseflow-links { margin-top: 0.6rem; }
+    .caseflow-pareja { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .caseflow-capturas { padding-inline: 1.4rem; }
     .caseflow-tira { overflow-x: auto; margin-inline: -1.4rem; padding: 0 1.4rem 0.8rem; scroll-snap-type: x proximity; scroll-padding-inline: 1.4rem; }
     .caseflow-tira figure { flex: none; width: calc(21rem * var(--forma)); min-width: 11.5rem; scroll-snap-align: start; }
