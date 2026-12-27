@@ -4,6 +4,7 @@
 // Cada marca se guarda primero en el dispositivo y luego se aplica sobre la versión más reciente
 // del servidor (leer, marcar, guardar), para no pisar lo que se esté editando en otro sitio.
 import { applyMarks, clock, markOf, minuteOf, pick, progress, span, tasksFor } from './ahora-logica.js';
+import { repintarFilas } from './transiciones.js';
 
 const ACCOUNT = document.body.dataset.account || '';
 const COPY_KEY = `horario:v1:${ACCOUNT}`;        // la copia local de app.js
@@ -173,13 +174,15 @@ function renderList(tasks, current, minute) {
         row.querySelector('.row-tag').textContent = late ? 'Sin hacer' : '';
         return row;
     });
-    for (const [id, row] of rows) if (!tasks.some(task => task.id === id)) row.remove();
-    alive.forEach((row, i) => { if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null); });
+    repintarFilas(list, () => {
+        for (const [id, row] of rows) if (!tasks.some(task => task.id === id)) row.remove();
+        alive.forEach((row, i) => { if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null); });
+    });
 }
 
 function createRow(id) {
     const row = document.createElement('li');
-    row.dataset.id = id;
+    row.dataset.id = row.dataset.fila = id;
     row.innerHTML = `<button type="button" class="row" role="checkbox">
         <span class="row-box" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></span>
         <span class="row-time"></span><span class="row-title"></span><span class="row-tag"></span>

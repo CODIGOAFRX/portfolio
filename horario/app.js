@@ -7,6 +7,7 @@
 // en ese modo lo fijo es solo un fondo gris que no se toca; pulsar o arrastrar encima crea
 // actividades de esa semana, que van en color por encima. En ese modo, doble clic (o doble toque)
 // sobre una actividad la da por hecha esa semana, y el registro resume lo hecho semana a semana.
+import { mirar } from './transiciones.js';
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
@@ -670,7 +671,7 @@ function renderDaybar(counts) {
                 <span class="daybar-dots"></span>
             </button>`).join('');
     }
-    [...bar.children].forEach((button, day) => {
+    [...bar.querySelectorAll('button')].forEach((button, day) => {
         button.setAttribute('aria-selected', String(day === state.day));
         button.tabIndex = day === state.day ? 0 : -1;
         button.querySelector('.daybar-dots').innerHTML = '<i></i>'.repeat(Math.min(counts[day], 3));
@@ -1230,7 +1231,7 @@ function closeLog() {
     setTimeout(() => {
         log.hidden = true;
         log.classList.remove('is-closing');
-    }, 180);
+    }, 250);
 }
 
 // ---------------------------------------------------------------- editor
@@ -1453,7 +1454,7 @@ function closeEditor() {
     if (reducedMotion.matches) finish();
     else {
         editor.classList.add('is-closing');
-        setTimeout(finish, mobile.matches ? 220 : 150);
+        setTimeout(finish, mobile.matches ? 250 : 150);
     }
 }
 
@@ -1502,7 +1503,7 @@ function closeMenu({ focus = false } = {}) {
     setTimeout(() => {
         menu.hidden = true;
         menu.classList.remove('is-closing');
-    }, 140);
+    }, 150);
 }
 
 async function menuAction(action) {
@@ -1945,6 +1946,7 @@ function bind() {
 
 buildEditorControls();
 buildGrid();
+for (const barra of document.querySelectorAll('[data-barra]')) mirar(barra);
 render();
 bind();
 

@@ -1,0 +1,121 @@
+/* Movimiento con las recetas de transitions.dev (Jakub Antalik). Los valores van literales; sólo cambian los selectores por los de esta web.
+   Primero la escala común, luego cada receta y al final lo que las une a esta interfaz. */
+
+:root {
+  /* ── Motion tokens — shared scale ──────────────────────────────
+     Reference these with var(--…) anywhere in your project. The
+     transitions below ship literal values so each snippet works on
+     its own; `transitions refine` maps hardcoded values back to
+     these tokens. */
+  /* Durations */
+  --duration-stagger: 40ms;  /* per-item stagger offset */
+  --duration-micro: 80ms;  /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick: 150ms;  /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast: 250ms;  /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium: 350ms;  /* panel close, toast close */
+  --duration-slow: 400ms;  /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;  /* emphasis moments, badge appear, text reveal, success check */
+  /* Easings */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);  /* modal/dropdown/panel open + close, page slide, resize, position change */
+  --ease-in-out: ease-in-out;  /* icon swap, text swap, text reveal, skeleton reveal */
+  --ease-out: ease-out;  /* tooltip open / close */
+  --ease-linear: linear;  /* shimmer, skeleton pulse, spinner */
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);  /* badge pop open */
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);  /* bouncy hover-out (avatar return) */
+  /* Distances */
+  --distance-micro: 4px;  /* text swap */
+  --distance-small: 6px;  /* error shake (small segment) */
+  --distance-base: 8px;  /* badge diagonal reveal, page slide, error shake (large segment) */
+  --distance-medium: 12px;  /* text reveal */
+  --distance-large: 30px;  /* check badge appear */
+  /* Scales */
+  --scale-large: 0.96;  /* modal open / close */
+  --scale-medium: 0.97;  /* dropdown open */
+  --scale-small: 0.98;  /* tooltip open */
+  --scale-tiny: 0.99;  /* dropdown close */
+  /* Blur */
+  --blur-small: 2px;  /* panel reveal, icon swap, text swap, skeleton reveal, number pop-in */
+  --blur-medium: 3px;  /* page slide, text reveal */
+  --blur-large: 8px;  /* success check open */
+}
+
+/* ---------- Button press and hover (39) ---------- */
+:root {
+  --press-hover-in: 120ms;
+  --press-hover-out: 200ms;
+  --press-dur: 80ms;
+  --press-release: 150ms;
+  --press-scale: 0.97;
+  --press-icon-scale: 0.95;
+  --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.boton, .rack-play, .rack-reinicio, .rack-mudo) {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.boton, .rack-play, .rack-reinicio, .rack-mudo):hover {
+    transition-duration: var(--press-release), var(--press-hover-in), var(--press-hover-in);
+  }
+}
+:is(.boton, .rack-play, .rack-reinicio, .rack-mudo):active {
+  scale: var(--press-scale);
+  transition-duration: var(--press-dur), var(--press-hover-in), var(--press-hover-in);
+}
+.visor button:active { scale: var(--press-icon-scale); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.boton, .rack-play, .rack-reinicio, .rack-mudo):active,
+  .visor button:active { scale: none; }
+}
+
+/* ---------- Accordion expand (21) ---------- */
+:root {
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Texts reveal (18) ---------- */
+:root {
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Modal open / close (06) ---------- */
+:root {
+  --modal-open-dur: 250ms;
+  --modal-close-dur: 150ms;
+  --modal-scale: 0.96;
+  --modal-scale-close: 0.96;
+  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Modal (06) sobre <dialog> nativo: mismas medidas, y el cierre también se ve sin esperar en JavaScript. */
+.visor { opacity: 0; transform: scale(var(--modal-scale-close)); transition: opacity var(--modal-close-dur) var(--modal-ease), transform var(--modal-close-dur) var(--modal-ease), overlay var(--modal-close-dur) allow-discrete, display var(--modal-close-dur) allow-discrete; }
+.visor[open] { opacity: 1; transform: none; transition-duration: var(--modal-open-dur); }
+@starting-style { .visor[open] { opacity: 0; transform: scale(var(--modal-scale)); } }
+.visor::backdrop { opacity: 0; transition: opacity var(--modal-close-dur) var(--modal-ease), overlay var(--modal-close-dur) allow-discrete, display var(--modal-close-dur) allow-discrete; }
+.visor[open]::backdrop { opacity: 1; transition-duration: var(--modal-open-dur); }
+@starting-style { .visor[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .visor, .visor::backdrop { transition: none !important; } }
+
+/* ---------- Unión con la página de AF Studio ---------- */
+/* La captura de la portada sube con la curva común; los pasos del secuenciador se encienden sin espera. */
+@media (prefers-reduced-motion: no-preference) { .pantalla { animation-timing-function: var(--ease-smooth-out); } }
+.reproducir { transition: background-color var(--press-hover-out) ease; }
+.captura img { transition: transform var(--duration-very-slow) var(--ease-smooth-out); }
+.barra nav a, footer nav a { transition: color var(--press-hover-out) ease; }
+
+/* Accordion expand (21) sobre <details> nativo: mismo tiempo y curva. Donde el navegador aún no sabe medir "auto", se abre como siempre. */
+:root { interpolate-size: allow-keywords; }
+details::details-content { display: flow-root; height: 0; opacity: 0; overflow: clip; transition: height var(--acc-collapse) var(--acc-ease), opacity var(--acc-collapse) var(--acc-ease), content-visibility var(--acc-collapse) allow-discrete; }
+details[open]::details-content { height: auto; opacity: 1; transition-duration: var(--acc-expand); }
+@media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }

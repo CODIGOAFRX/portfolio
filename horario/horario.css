@@ -16,7 +16,7 @@
     --danger: #a32d2d;
 
     --space: clamp(16px, 4vw, 56px);
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1); /* --ease-smooth-out de transiciones.css */
     --ease-in: cubic-bezier(0.4, 0, 1, 1);
     --float: 0 24px 48px -24px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.04);
     --lift: 0 18px 36px -14px rgba(0, 0, 0, 0.45);
@@ -134,11 +134,6 @@ kbd {
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s, transform 0.16s var(--ease);
-}
-
-.btn:active {
-    transform: scale(0.97);
 }
 
 .btn svg {
@@ -187,7 +182,6 @@ kbd {
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink);
-    transition: border-color 0.2s var(--ease), transform 0.16s var(--ease);
 }
 
 .btn-icon svg {
@@ -200,10 +194,6 @@ kbd {
 .btn-icon:hover,
 .btn-icon[aria-expanded="true"] {
     border-color: var(--line);
-}
-
-.btn-icon:active {
-    transform: scale(0.94);
 }
 
 /* =====================================================================
@@ -384,10 +374,6 @@ kbd {
     transform: none;
 }
 
-.is-shaking .fields {
-    animation: shake 0.42s var(--ease);
-}
-
 .is-leaving .login-main {
     opacity: 0;
     transform: translateY(-8px);
@@ -532,10 +518,6 @@ kbd {
     flex: none;
 }
 
-.seg-thumb {
-    display: none;
-}
-
 .seg-item {
     padding: 0 0 0.45rem;
     border: 0;
@@ -543,7 +525,6 @@ kbd {
     background: none;
     color: var(--soft);
     font-size: 0.95rem;
-    transition: color 0.2s var(--ease), border-color 0.3s var(--ease);
 }
 
 .seg-item:hover {
@@ -1040,23 +1021,6 @@ body[data-view="day"] .board {
     font-size: 12.5px;
 }
 
-/* Transiciones de vista */
-
-::view-transition-group(*) {
-    animation-duration: 0.42s;
-    animation-timing-function: var(--ease);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.26s;
-}
-
-.vt-slide-next::view-transition-old(day-col) { animation: 0.32s var(--ease) both slide-out-left; }
-.vt-slide-next::view-transition-new(day-col) { animation: 0.32s var(--ease) both slide-in-right; }
-.vt-slide-prev::view-transition-old(day-col) { animation: 0.32s var(--ease) both slide-out-right; }
-.vt-slide-prev::view-transition-new(day-col) { animation: 0.32s var(--ease) both slide-in-left; }
-
 /* ---------- Vacío ---------- */
 
 .empty {
@@ -1107,15 +1071,10 @@ body[data-view="day"] .board {
     background: var(--bg);
     box-shadow: var(--float);
     transform-origin: top right;
-    animation: pop-in 0.2s var(--ease);
 }
 
 .menu[hidden] {
     display: none;
-}
-
-.menu.is-closing {
-    animation: pop-out 0.14s var(--ease-in) forwards;
 }
 
 .menu-item {
@@ -1250,14 +1209,6 @@ body[data-view="day"] .board {
     background: var(--bg);
     box-shadow: var(--float);
     transform-origin: var(--origin, center);
-}
-
-.editor[open] .editor-card {
-    animation: pop-in 0.26s var(--ease);
-}
-
-.editor.is-closing .editor-card {
-    animation: pop-out 0.16s var(--ease-in) forwards;
 }
 
 .editor-name {
@@ -1491,16 +1442,11 @@ body[data-view="day"] .board {
     background: var(--ink);
     color: var(--bg);
     font-size: 0.9rem;
-    transform: translateX(-50%);
-    transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0s;
+    translate: -50% 0;
 }
 
 .toast[hidden] {
     display: flex;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 14px);
-    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s 0.2s;
 }
 
 .toast-action {
@@ -1526,22 +1472,10 @@ body[data-view="day"] .board {
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { opacity: 0.3; } }
 
-@keyframes shake {
-    15% { transform: translateX(-8px); }
-    35% { transform: translateX(6px); }
-    55% { transform: translateX(-3px); }
-    75% { transform: translateX(2px); }
-}
-
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes ev-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(6px); } }
-@keyframes pop-out { to { opacity: 0; transform: translateY(4px); } }
 @keyframes flash { 30% { outline: 2px solid var(--ink); outline-offset: 3px; } }
-@keyframes slide-out-left { to { opacity: 0; transform: translateX(-10%); } }
-@keyframes slide-in-right { from { opacity: 0; transform: translateX(10%); } }
-@keyframes slide-out-right { to { opacity: 0; transform: translateX(10%); } }
-@keyframes slide-in-left { from { opacity: 0; transform: translateX(-10%); } }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 @keyframes sheet-out { to { transform: translateY(100%); } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -1744,14 +1678,6 @@ body[data-view="day"] .board {
         border-top: 1px solid var(--ink);
     }
 
-    .editor[open] .editor-card {
-        animation: sheet-in 0.34s var(--ease);
-    }
-
-    .editor.is-closing .editor-card {
-        animation: sheet-out 0.22s var(--ease-in) forwards;
-    }
-
     .day-chip {
         height: 42px;
     }
@@ -1875,7 +1801,6 @@ body[data-view="day"] .board {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     box-shadow: inset 0 -1px 0 transparent;
-    transition: color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .login-tab:hover {
@@ -2127,7 +2052,6 @@ body[data-view="day"] .board {
     font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .mode-item + .mode-item {
@@ -2307,15 +2231,10 @@ body[data-mode="week"] .board {
     inset: 0;
     z-index: 35;
     background: rgba(17, 17, 17, 0.16);
-    animation: fade-in 0.2s var(--ease);
 }
 
 .log[hidden] {
     display: none;
-}
-
-.log.is-closing {
-    animation: fade-out 0.18s var(--ease-in) forwards;
 }
 
 .log-panel {
@@ -2328,11 +2247,6 @@ body[data-mode="week"] .board {
     padding: 28px 32px 40px;
     border-left: 1px solid var(--ink);
     background: var(--bg);
-    animation: log-in 0.32s var(--ease);
-}
-
-.log.is-closing .log-panel {
-    animation: log-out 0.18s var(--ease-in) forwards;
 }
 
 .log-top {
@@ -2455,8 +2369,6 @@ body[data-mode="week"] .board {
     overflow-wrap: anywhere;
 }
 
-@keyframes log-in { from { transform: translateX(40px); opacity: 0; } }
-@keyframes log-out { to { transform: translateX(30px); opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 
 @media (max-width: 759px) {
@@ -2476,11 +2388,6 @@ body[data-mode="week"] .board {
         padding: 22px 18px max(24px, env(safe-area-inset-bottom));
         border-left: 0;
         border-top: 1px solid var(--ink);
-        animation: sheet-in 0.34s var(--ease);
-    }
-
-    .log.is-closing .log-panel {
-        animation: sheet-out 0.2s var(--ease-in) forwards;
     }
 
     .log-title {

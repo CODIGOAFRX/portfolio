@@ -1,5 +1,7 @@
 // Acceso al horario: iniciar sesión o crear una cuenta. Sin JS el formulario se envía igual (POST
 // clásico con redirección) y las pestañas son enlaces normales.
+import { mirar } from './transiciones.js';
+
 const form = document.getElementById('login-form');
 const modeInput = document.getElementById('mode');
 const username = document.getElementById('username');
@@ -122,3 +124,5 @@ form.addEventListener('submit', async event => {
         password.select();
     }
 });
+
+mirar(document.querySelector('.login-tabs'));

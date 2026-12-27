@@ -92,9 +92,7 @@ kbd {
   letter-spacing: -.01em;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color .15s, border-color .15s, transform .15s var(--salida);
 }
-.boton:active { transform: scale(.975); }
 .boton-hueco { background: transparent; border-color: #4a474f; color: var(--tinta); }
 .boton-corto { min-height: 2.75rem; padding: .5rem 1.05rem; font-size: .94rem; }
 .botones { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -131,7 +129,6 @@ kbd {
   color: #080808;
   font-weight: 600;
   box-shadow: 0 14px 40px rgb(0 0 0 / .7);
-  transition: background-color .15s, transform .15s var(--salida);
 }
 /* Toda la pantalla reproduce, no sólo el botón. */
 .reproducir::after { content: ''; position: fixed; inset: 0; }
@@ -162,9 +159,8 @@ kbd {
 /* Secuenciador */
 .rack { border: 1px solid #35333a; border-radius: 10px; background: var(--panel); padding: clamp(.9rem, 2vw, 1.6rem); min-height: 38rem; }
 .rack-barra { display: flex; align-items: center; gap: 1rem 1.5rem; padding-bottom: clamp(.9rem, 2vw, 1.5rem); margin-bottom: clamp(.9rem, 2vw, 1.4rem); border-bottom: 1px solid var(--filete); }
-.rack-play { display: inline-flex; align-items: center; gap: .65rem; min-width: 10rem; min-height: 3rem; padding: .5rem 1.25rem; border: 0; border-radius: var(--radio); background: var(--rosa); color: #080808; font-weight: 600; transition: background-color .15s, transform .15s var(--salida); }
+.rack-play { display: inline-flex; align-items: center; gap: .65rem; min-width: 10rem; min-height: 3rem; padding: .5rem 1.25rem; border: 0; border-radius: var(--radio); background: var(--rosa); color: #080808; font-weight: 600; }
 .rack-play svg { width: 1.15rem; fill: currentColor; }
-.rack-play:active { transform: scale(.975); }
 .rack-onda { flex: 1 1 8rem; min-width: 0; width: 100%; max-width: 20rem; height: 2.5rem; }
 .rack-tempo { display: flex; align-items: center; gap: .85rem; margin-left: auto; color: var(--suave); font-size: .94rem; }
 .rack-tempo output { min-width: 5.2em; color: var(--tinta); font-variant-numeric: tabular-nums; }

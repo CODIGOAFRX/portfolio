@@ -1,0 +1,274 @@
+/* Movimiento con las recetas de transitions.dev (Jakub Antalik). Los valores van literales; sólo cambian los selectores por los de esta web.
+   Primero la escala común, luego cada receta y al final lo que las une a esta interfaz. */
+
+:root {
+  /* ── Motion tokens — shared scale ──────────────────────────────
+     Reference these with var(--…) anywhere in your project. The
+     transitions below ship literal values so each snippet works on
+     its own; `transitions refine` maps hardcoded values back to
+     these tokens. */
+  /* Durations */
+  --duration-stagger: 40ms;  /* per-item stagger offset */
+  --duration-micro: 80ms;  /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick: 150ms;  /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast: 250ms;  /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium: 350ms;  /* panel close, toast close */
+  --duration-slow: 400ms;  /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;  /* emphasis moments, badge appear, text reveal, success check */
+  /* Easings */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);  /* modal/dropdown/panel open + close, page slide, resize, position change */
+  --ease-in-out: ease-in-out;  /* icon swap, text swap, text reveal, skeleton reveal */
+  --ease-out: ease-out;  /* tooltip open / close */
+  --ease-linear: linear;  /* shimmer, skeleton pulse, spinner */
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);  /* badge pop open */
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);  /* bouncy hover-out (avatar return) */
+  /* Distances */
+  --distance-micro: 4px;  /* text swap */
+  --distance-small: 6px;  /* error shake (small segment) */
+  --distance-base: 8px;  /* badge diagonal reveal, page slide, error shake (large segment) */
+  --distance-medium: 12px;  /* text reveal */
+  --distance-large: 30px;  /* check badge appear */
+  /* Scales */
+  --scale-large: 0.96;  /* modal open / close */
+  --scale-medium: 0.97;  /* dropdown open */
+  --scale-small: 0.98;  /* tooltip open */
+  --scale-tiny: 0.99;  /* dropdown close */
+  /* Blur */
+  --blur-small: 2px;  /* panel reveal, icon swap, text swap, skeleton reveal, number pop-in */
+  --blur-medium: 3px;  /* page slide, text reveal */
+  --blur-large: 8px;  /* success check open */
+}
+
+/* ---------- Button press and hover (39) ---------- */
+:root {
+  --press-hover-in: 120ms;
+  --press-hover-out: 200ms;
+  --press-dur: 80ms;
+  --press-release: 150ms;
+  --press-scale: 0.97;
+  --press-icon-scale: 0.95;
+  --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.btn, .btn-icon, .focus-done) {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .btn-icon, .focus-done):hover {
+    transition-duration: var(--press-release), var(--press-hover-in), var(--press-hover-in);
+  }
+}
+:is(.btn, .btn-icon, .focus-done):active {
+  scale: var(--press-scale);
+  transition-duration: var(--press-dur), var(--press-hover-in), var(--press-hover-in);
+}
+.btn-icon:active { scale: var(--press-icon-scale); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .btn-icon, .focus-done):active,
+  .btn-icon:active { scale: none; }
+}
+
+/* ---------- Menu dropdown (05) ---------- */
+:root {
+  --dropdown-open-dur: 250ms;
+  --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97;
+  --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-dropdown {
+  transform-origin: top left;
+  transform: scale(var(--dropdown-pre-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity   var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown[data-origin="top-right"]     { transform-origin: top right; }
+.t-dropdown[data-origin="top-center"]    { transform-origin: top center; }
+.t-dropdown[data-origin="bottom-left"]   { transform-origin: bottom left; }
+.t-dropdown[data-origin="bottom-center"] { transform-origin: bottom center; }
+.t-dropdown[data-origin="bottom-right"]  { transform-origin: bottom right; }
+
+.t-dropdown.is-open {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.t-dropdown.is-closing {
+  transform: scale(var(--dropdown-closing-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity   var(--dropdown-close-dur) var(--dropdown-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-dropdown { transition: none !important; }
+}
+
+/* ---------- Toast open / close (22) ---------- */
+:root {
+  --toast-open: 350ms;
+  --toast-close: 250ms;
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast {
+  opacity: 0;
+  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  will-change: transform, opacity, filter;
+  transition:
+    opacity var(--toast-close) var(--toast-ease),
+    transform var(--toast-close) var(--toast-ease),
+    filter var(--toast-close) var(--toast-ease);
+}
+.toast:not([hidden]) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity var(--toast-open) var(--toast-ease),
+    transform var(--toast-open) var(--toast-ease),
+    filter var(--toast-open) var(--toast-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none !important; }
+}
+
+/* ---------- Error state shake (12) ---------- */
+:root {
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-shaking .fields {
+  animation: t-input-shake calc(
+      var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2
+    ) linear;
+}
+@keyframes t-input-shake {
+  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }
+  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }
+  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }
+  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }
+  100%    { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking .fields { animation: none !important; }
+}
+
+/* ---------- Tabs sliding (16) ---------- */
+:root {
+  --tabs-dur: 250ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Table sort reorder (54) ---------- */
+:root {
+  --tsort-dur: 300ms;
+  --tsort-arrow: 200ms;
+  --tsort-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Checkbox check (25) ---------- */
+:root {
+  --check-box: 150ms;
+  --check-draw: 350ms;
+  --check-delay: 0ms;
+  --check-uncheck: 150ms;
+  --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Page side-by-side (08) ---------- */
+:root {
+  --page-slide-dur: 250ms;
+  --page-fade-dur: 250ms;
+  --page-slide-distance: 8px;
+  --page-blur: 3px;
+  --page-stagger: 0ms;
+  --page-exit-enabled: 1;
+  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Unión con Horario ---------- */
+/* Menú y editor se abren con [hidden] y con <dialog>: mismas medidas de la receta, puestas como animación. */
+.menu { transform: none; opacity: 1; animation: abre-menu var(--dropdown-open-dur) var(--dropdown-ease); }
+.menu.is-closing { animation: cierra-menu var(--dropdown-close-dur) var(--dropdown-ease) forwards; }
+@keyframes abre-menu { from { opacity: 0; transform: scale(var(--dropdown-pre-scale)); } }
+@keyframes cierra-menu { to { opacity: 0; transform: scale(var(--dropdown-closing-scale)); } }
+
+:root { --modal-open-dur: 250ms; --modal-close-dur: 150ms; --modal-scale: 0.96; --modal-scale-close: 0.96; --modal-ease: cubic-bezier(0.22, 1, 0.36, 1); --sheet-open-dur: 400ms; --sheet-close-dur: 250ms; --panel-open-dur: 400ms; --panel-close-dur: 350ms; --panel-blur: 2px; }
+.editor[open] .editor-card { animation: abre-editor var(--modal-open-dur) var(--modal-ease); }
+.editor.is-closing .editor-card { animation: cierra-editor var(--modal-close-dur) var(--modal-ease) forwards; }
+@keyframes abre-editor { from { opacity: 0; transform: scale(var(--modal-scale)); } }
+@keyframes cierra-editor { to { opacity: 0; transform: scale(var(--modal-scale-close)); } }
+.log { animation: fade-in var(--sheet-open-dur) var(--modal-ease); }
+.log.is-closing { animation: fade-out var(--sheet-close-dur) var(--modal-ease) forwards; }
+.log-panel { animation: abre-registro var(--sheet-open-dur) var(--modal-ease); }
+.log.is-closing .log-panel { animation: cierra-registro var(--sheet-close-dur) var(--modal-ease) forwards; }
+@keyframes abre-registro { from { transform: translateX(100%); } }
+@keyframes cierra-registro { to { transform: translateX(100%); } }
+@media (max-width: 759px) {
+  .editor[open] .editor-card, .log-panel { animation: sheet-in var(--sheet-open-dur) var(--modal-ease); }
+  .editor.is-closing .editor-card, .log.is-closing .log-panel { animation: sheet-out var(--sheet-close-dur) var(--modal-ease) forwards; }
+}
+
+/* El aviso lleva un botón: escondido no puede recibir el foco. */
+.toast { visibility: hidden; transition: opacity var(--toast-close) var(--toast-ease), transform var(--toast-close) var(--toast-ease), filter var(--toast-close) var(--toast-ease), visibility 0s var(--toast-close); }
+.toast:not([hidden]) { visibility: visible; transition: opacity var(--toast-open) var(--toast-ease), transform var(--toast-open) var(--toast-ease), filter var(--toast-open) var(--toast-ease), visibility 0s; }
+
+/* La pastilla viaja sola: la coloca transiciones.js, que añade el <span> al empezar. */
+[data-barra] { position: relative; }
+[data-barra] > :not(.t-tabs-pill) { position: relative; z-index: 1; }
+.t-tabs-pill { position: absolute; top: 0; left: 0; z-index: 0; width: 0; height: 0; border-radius: 0; background: var(--ink); pointer-events: none; transition: transform var(--tabs-dur) var(--tabs-ease), width var(--tabs-dur) var(--tabs-ease), height var(--tabs-dur) var(--tabs-ease); }
+:is(.mode-item, .daybar button)[aria-selected="true"] { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .t-tabs-pill { transition: none !important; } }
+@media (forced-colors: active) { .t-tabs-pill { background: Highlight; } }
+.mode-item { background: transparent; }
+/* Semana / Día y el acceso llevan filete en vez de bloque: la misma pastilla, dibujada sólo por debajo. */
+:is(.seg, .login-tabs)[data-barra] > .t-tabs-pill { background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat; }
+.seg-item[aria-selected="true"] { border-color: transparent; }
+.login-tab[aria-current="page"] { box-shadow: none; }
+:is(.mode-item, .daybar button, .seg-item, .login-tab) { transition: color var(--tabs-dur) var(--tabs-ease), background-color var(--press-hover-out) ease; }
+
+/* Page side-by-side (08), entre días: recorre algo más que los 8 px de la receta porque se mueve la columna entera. */
+:root { --page-slide-distance: 24px; }
+::view-transition-group(*) { animation-duration: 300ms; animation-timing-function: var(--ease-smooth-out); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--page-fade-dur); }
+.vt-slide-next::view-transition-old(day-col), .vt-slide-prev::view-transition-old(day-col) { animation: dia-sale var(--page-slide-dur) var(--page-slide-ease) both; }
+.vt-slide-next::view-transition-new(day-col), .vt-slide-prev::view-transition-new(day-col) { animation: dia-entra var(--page-slide-dur) var(--page-slide-ease) both; }
+.vt-slide-prev { --page-slide-distance: -24px; }
+@keyframes dia-sale { to { opacity: 0; transform: translateX(calc(var(--page-slide-distance) * -1)); filter: blur(var(--page-blur)); } }
+@keyframes dia-entra { from { opacity: 0; transform: translateX(var(--page-slide-distance)); filter: blur(var(--page-blur)); } }
+
+/* Checkbox check (25) en la lista de Ahora. */
+.row-box { transition: background-color var(--check-box) var(--check-ease); }
+.row-box path { stroke-dasharray: 17; stroke-dashoffset: 17; transition: stroke-dashoffset var(--check-uncheck) var(--check-ease); }
+.is-done .row-box path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--check-draw) var(--check-ease) var(--check-delay); }
+.row-title { text-decoration: line-through 1px transparent; transition: color var(--check-draw) var(--check-ease), text-decoration-color var(--check-draw) var(--check-ease); }
+.is-done .row-title { text-decoration-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .editor .editor-card, .log, .log-panel, ::view-transition-old(day-col), ::view-transition-new(day-col) { animation: none !important; }
+  .row-box, .row-box path, .row-title { transition: none !important; }
+}

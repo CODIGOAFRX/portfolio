@@ -71,14 +71,14 @@ button.accion.peligro { border-color: var(--mal); color: var(--mal); }
 .region > button { position: absolute; z-index: 1; top: 9px; right: 12px; padding: 3px 9px; border: 0; border-radius: 6px; background: none; color: var(--suave); font: inherit; font-size: 13px; cursor: pointer; }
 .region > button:hover { background: var(--linea); color: var(--texto); }
 
-.enlace { fill: none; stroke: var(--cable); stroke-width: 1.25; transition: opacity .18s; }
+.enlace { fill: none; stroke: var(--cable); stroke-width: 1.25; }
 #enlaces .enlace { marker-end: url(#punta); }
 .enlace.abierto { stroke: var(--vivo); stroke-width: 1.75; }
 .enlace.roto { stroke: var(--mal); stroke-width: 1.75; stroke-dasharray: 5 4; }
 .enlace.declarado { stroke-dasharray: 1 4; stroke-linecap: round; }
 .elegido .enlace:not(.toca) { opacity: .16; }
 
-.nodo { position: absolute; width: 184px; height: 54px; padding: 8px 30px 8px 12px; border: 1px solid var(--linea); border-radius: 7px; background: var(--plano); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: opacity .18s, border-color .18s, left .3s var(--salida), top .3s var(--salida); }
+.nodo { position: absolute; width: 184px; height: 54px; padding: 8px 30px 8px 12px; border: 1px solid var(--linea); border-radius: 7px; background: var(--plano); color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .nodo:hover { border-color: var(--cable); }
 .nodo:active { background: var(--region); }
 .nodo[aria-pressed=true] { border-color: var(--texto); box-shadow: 0 2px 8px rgb(0 0 0 / .12); }

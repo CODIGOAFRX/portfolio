@@ -147,15 +147,10 @@
     color: var(--night);
     font-size: 1.05rem;
     font-weight: 600;
-    transition: background-color 0.2s var(--ease), transform 0.16s var(--ease);
 }
 
 .focus-done:hover {
     background: #ffffff;
-}
-
-.focus-done:active {
-    transform: scale(0.98);
 }
 
 .focus :focus-visible {
@@ -233,7 +228,6 @@
     fill: none;
     stroke: var(--bg);
     stroke-width: 2.2;
-    opacity: 0;
 }
 
 .row-time,
@@ -259,14 +253,8 @@
     background: var(--ink);
 }
 
-.is-done .row-box svg {
-    opacity: 1;
-}
-
 .is-done .row-title {
     color: var(--muted);
-    text-decoration: line-through;
-    text-decoration-thickness: 1px;
 }
 
 @media (max-width: 759px) {
@@ -308,8 +296,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .focus-bar::before,
-    .focus-done {
+    .focus-bar::before {
         transition: none;
     }
 }
