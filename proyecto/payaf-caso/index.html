@@ -20,7 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="/media/payaf/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/media/payaf/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/proyecto/payaf-caso/payaf.css?v=20261127">
+    <link rel="stylesheet" href="/proyecto/payaf-caso/payaf.css?v=20261227">
+    <link rel="stylesheet" href="/proyecto/payaf-caso/transiciones.css?v=20261227">
     <script src="/proyecto/payaf-caso/payaf.js?v=20261127" defer></script>
 </head>
 
@@ -138,7 +139,7 @@
                                 <g class="n n-db"><rect x="492" y="240" width="130" height="48" rx="4"/><text class="nt" x="504" y="260">PostgreSQL</text><text class="ns" x="504" y="277">JPA + Idempotencia</text></g>
                                 <g class="n n-outbox"><rect x="492" y="302" width="130" height="48" rx="4"/><text class="nt" x="504" y="322">Outbox / SSE</text><text class="ns" x="504" y="339">eventos en vivo</text></g>
                             </svg>
-                            <p class="hex-trace"><code data-trace>REST &gt; AuthorizePaymentUseCase &gt; IdempotencyStore.claim · OK</code></p>
+                            <p class="hex-trace" tabindex="0" role="region" aria-label="Traza del pago"><code data-trace>REST &gt; AuthorizePaymentUseCase &gt; IdempotencyStore.claim · OK</code></p>
                         </div>
                     </div>
 
@@ -242,7 +243,7 @@
                     <article class="cell cell-cli reveal">
                         <h3>Dos perfiles, mismo núcleo.</h3>
                         <p>Arranca en memoria para tests instantáneos o con PostgreSQL + Flyway y tabla <code>outbox</code> en producción. También funciona sin servidor web por terminal con picocli:</p>
-                        <pre><code>java -jar payaf.jar cli authorize --amount 100.00 --currency EUR --country ES --ref pedido-1 --key k-1</code></pre>
+                        <pre tabindex="0" role="region" aria-label="Orden de terminal"><code>java -jar payaf.jar cli authorize --amount 100.00 --currency EUR --country ES --ref pedido-1 --key k-1</code></pre>
                     </article>
                     <article class="cell cell-stack reveal">
                         <h3>Tecnologías</h3>

@@ -1,6 +1,6 @@
-import { fuente } from './fuente.js?v=202612271603';
-import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612271603';
-import { mirar, repintarFilas } from './transiciones.js?v=202612271603';
+import { fuente } from './fuente.js?v=202612271715';
+import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612271715';
+import { mirar, repintarFilas } from './transiciones.js?v=202612271715';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
