@@ -6,8 +6,12 @@
 .demo-barra p span { color: #d3d4cd; }
 .demo-barra button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .demo-barra button:disabled { opacity: .5; cursor: default; }
-.demo-vista { display: flex; padding: 2px; border-radius: 19px; background: #3a3c37; }
-.demo-vista [aria-pressed=true] { background: #00FF81; color: #1F201D; }
+.demo-vista { position: relative; display: flex; padding: 2px; border-radius: 19px; background: #3a3c37; }
+/* «Tabs sliding» de transitions.dev: la pastilla viaja de un papel al otro. */
+.demo-vista button { position: relative; z-index: 1; transition: color 250ms cubic-bezier(.22, 1, .36, 1); }
+.demo-vista [aria-pressed=true] { color: #1F201D; }
+.demo-pastilla { position: absolute; z-index: 0; top: 2px; left: 0; width: 0; height: 34px; border-radius: 17px; background: #00FF81; transition: transform 250ms cubic-bezier(.22, 1, .36, 1), width 250ms cubic-bezier(.22, 1, .36, 1); }
+.demo-barra .demo-vista button:disabled { opacity: 1; }
 .demo-reiniciar { text-decoration: underline; text-underline-offset: 4px; }
 .demo-barra :focus-visible { outline: 3px solid #00FF81; outline-offset: 2px; }
 #telon { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: calc(100dvh - 48px); padding: 24px; text-align: center; font-family: 'Helvetica Neue', Arial, sans-serif; color: #1F201D; }
@@ -19,3 +23,38 @@
 [data-mal] .telon-linea { display: none; }
 .demo-aviso { position: fixed; z-index: 999; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 14px 20px; border-radius: 0 16px 0 16px; background: #1F201D; color: #fff; font: 600 15px/1.4 'Helvetica Neue', Arial, sans-serif; }
 @media (max-width: 760px) { .demo-barra { flex-wrap: wrap; } .demo-barra p { order: 5; flex-basis: 100%; font-size: 13px; } .demo-vista { margin-left: auto; } .demo-reiniciar { display: none; } }
+
+/* «Text states swap» de transitions.dev, en lo que se va leyendo mientras carga. */
+:root {
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+}
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter    var(--text-swap-dur) var(--text-swap-ease),
+    opacity   var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap { transition: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-pastilla, .demo-vista button { transition: none !important; } }

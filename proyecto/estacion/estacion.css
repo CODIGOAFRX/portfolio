@@ -23,8 +23,7 @@ h3 { font-size: 1.5rem; font-weight: 760; letter-spacing: -.02em; line-height: 1
 .barra nav { display: flex; gap: 26px; margin-left: auto; font-size: 1rem; font-weight: 560; }
 .barra a:not(.boton) { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration-color: transparent; transition: text-decoration-color .2s; }
 .barra > a:first-child { font-weight: 720; }
-.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border: 3px solid var(--tinta); border-radius: 27px; background: var(--tinta); color: #fff; font-size: 1.0625rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s, scale .16s var(--salida); }
-.boton:active { scale: .97; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border: 3px solid var(--tinta); border-radius: 27px; background: var(--tinta); color: #fff; font-size: 1.0625rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .boton.hueco { background: none; color: var(--tinta); }
 .barra .boton { min-height: 46px; padding: 0 22px; font-size: 1rem; }
 
@@ -33,8 +32,7 @@ h3 { font-size: 1.5rem; font-weight: 760; letter-spacing: -.02em; line-height: 1
 .rail { position: absolute; top: 44px; bottom: 90px; left: clamp(20px, 4vw, 56px); width: 10px; margin-left: 12px; border-radius: 5px; background: var(--hueso); }
 .rail i { display: block; height: 100%; border-radius: 5px; background: var(--tinta); transform: scaleY(var(--avance, 1)); transform-origin: top; }
 .parada { position: relative; padding: clamp(56px, 8vw, 112px) 0; }
-.parada::before { content: ""; position: absolute; left: calc(var(--via) * -1 - 2px); top: calc(clamp(56px, 8vw, 112px) + 4px); width: 38px; height: 38px; border: 10px solid var(--tinta); border-radius: 50%; background: var(--papel); transition: background-color .35s; }
-.parada.llega::before { background: var(--acento); }
+.parada::before { content: ""; position: absolute; left: calc(var(--via) * -1 - 2px); top: calc(clamp(56px, 8vw, 112px) + 4px); width: 38px; height: 38px; border: 10px solid var(--tinta); border-radius: 50%; background: var(--papel); }
 .entradilla { max-width: 58ch; margin-top: 22px; font-size: 1.25rem; line-height: 1.55; color: var(--gris); text-wrap: pretty; }
 
 /* Portada */
@@ -59,8 +57,7 @@ h3 { font-size: 1.5rem; font-weight: 760; letter-spacing: -.02em; line-height: 1
 .pasos { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 76px); margin-top: 40px; }
 .mirador { position: sticky; top: 104px; align-self: start; padding: clamp(14px, 2vw, 30px); border: 4px solid var(--tinta); border-radius: 0 72px 0 72px; background: var(--color, var(--acento)); transition: background-color .5s; }
 .mirador .ventana { position: relative; aspect-ratio: 8 / 5; border-radius: 0 46px 0 46px; }
-.mirador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .4s; }
-.mirador img.sale { opacity: 1; }
+.mirador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .paso { display: flex; flex-direction: column; justify-content: center; min-height: 74vh; }
 .paso h3 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); font-stretch: 90%; font-weight: 820; letter-spacing: -.03em; }
 .paso p { margin-top: 14px; color: var(--gris); text-wrap: pretty; }
@@ -113,8 +110,6 @@ h3 { font-size: 1.5rem; font-weight: 760; letter-spacing: -.02em; line-height: 1
 
 @media (hover: hover) and (pointer: fine) {
   .barra a:not(.boton):hover { text-decoration-color: currentColor; }
-  .boton:hover { background: var(--papel); color: var(--tinta); }
-  .boton.hueco:hover { background: var(--tinta); color: #fff; }
 }
 @media (max-width: 1000px) {
   :root { --via: 46px; }
