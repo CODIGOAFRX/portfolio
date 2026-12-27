@@ -199,12 +199,8 @@ section {
 }
 
 .page-globe.is-ready {
-    /* --intro-globe: la intro lo hace aparecer con el scroll al final de la cabecera */
-    opacity: calc(var(--globe-opacity) * var(--intro-globe, 1));
-}
-
-html.has-intro .page-globe {
-    --intro-globe: 0;
+    /* --intro-globe: aparece al salir de la portada, que tiene su propio fondo (puntos.js) */
+    opacity: calc(var(--globe-opacity) * var(--intro-globe, 0));
 }
 
 /* La escena de tecnologías (scenes.js) dibuja este mismo globo mientras lo anima */
@@ -2874,20 +2870,53 @@ blockquote {
     }
 }
 
-/* ---------- Intro de la portada (intro-boot.js + intro.js): «Corte transversal» ----------
-   La cabecera se queda fija mientras el scroll corta el nombre en franjas, abre entre ellas las
-   capas de una petición real (interfaz, API, datos, producción) y lo vuelve a cerrar. Todo va
-   atado a la posición del scroll. Sin JS o con movimiento reducido no cambia nada. */
+/* ---------- Portada (puntos.js + intro-boot.js + intro.js) ----------
+   Un fondo de puntos de imprenta en blanco y negro que reacciona al ratón y acompaña a toda la portada.
+   Encima, el «Corte transversal»: el scroll parte el nombre, por la abertura pasan cuatro figuras de puntos y
+   el nombre se vuelve a cerrar. Sin JS o con movimiento reducido queda la cabecera ya colocada. */
+.hero {
+    --bg-color: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #b9b9b6;
+    --text-tertiary: #8f8f8c;
+    --border-color: #292929;
+    color: var(--text-primary);
+}
+
 .hero-stage {
     position: relative;
+    isolation: isolate;
     align-self: flex-start;
     width: 100%;
     height: 100%;
+    /* Sin WebGL o sin JS, una trama fija del mismo paso */
+    background: radial-gradient(circle, #292929 1.6px, transparent 2.1px) 0 0 / 13px 13px var(--bg-color);
+}
+
+.puntos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* La barra, en negro mientras tiene la portada debajo (puntos.js quita la clase al salir) */
+.navbar {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--duration-fast) var(--ease-smooth-out), border-color var(--duration-fast) var(--ease-smooth-out);
+}
+
+.navbar.sobre-portada {
+    --text-primary: #ffffff;
+    --border-color: #292929;
+    background-color: rgba(0, 0, 0, 0.86);
 }
 
 html.has-intro .hero {
-    height: calc(100vh + 250vh);
-    height: calc(100lvh + 250lvh);
+    height: calc(100vh + 380vh);
+    height: calc(100lvh + 380lvh);
     min-height: 0;
     overflow: visible;
 }
@@ -2914,29 +2943,6 @@ html.has-intro:not(.intro-ready) .hero .name {
     visibility: hidden;
 }
 
-/* El escenario fijo necesita fondo para que las líneas de corte se fundan por diferencia */
-.hero.intro-on:not(.intro-finished) .hero-stage {
-    background: var(--bg-color);
-}
-
-/* Malla de la portada (malla.js): una retícula que cede bajo el cursor, por debajo del texto.
-   Se desvanece hacia los bordes para que no enmarque la página. */
-.hero-stage {
-    isolation: isolate;
-}
-
-.malla {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 48%, #000 45%, transparent 100%);
-    mask-image: radial-gradient(ellipse 78% 82% at 50% 48%, #000 45%, transparent 100%);
-}
-
 .cut {
     position: absolute;
     inset: 0;
@@ -2949,7 +2955,7 @@ html.has-intro:not(.intro-ready) .hero .name {
     visibility: hidden;
 }
 
-/* Copia del nombre: mismas medidas que el h1, cinco veces, cada una recortada a su franja */
+/* Copia del nombre: mismas medidas que el h1, dos veces, cada una recortada a su mitad */
 .cut-word {
     position: absolute;
     transform-origin: 0 0;
@@ -2975,20 +2981,11 @@ html.has-intro:not(.intro-ready) .hero .name {
     transform: scaleX(0);
 }
 
-.cut-caption {
-    position: absolute;
-    top: 0;
-    left: var(--padding-x);
-    right: var(--padding-x);
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    opacity: 0;
+.cut.is-abierto .cut-rule {
+    mix-blend-mode: normal;
 }
 
-/* El hueco entre las dos mitades: recorta la pila de capas, que queda centrada en él */
+/* La abertura entre las dos mitades: recorta las figuras, que quedan centradas en ella */
 .cut-gap {
     position: absolute;
     top: 0;
@@ -2996,103 +2993,68 @@ html.has-intro:not(.intro-ready) .hero .name {
     width: 100%;
     height: 0;
     overflow: hidden;
+    background: #000000;
 }
 
 .cut-stack {
-    position: relative;
     display: grid;
-    grid-auto-rows: 1fr;
-    margin: 0 var(--padding-x);
+    grid-template-columns: minmax(0, 1fr) 64%;
 }
 
-.cut-layer {
+.cut-textos,
+.cut-vista,
+.cut-oficio {
     display: grid;
-    grid-template-columns: 2.4rem 9.5rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.25rem;
-    padding-left: 1.75rem;
-    color: var(--text-tertiary);
-    transition: color 0.35s ease;
 }
 
-.cut-layer + .cut-layer {
-    border-top: 1px solid var(--border-color);
+.cut-oficio {
+    grid-area: 1 / 1;
+    align-content: center;
+    justify-items: start;
+    padding: 0 clamp(1.5rem, 2.6vw, 3rem) 0 var(--padding-x);
+    visibility: hidden;
 }
 
-.cut-index {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.35s ease;
+.cut-oficio.is-shown {
+    visibility: visible;
 }
 
-.cut-name {
+.cut-oficio.is-hiding {
+    transition: visibility 0s 200ms;
+}
+
+.cut-nombre {
     font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 1.7vw, 1.65rem);
-    letter-spacing: -0.01em;
+    font-size: clamp(2.4rem, 4vw, 4.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
 }
 
-.cut-code {
-    overflow: hidden;
-    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-    font-size: clamp(0.78rem, 0.95vw, 0.92rem);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+.cut-texto {
+    max-width: 30ch;
+    margin-top: 1.1rem;
+    font-size: clamp(1.05rem, 1.45vw, 1.6rem);
+    line-height: 1.38;
+    text-wrap: pretty;
 }
 
-.cut-tech {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-align: right;
+.cut-con {
+    margin-top: 0.7rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
-.cut-layer.is-lit {
-    color: var(--text-primary);
+.cut-vista {
+    min-width: 0;
+    min-height: 0;
 }
 
-.cut-layer.is-lit .cut-index {
-    color: #e5322d;
-}
-
-.cut-live {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 0.6rem;
-    border-radius: 50%;
-    background: currentColor;
-    vertical-align: 0.05em;
-}
-
-.cut-layer.is-lit .cut-live {
-    background: #e5322d;
-    box-shadow: 0 0 0 4px rgba(229, 50, 45, 0.16);
-}
-
-/* El recorrido de la petición: un trazo rojo que baja de la interfaz a producción */
-.cut-trace {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 0;
-    background: #e5322d;
-    opacity: 0;
-}
-
-.cut-trace::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -4px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #e5322d;
-    transform: translateX(-50%);
+.cut-figuras {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
 }
 
 @media (max-width: 768px) {
@@ -3100,25 +3062,82 @@ html.has-intro:not(.intro-ready) .hero .name {
         min-height: 780px;
     }
 
-    .cut-layer {
-        grid-template-columns: 2rem minmax(0, 1fr);
-        align-content: center;
-        gap: 0.15rem 0.75rem;
-        padding-left: 1.1rem;
+    .cut-stack {
+        grid-template-columns: none;
+        grid-template-rows: minmax(0, 1fr) auto;
     }
 
-    .cut-index {
-        grid-row: span 2;
+    .cut-vista {
+        order: -1;
     }
 
-    .cut-tech {
-        display: none;
+    .cut-oficio {
+        align-content: start;
+        padding: 1.1rem var(--padding-x) 0.9rem;
     }
 
-    .cut-code {
-        grid-column: 2;
-        font-size: 0.75rem;
+    .cut-nombre {
+        font-size: 2.1rem;
     }
+
+    .cut-texto {
+        max-width: none;
+        margin-top: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .cut-con {
+        margin-top: 0.3rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Receta de transitions.dev: texts reveal (18) */
+:root {
+    --duration-fast: 250ms;
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --stagger-dur: 500ms;
+    --stagger-distance: 12px;
+    --stagger-stagger: 40ms;
+    --stagger-blur: 3px;
+    --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-stagger-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(var(--stagger-distance));
+    filter: blur(var(--stagger-blur));
+    transition:
+        opacity var(--stagger-dur) var(--stagger-ease),
+        transform var(--stagger-dur) var(--stagger-ease),
+        filter var(--stagger-dur) var(--stagger-ease);
+    will-change: transform, opacity, filter;
+}
+
+.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+.t-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
+.t-stagger-line--4 { transition-delay: calc(var(--stagger-stagger) * 3); }
+
+.t-stagger.is-shown .t-stagger-line {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.t-stagger.is-hiding .t-stagger-line {
+    opacity: 0;
+    transform: translateY(0);
+    filter: blur(0);
+    transition:
+        opacity 200ms ease,
+        transform 0s linear,
+        filter 0s linear;
+    transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .t-stagger-line { transition: none !important; }
 }
 
 /* El resto de la cabecera entra con el scroll (--k lo pone intro.js) y es texto normal */
@@ -3176,7 +3195,7 @@ html.has-intro .scroll-cue {
     width: 1px;
     height: 3.5rem;
     overflow: hidden;
-    background: rgba(17, 17, 17, 0.14);
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .scroll-cue i::after {

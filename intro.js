@@ -1,18 +1,16 @@
 // Intro de la portada: «Corte transversal».
-// Una línea cruza el nombre y lo corta por la mitad. Al bajar, las dos mitades se separan como
-// la tapa de una caja y dentro aparecen las capas de lo que hago, siguiendo una única petición
-// real de AFORO (reservar un asiento) desde la interfaz hasta producción. Un trazo rojo recorre
-// las capas de arriba abajo; después el nombre se vuelve a cerrar y sube a su sitio en la
-// cabecera, donde entra el resto del texto y aparece el globo de la página.
-// Todo depende sólo de la posición del scroll: avanza y retrocede con la rueda, sin tramos que
-// se reproduzcan solos. El nombre real (h1) sigue en el HTML; las mitades son una copia visual.
+// Una línea cruza el nombre y lo corta por la mitad. Al bajar, las dos mitades se separan y por la
+// abertura se ve en qué trabaja Pedro: frontend, backend, IA y sistemas multiagente, cada uno con una
+// figura hecha de puntos (figuras.js) que se deshace para formar la siguiente. Después el nombre se cierra
+// y sube a su sitio en la cabecera, donde entra el resto del texto. El fondo (puntos.js) no se va nunca.
+// La escena depende sólo de la posición del scroll: avanza y retrocede con la rueda.
+// El nombre real (h1) sigue en el HTML; las mitades son una copia visual.
 (() => {
     const root = document.documentElement;
     const hero = document.getElementById('hero');
     const stage = hero && hero.querySelector('.hero-stage');
     const content = hero && hero.querySelector('.hero-content');
     const nameEl = hero && hero.querySelector('.name');
-    const shell = document.querySelector('.page-globe');
     if (!root.classList.contains('has-intro') || !hero || !stage || !content || !nameEl) {
         root.classList.remove('has-intro');
         return;
@@ -24,22 +22,24 @@
     const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const out = x => 1 - Math.pow(1 - clamp(x), 3);
 
-    // Una petición real de AFORO, capa a capa (código de github.com/CODIGOAFRX/AFORO)
-    const LAYERS = [
-        { name: 'Interfaz', tech: 'React · TypeScript', code: 'api<Hold>("/reservations", { seatIds: selected })' },
-        { name: 'API', tech: 'Java 21 · Spring Boot', code: '@PostMapping(value = "/reservations")' },
-        { name: 'Datos', tech: 'PostgreSQL', code: 'SELECT seat_id … ORDER BY seat_id FOR UPDATE' },
-        { name: 'Producción', tech: 'Cloudflare Workers · D1', code: 'pedrogomez.dev/proyecto/aforo', live: true },
+    // Lo que se cuenta en la abertura, en el mismo orden que las figuras de figuras.js
+    const OFICIOS = [
+        { nombre: 'Frontend', texto: 'Interfaces rápidas y accesibles, en el ordenador y en el móvil: de un panel de gestión a una escena en 3D.', con: 'React, TypeScript, Three.js y WebGL' },
+        { nombre: 'Backend', texto: 'APIs, reglas de negocio y servicios independientes, cada uno con su base de datos.', con: 'Java, Spring Boot, Python y PostgreSQL' },
+        { nombre: 'IA', texto: 'Redes neuronales programadas desde cero y modelos conectados a datos y herramientas.', con: 'Python, TensorFlow, Scikit-learn y MCP' },
+        { nombre: 'Sistemas multiagente', texto: 'Varios agentes trabajando a la vez. El servidor pone los límites y una persona firma lo importante.', con: 'MCP, subagentes, Claude Code y Codex' },
     ];
 
     // Tramos del recorrido (0 = arriba del todo, 1 = cabecera colocada)
-    const SCORE = [0.02, 0.12];   // la línea de corte cruza el nombre
-    const OPEN = [0.1, 0.3];      // las mitades se separan
-    const TRACE = [0.3, 0.52];    // el trazo rojo baja por las capas
-    const CLOSE = [0.55, 0.71];   // las mitades vuelven a juntarse
-    const SETTLE = [0.7, 0.86];   // el nombre sube a la cabecera
-    const REVEAL = [0.78, 0.95];  // entra el resto de la cabecera
-    const END = 0.965;
+    const SCORE = [0.012, 0.07];  // la línea de corte cruza el nombre
+    const OPEN = [0.06, 0.18];    // las mitades se separan
+    const WORK = [0.18, 0.74];    // las figuras pasan por la abertura
+    const CLOSE = [0.75, 0.85];   // las mitades vuelven a juntarse
+    const SETTLE = [0.84, 0.94];  // el nombre sube a la cabecera
+    const REVEAL = [0.885, 0.98]; // entra el resto de la cabecera
+    const END = 0.985;
+    const TURNO = (WORK[1] - WORK[0]) / OFICIOS.length;
+    const RELEVO = TURNO * 0.5;   // parte de cada turno que tardan los puntos en formar la siguiente
 
     // ---------- piezas ----------
     const el = (tag, cls, parent, text) => {
@@ -51,28 +51,29 @@
     };
     hero.classList.add('intro-on');
     const cut = el('div', 'cut', stage);
-    cut.setAttribute('aria-hidden', 'true');
-    const caption = el('p', 'cut-caption', cut, 'AFORO · reservar un asiento, de la interfaz a producción');
     const word = el('div', 'cut-word', cut);
+    word.setAttribute('aria-hidden', 'true');
     const halves = [0, 1].map(() => el('span', 'cut-half', word, nameEl.textContent.trim()));
     const gap = el('div', 'cut-gap', cut);
     const stack = el('div', 'cut-stack', gap);
-    const rows = LAYERS.map((layer, i) => {
-        const row = el('div', 'cut-layer', stack);
-        el('span', 'cut-index', row, String(i + 1).padStart(2, '0'));
-        el('span', 'cut-name', row, layer.name);
-        const code = el('code', 'cut-code', row);
-        if (layer.live) el('i', 'cut-live', code);
-        code.append(layer.code);
-        el('span', 'cut-tech', row, layer.tech);
-        return row;
+    const textos = el('div', 'cut-textos', stack);
+    const vista = el('div', 'cut-vista', stack);
+    vista.setAttribute('aria-hidden', 'true');
+    const figuras = window.Figuras ? window.Figuras(el('canvas', 'cut-figuras', vista), el('canvas', 'cut-figuras', vista)) : null;
+    const fichas = OFICIOS.map(o => {
+        // Texto: entra por líneas con la receta «texts reveal» de transitions.dev
+        const ficha = el('div', 'cut-oficio t-stagger', textos);
+        el('p', 'cut-nombre t-stagger-line', ficha, o.nombre);
+        el('p', 'cut-texto t-stagger-line t-stagger-line--2', ficha, o.texto);
+        el('p', 'cut-con t-stagger-line t-stagger-line--3', ficha, o.con);
+        return ficha;
     });
-    const trace = el('i', 'cut-trace', stack);
     const edges = [el('i', 'cut-rule', cut), el('i', 'cut-rule', cut)];
     const reveal = [...content.children].filter(n => n !== nameEl && !n.classList.contains('hero-links'))
         .concat([...content.querySelectorAll('.hero-links a')]);
 
-    let spec = null, vw = 0, vh = 0, t = -1, frame = 0;
+    let spec = null, vw = 0, vh = 0, t = -1, frame = 0, mostrada = -1;
+    const portada = window.Portada = window.Portada || {};
 
     // ---------- medidas (el h1 sin transformar, relativo al escenario) ----------
     function measure() {
@@ -110,20 +111,17 @@
         const right = Math.max(...rects.map(x => x.r.right)) - nb.left;
 
         const mobile = vw <= 768;
-        const rowH = mobile ? clamp(vh * 0.085, 60, 76) : clamp(vh * 0.08, 56, 80);
-        const pad = rowH * 0.45;
-        const G = rowH * LAYERS.length + pad * 2;
+        // La abertura: apaisada en escritorio; en el móvil, la figura arriba y el texto debajo
+        const G = Math.round(mobile ? clamp(vh * 0.54, 380, 500) : clamp(vh * 0.56, 380, 760));
         const band = bottom - top;
         const s0 = Math.max(1, Math.min(1.62, (vw * 0.88) / (right - left), (vh * 0.46) / band));
-        const sOpen = Math.min(s0, Math.max(0.5, (vh * 0.78 - G) / band));
+        const sOpen = Math.min(s0, Math.max(0.5, (vh * (mobile ? 0.76 : 0.8) - G) / band));
         spec = {
             origin: { x: nb.left - sb.left, y: nb.top - sb.top },
-            cutY, G, pad, rowsH: rowH * LAYERS.length, s0, sOpen, top,
+            cutY, G, s0, sOpen, top,
             centerX: (left + right) / 2, centerY: (top + bottom) / 2,
         };
         stack.style.height = `${G}px`;
-        stack.style.padding = `${pad}px 0`;
-        trace.style.top = `${pad}px`;
         halves[0].style.clipPath = `polygon(-20% ${-fs}px, 120% ${-fs}px, 120% ${cutY}px, -20% ${cutY}px)`;
         halves[1].style.clipPath = `polygon(-20% ${cutY}px, 120% ${cutY}px, 120% ${nb.height + fs}px, -20% ${nb.height + fs}px)`;
         t = -1;
@@ -151,34 +149,44 @@
         halves[0].style.transform = `translate(${(-nudge / s).toFixed(3)}px, ${(-g / 2 / s).toFixed(3)}px)`;
         halves[1].style.transform = `translate(${(nudge / s).toFixed(3)}px, ${(g / 2 / s).toFixed(3)}px)`;
 
-        // El hueco entre las mitades enseña la pila de capas, centrada, como al abrir una caja
+        // El hueco entre las mitades enseña las figuras, centradas, como al abrir una caja
         const cutAt = spec.origin.y + dy + spec.cutY * s;
         const gapTop = cutAt - g / 2;
         gap.style.transform = `translateY(${gapTop.toFixed(2)}px)`;
         gap.style.height = `${g.toFixed(2)}px`;
         stack.style.transform = `translateY(${((g - spec.G) / 2).toFixed(2)}px)`;
-        stack.style.opacity = clamp(open * 1.6).toFixed(3);
+        gap.style.visibility = open > 0.001 ? 'visible' : 'hidden';
 
         // Bordes del corte: cruzan la pantalla antes de abrir y se recogen tras cerrar
         const score = out(prog(p, ...SCORE)) * (1 - out(prog(p, CLOSE[1] - 0.03, CLOSE[1] + 0.04)));
         edges[0].style.transform = `translateY(${gapTop.toFixed(2)}px) scaleX(${score.toFixed(4)})`;
         edges[1].style.transform = `translateY(${(gapTop + g).toFixed(2)}px) scaleX(${score.toFixed(4)})`;
 
-        // El trazo baja por la pila y cada capa se «enciende» al llegar a ella
-        const traceK = ease(prog(p, ...TRACE));
-        trace.style.height = `${(spec.rowsH * traceK).toFixed(2)}px`;
-        trace.style.opacity = (traceK > 0 ? 1 : 0).toString();
-        rows.forEach((row, k) => row.classList.toggle('is-lit', traceK >= (k + 0.35) / rows.length));
+        // La línea se funde por diferencia sólo mientras cruza las letras; después basta con blanco
+        cut.classList.toggle('is-abierto', open > 0);
 
-        caption.style.transform = `translateY(${(spec.origin.y + dy + spec.top * s - g / 2 - 46).toFixed(2)}px)`;
-        caption.style.opacity = clamp((open - 0.55) / 0.45).toFixed(3);
+        // Los puntos salen de la línea del corte, pasan por las cuatro figuras y vuelven a ser línea
+        let sitio = ease(prog(p, OPEN[0], OPEN[1] - 0.005)) + prog(p, WORK[1] - 0.02, CLOSE[1] - 0.03);
+        for (let i = 1; i < OFICIOS.length; i++) sitio += prog(p, WORK[0] + TURNO * i - RELEVO / 2, WORK[0] + TURNO * i + RELEVO / 2);
+        if (figuras) figuras.poner(sitio, open > 0.001);
+        const turno = open > 0.35 ? clamp(Math.round(sitio), 1, OFICIOS.length) - 1 : -1;
+        if (turno !== mostrada) {
+            fichas.forEach((ficha, i) => {
+                ficha.classList.toggle('is-hiding', i === mostrada);
+                ficha.classList.toggle('is-shown', i === turno);
+            });
+            mostrada = turno;
+        }
 
-        // Resto de la cabecera y globo de la página
+        // El fondo de puntos: los bordes del corte lo empujan y la luz se aparta del texto al colocarse
+        portada.corte = { abierto: open, arriba: gapTop, abajo: gapTop + g };
+        portada.fase = settle;
+
+        // Resto de la cabecera
         reveal.forEach((node, i) => {
-            const a = REVEAL[0] + i * 0.012;
-            node.style.setProperty('--k', out(prog(p, a, a + 0.09)).toFixed(4));
+            const a = REVEAL[0] + i * 0.008;
+            node.style.setProperty('--k', out(prog(p, a, a + 0.055)).toFixed(4));
         });
-        if (shell) shell.style.setProperty('--intro-globe', ease(prog(p, 0.8, 0.97)).toFixed(4));
         hero.classList.toggle('intro-finished', p >= END);
         hero.classList.toggle('cue-hidden', p > 0.004);
     }

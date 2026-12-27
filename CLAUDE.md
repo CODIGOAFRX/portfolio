@@ -13,14 +13,16 @@ Cloudflare en `worker/`. Todo el texto de la web y de los comentarios va en espa
 
 | Archivo | Escena |
 |---|---|
-| `intro-boot.js` + `intro.js` | Intro «Corte transversal»: el nombre se abre y enseña las capas de una petición real de AFORO |
-| `malla.js` | Malla de la portada: retícula que ocupa la primera pantalla y cede bajo el cursor (cada cruce es una masa con muelle). Sólo responde al ratón o al dedo y se apaga al empezar el corte |
+| `intro-boot.js` + `intro.js` | Intro «Corte transversal»: el nombre se parte y por la abertura se cuenta en qué trabaja Pedro (frontend, backend, IA y sistemas multiagente). Los textos están en `OFICIOS`. **Ahí no van proyectos ni capturas:** Pedro lo descartó |
+| `figuras.js` | Las cuatro figuras de esa abertura, hechas con puntos con WebGL. El scroll los lleva de una a otra, una señal roja recorre cada dibujo y el ratón los aparta. Cada figura es una función (`interfaz`, `servicios`, `red`, `agentes`) en el mismo orden que `OFICIOS` |
+| `puntos.js` | Fondo de la portada: degradado de malla con puntos de imprenta (WebGL 2) que ondulan al paso del ratón. Está presente en toda la portada, mide dónde cae el texto para dejarlo sobre lo oscuro y se funde abajo con la página blanca |
 | `hilo.js` | «Lo que sé, conectado», entre AFR-MIND y la trayectoria: un hilo rojo une las tecnologías de cada proyecto y al final se puede pulsar cualquiera. **Al publicar un proyecto, añádelo a `USOS`** (y la tecnología nueva a la lista de `#red` en `index.html`) |
 | `scenes.js` | Trayectoria, portal de proyectos (el corte de la cabecera) y órbitas del stack |
 | `horizonte.js` | Pieza destacada Horizonte: carga el sombreador de su web (`/proyecto/horizonte/gl.js`, función `descenso`) y acerca la cámara con el scroll. Si cambia esa función en el repo de Horizonte, hay que revisarlo aquí |
 | `script.js` | Globo de fondo (`WireGlobe`), navegación y proyectos |
 
-Reglas: todas las escenas avanzan y retroceden con la posición del scroll (nada que se reproduzca solo),
+Reglas: todas las escenas avanzan y retroceden con la posición del scroll (nada que se reproduzca solo,
+salvo la onda de 45 segundos del fondo de la portada, que pidió Pedro, y la señal roja de las figuras),
 funcionan sin JavaScript y tienen alternativa con `prefers-reduced-motion`.
 
 ## Skills de este proyecto

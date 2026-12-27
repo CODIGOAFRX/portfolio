@@ -73,6 +73,8 @@ nunca animaciones que se disparan solas.
 
 - `paper` / `paper-soft`: fondo general y de la trayectoria.
 - `ink`, `ink-secondary`, `ink-tertiary`: texto principal, secundario y metadatos.
+- Portada: negro con puntos de imprenta de `#000000`, `#292929`, `#A3A3A3` y `#FFFFFF` (en ese orden), a 13 px y girados 30°.
+  El texto va siempre sobre la parte oscura y el resto de la página sigue en blanco.
 - `night` / `night-ink`: bloque de AFR-MIND y hoja negra de «Lo que sé, conectado».
 - `accent` (#e5322d): sólo para un elemento por escena. Nunca en fondos grandes ni en texto largo.
 
@@ -81,7 +83,7 @@ nunca animaciones que se disparan solas.
 - Display y titulares: Georgia, tracking negativo, peso 400–500. El nombre del hero es la pieza tipográfica principal.
 - Texto: Arial/Helvetica, 1rem, interlineado 1.5, medida 65–75 caracteres.
 - Etiquetas: mayúsculas pequeñas con espaciado (0.05–0.24em).
-- Monoespaciada sólo para código real (por ejemplo, las capas de la intro).
+- Monoespaciada sólo para código real (por ejemplo, un comando o una llamada).
 
 ## Layout
 
@@ -106,7 +108,7 @@ Esquinas rectas. El único círculo es el punto (estado, etapas, nodos).
 ## Do's and Don'ts
 
 - Sí: escenas atadas al scroll, reversibles, con alternativa para movimiento reducido y sin JS.
-- Sí: datos y código reales en las escenas (AFORO en la intro, qué usa cada proyecto en el hilo).
+- Sí: datos y código reales en las escenas (las tecnologías reales en la intro, qué usa cada proyecto en el hilo).
 - No: animaciones que se reproducen solas al pasar un punto, gradientes de texto, glassmorphism decorativo,
   tarjetas iguales de icono + título + texto, emojis como iconos.
 - No: más de un rojo por escena.
