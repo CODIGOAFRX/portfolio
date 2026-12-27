@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cómo funciona CaseFlow</title>
-<meta name="description" content="El recorrido de un caso, paso a paso: del mensaje del cliente a la campana, pasando por el agente, las normas, la base de datos y la firma humana.">
+<meta name="description" content="Un gestor multiagente de incidencias explicado con un mapa: conexiones, herramientas, guardarraíles, trazabilidad y orquestación. Después, un caso entero paso a paso.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <script src="/proyecto/caseflow/tema-previo.js"></script>
@@ -19,12 +19,12 @@
 <meta property="og:image:alt" content="Tres personas trabajando en la oficina, con la lista de casos a la derecha">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/proyecto/caseflow/icono.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/proyecto/caseflow/assets/como-DFnkn0A_.js"></script>
+  <script type="module" crossorigin src="/proyecto/caseflow/assets/como-8nw9bPjl.js"></script>
   <link rel="modulepreload" crossorigin href="/proyecto/caseflow/assets/tema-DOj3uesy.js">
   <link rel="modulepreload" crossorigin href="/proyecto/caseflow/assets/escena-rLGxSneR.js">
   <link rel="modulepreload" crossorigin href="/proyecto/caseflow/assets/esquema-DFqgFMqZ.js">
   <link rel="stylesheet" crossorigin href="/proyecto/caseflow/assets/tema-whSrG1tT.css">
-  <link rel="stylesheet" crossorigin href="/proyecto/caseflow/assets/como-DirWwzLc.css">
+  <link rel="stylesheet" crossorigin href="/proyecto/caseflow/assets/como-Ca-0fms4.css">
 </head>
 <body class="pagina-como">
 <a class="salto" href="#contenido">Ir al contenido</a>
@@ -35,12 +35,108 @@
 </header>
 
 <main id="contenido">
+<div class="recorrido conceptual" id="conceptual">
+  <div class="fondo-mapa"><div class="escenario" aria-hidden="true"><div class="lienzo-mapa" id="mapa"></div></div></div>
+
+  <section class="capitulo portada ancho">
+    <div class="texto">
+      <h1>Muchas incidencias a la vez, cada una en su idioma</h1>
+      <p class="entrada">Una persona las atiende de una en una. CaseFlow es un gestor multiagente: varias IA se reparten los casos y un servidor decide qué pueden hacer.</p>
+    </div>
+  </section>
+
+  <section class="capitulo ancho">
+    <div class="texto">
+      <h2>Un gestor y cinco responsabilidades</h2>
+      <p>El gestor es un servidor. Conecta a los agentes, les presta herramientas, les pone límites, apunta lo que hacen y reparte el trabajo.</p>
+    </div>
+  </section>
+
+  <section class="capitulo" id="conexiones">
+    <div class="texto">
+      <h2>Conexiones</h2>
+      <p>El avatar es la cara. Detrás hay un agente, que lleva un caso cada vez. Y detrás del agente, el modelo que piensa: ChatGPT, Claude o Gemini.</p>
+      <p class="tecnico">A ChatGPT se le llama por su API, Responses. Claude y Gemini trabajan con su programa oficial y piden las herramientas por MCP, un protocolo común. Por dentro, los tres cumplen el mismo contrato, así que el resto del programa no sabe con cuál habla.</p>
+      <pre translate="no"><code>Sol     ChatGPT  Responses API
+Sonnet  Claude   Claude Code + MCP
+Helium  Gemini   Antigravity + MCP</code></pre>
+    </div>
+  </section>
+
+  <section class="capitulo" id="herramientas">
+    <div class="texto">
+      <h2>Herramientas</h2>
+      <p>El agente no ve la base de datos. Tiene once operaciones de la tienda y nada más: unas consultan, otras tramitan y otras contestan al cliente y cierran.</p>
+      <p class="tecnico">Cada herramienta tiene un nombre y unos argumentos definidos. El modelo elige una y los rellena. Quien la ejecuta es el servidor.</p>
+      <pre translate="no"><code>crear_devolucion
+{ "pedido": "CB-1006",
+  "sku": "CB-JER-01-S",
+  "motivo": "gusto" }</code></pre>
+    </div>
+  </section>
+
+  <section class="capitulo" id="guardarrailes">
+    <div class="texto">
+      <h2>Guardarraíles</h2>
+      <p>El agente propone y el servidor acepta o declina, siguiendo el reglamento de la tienda. Si un reembolso pasa de 100 €, decide una persona.</p>
+      <p class="tecnico">Las normas están en el código, no en el prompt. Un cliente puede convencer al modelo, pero el modelo no puede saltarse una comprobación. El rechazo le llega como un error con su motivo, y con eso cambia de plan.</p>
+      <pre translate="no"><code>{ "error": {
+    "codigo": "requiere_aprobacion",
+    "mensaje": "Más de 100,00 € necesita
+      la firma de una persona…" } }</code></pre>
+    </div>
+  </section>
+
+  <section class="capitulo" id="trazabilidad">
+    <div class="texto">
+      <h2>Trazabilidad</h2>
+      <p>De cada caso se puede saber qué hizo cada agente, cuándo, y qué norma lo paró si algo se rechazó.</p>
+      <p class="tecnico">Cada llamada se guarda con su agente, sus argumentos y su resultado. Si cambia datos, el cambio y su registro van en la misma transacción de SQLite: o se guardan los dos o ninguno. Los eventos se añaden y no se corrigen.</p>
+      <pre translate="no"><code>{ "agente": "chatgpt", "caso": 5,
+  "tipo": "herramienta.resultado",
+  "datos": {
+    "herramienta": "emitir_reembolso",
+    "ok": false, … } }</code></pre>
+    </div>
+  </section>
+
+  <section class="capitulo" id="orquestacion">
+    <div class="texto">
+      <h2>Orquestación</h2>
+      <p>El primer agente libre coge el siguiente caso. Si uno queda pendiente de una firma, el agente no espera: sigue con otro. Cuando la persona decide, el caso se reanuda.</p>
+      <p class="tecnico">Primero van los urgentes y luego, por orden de llegada. Elegir un caso y apuntárselo es una sola transacción, así que dos agentes nunca cogen el mismo. Tras la firma lo retoma quien lo llevaba, si sigue conectado; si no, cualquiera.</p>
+    </div>
+  </section>
+
+  <section class="capitulo" id="estados">
+    <div class="texto">
+      <h2>Los estados de un caso</h2>
+      <p>Un caso está siempre en uno de estos cinco. Sigue la ficha: es un caso que necesita firma, vuelve a la cola y termina resuelto.</p>
+      <p class="tecnico"><strong>Denegado no es un fallo técnico.</strong> Denegar es resolver con un no: el cliente recibe su respuesta y el caso se cierra. Fallido es que algo se ha roto, por ejemplo que el modelo no contesta. Se reintenta solo una vez y, si vuelve a pasar, queda a la vista para repetirlo.</p>
+    </div>
+  </section>
+
+  <section class="capitulo" id="stack">
+    <div class="texto">
+      <h2>Con qué está hecho</h2>
+      <p>Rust para el servidor, SQLite para guardar la tienda y el registro, y Three.js para dibujar la oficina.</p>
+      <p class="tecnico">Todo corre en un solo programa, en este ordenador. Lo único que sale a internet es la conversación con cada modelo, y va con la suscripción de cada cuenta, sin claves de API.</p>
+    </div>
+  </section>
+
+  <section class="capitulo ancho">
+    <div class="texto">
+      <h2>El sistema entero, de un vistazo</h2>
+    </div>
+  </section>
+</div>
+
 <div class="recorrido" id="recorrido">
   <div class="escenario" aria-hidden="true"><canvas id="oficina"></canvas></div>
 
   <section class="capitulo portada">
     <div class="texto">
-      <h1>Qué pasa desde que escribe un cliente hasta que suena la campana</h1>
+      <h2>Qué pasa desde que escribe un cliente hasta que suena la campana</h2>
       <p class="entrada">En la mesa hay hasta tres personas, y cada una es una IA distinta: Sol es ChatGPT, Sonnet es Claude y Helium es Gemini. Deciden qué hacer, pero no tocan nada: lo piden, y un servidor escrito en Rust comprueba si pueden. Baja y acompaña a Sol en un caso.</p>
       <ul class="indice" aria-label="En esta página"><li><a href="#piezas">Las piezas</a></li><li><a href="#cronometro">Un caso cronometrado</a></li><li><a href="#decisiones">Las decisiones</a></li><li><a href="#preguntas">Preguntas difíciles</a></li><li><a href="#hecho">Cómo se hizo</a></li></ul>
     </div>
