@@ -59,18 +59,51 @@
     const cuadro = () => new Promise(ok => requestAnimationFrame(ok));
     const cuando = (evento, donde, ya) => new Promise(ok => { if (ya()) ok(); else donde.addEventListener(evento, ok, { once: true }); });
 
+    // Lo que la primera vez se atasca: las sombras de las capturas de PERA y la escena de la Alhambra (la gráfica
+    // compila sus efectos) y el panel de BookAF (un SVG con cientos de textos que hay que colocar). Se visitan detrás del telón, a su
+    // tamaño real, y luego ya salen hechas. Con ahorro de datos no se adelanta nada.
+    const VISITAS = ['#alhambra', '.pera-showcase', '#bookaf'];     // la peor primero, por si falta tiempo
+    let visitando = false;
+    async function visitar() {
+        const red = navigator.connection;
+        if (red && red.saveData) return;
+        visitando = true;
+        for (let i = 0; i < VISITAS.length && !acabada && performance.now() < 6500; i++) {
+            const sitio = document.querySelector(VISITAS[i]);
+            if (!sitio) continue;
+            // Lo que espera a aparecer con el scroll se enseña sólo mientras dura la visita (styles.css)
+            sitio.classList.add('de-visita');
+            const caja = sitio.getBoundingClientRect();
+            window.scrollTo(0, window.scrollY + caja.top + (caja.height - window.innerHeight) / 2);
+            await cuadro();
+            const cerca = img => { const r = img.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
+            const fotos = [...sitio.querySelectorAll('img')].filter(cerca).map(img => { img.loading = 'eager'; return img.decode ? img.decode().catch(() => {}) : 0; });
+            await Promise.race([Promise.all(fotos), pausa(700)]);
+            for (let n = 0; n < 2; n++) await cuadro();
+            sitio.classList.remove('de-visita');
+            avanzar(0.8 + 0.12 * (i + 1) / VISITAS.length);
+        }
+        window.scrollTo(0, 0);
+        visitando = false;
+        await cuadro();
+    }
+
     async function preparar() {
         await cuando('DOMContentLoaded', document, () => document.readyState !== 'loading');
         avanzar(0.6);
         await Promise.race([Promise.all([cuando('load', window, () => document.readyState === 'complete'), document.fonts ? document.fonts.ready : 0]), pausa(4000)]);
         avanzar(0.8);
-        if (portada.ensayar && window.scrollY < 10 && performance.now() < 6000) await portada.ensayar(cuadro, () => acabada);
+        if (window.scrollY < 10) {
+            await visitar();
+            if (portada.ensayar && performance.now() < 6500) await portada.ensayar(cuadro, () => acabada);
+        }
         avanzar(1);
         await dibujada;
     }
     function abrir() {
         if (acabada) return;
         acabada = true;
+        if (visitando) { window.scrollTo(0, 0); document.querySelectorAll('.de-visita').forEach(e => e.classList.remove('de-visita')); }
         window.removeEventListener('wheel', quieta);
         window.removeEventListener('touchmove', quieta);
         try { sessionStorage.setItem('portada-vista', '1'); } catch (error) { /* sin almacenamiento */ }

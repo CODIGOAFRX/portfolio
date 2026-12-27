@@ -126,6 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const observer = new IntersectionObserver((entries, observer) => {
+        // La carga pasa a escondidas por algunas secciones (carga.js): eso no cuenta como verlas
+        if (document.documentElement.classList.contains('cargando')) return;
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('show-element');

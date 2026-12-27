@@ -214,7 +214,7 @@
     // Ensayo de la escena detrás del telón de la carga: la primera vez que se pinta cada cosa es la cara
     // (sombreadores, letras a cada tamaño), y así ya ha pasado cuando llega el scroll de verdad
     portada.ensayar = async (cuadro, cancelado) => {
-        for (const p of [0.03, 0.08, 0.1, 0.115, 0.13, 0.145, 0.16, 0.19, 0.22, 0.3, 0.39, 0.46, 0.53, 0.6, 0.68, 0.78, 0.8, 0.82, 0.86, 0.875, 0.89, 0.905, 0.92, 0.94, 0.96, 1]) {
+        for (const p of [0.04, 0.1, 0.13, 0.17, 0.22, 0.39, 0.46, 0.6, 0.79, 0.87, 0.9, 0.95]) {
             render(p);
             if (portada.pintar) portada.pintar();
             await cuadro();

@@ -22,13 +22,16 @@
     // ---------- lo que depende de si la portada está a la vista ----------
     const navbar = document.querySelector('.navbar');
     const globo = document.querySelector('.page-globe');
-    let final = 0, barra = 0, encima = null, luzGlobo = '';
+    let final = 0, barra = 0, encima = null, opaca = null, luzGlobo = '';
     function alDesplazar() {
         const fin = final - window.scrollY;
-        // La barra va en negro sobre la portada; el globo de la página espera a que se vaya
+        // Sobre la portada la barra es transparente, salvo cuando ésta ya se mueve y su texto le pasa por debajo.
+        // El globo de la página espera a que se vaya
         const ahora = fin > barra, luz = clamp(1.15 - fin / window.innerHeight * 1.5).toFixed(3);
         // Se llama en cada paso del scroll de toda la página: sólo se toca el documento si algo cambia
         if (navbar && ahora !== encima) navbar.classList.toggle('sobre-portada', encima = ahora);
+        const fondo = fin < window.innerHeight - 2;
+        if (navbar && fondo !== opaca) navbar.classList.toggle('con-fondo', opaca = fondo);
         if (globo && luz !== luzGlobo) globo.style.setProperty('--intro-globe', luzGlobo = luz);
     }
     const situar = () => { final = hero.offsetTop + hero.offsetHeight; barra = navbar ? navbar.offsetHeight : 0; alDesplazar(); };
@@ -73,6 +76,7 @@ uniform vec2 uGiro;
 uniform float uPaso;
 uniform ivec2 uTrama;
 uniform vec3 uColor[6];
+uniform vec2 uBarra;         // alto de la barra en píxeles reales y cuánto se apaga la luz detrás
 out vec4 color;
 void main() {
     vec2 q = vec2(gl_FragCoord.x, uTam.y - gl_FragCoord.y) - uTam * .5;
@@ -93,6 +97,9 @@ void main() {
     }
     vec3 k = uColor[0];
     for (int n = 0; n < 5; n++) k = mix(k, uColor[n + 1], tinta[n]);
+    // El dibujo sigue hasta el borde; detrás de los enlaces sólo pierde luz, sin corte
+    float y = uTam.y - gl_FragCoord.y;
+    k *= mix(1., mix(.27, 1., smoothstep(uBarra.x * .5, uBarra.x * 2.5, y)), uBarra.y);
     color = vec4(mix(k, vec3(1.), papel), 1.);
 }`;
 
@@ -115,7 +122,7 @@ void main() {
         [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
             [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
             .forEach(([clave, valor]) => gl.texParameteri(gl.TEXTURE_2D, clave, valor));
-        u = Object.fromEntries(['uTam', 'uGiro', 'uPaso', 'uTrama', 'uColor'].map(n => [n, gl.getUniformLocation(programa, n)]));
+        u = Object.fromEntries(['uTam', 'uGiro', 'uPaso', 'uTrama', 'uColor', 'uBarra'].map(n => [n, gl.getUniformLocation(programa, n)]));
         gl.uniform3fv(u.uColor, COLORES.flatMap(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)));
         gl.uniform2f(u.uGiro, COS, SEN);
         return true;
@@ -248,6 +255,7 @@ void main() {
 
     function pintar(t) {
         componer(t);
+        gl.uniform2f(u.uBarra, Math.max(barra, 56) * canvas.width / W, techo);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, filas, gl.RGBA, gl.FLOAT, datos);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -255,7 +263,7 @@ void main() {
     // ---------- bucle ----------
     let cuadro = 0, ultimo = 0, pintado = 0, tiempo = 6, aLaVista = true, abierto = 0, fasePintada = -1;
     const PASO_T = 1 / 120;
-    let naciendo = false;
+    let naciendo = false, techo = 1;            // techo: cuánto se apaga la luz bajo la barra
     portada.pintar = () => pintar(tiempo);
     portada.nacer = () => {
         nace = 0; altura.fill(0); vel.fill(0);
@@ -297,8 +305,11 @@ void main() {
             resto = Math.min(resto + dt, 0.026);
             while (resto >= PASO_T) { avanzar(PASO_T); resto -= PASO_T; }
         }
+        // Al esconderse la barra, la luz vuelve hasta el borde
+        const meta = navbar && navbar.style.transform === 'translateY(-100%)' ? 0 : 1, moviendo = Math.abs(meta - techo) > 0.004;
+        techo = moviendo ? techo + (meta - techo) * Math.min(1, dt * 5) : meta;
         // En calma la forma cambia tan despacio que basta con la mitad de fotogramas
-        const activo = viva > 0 || (portada.fase || 0) !== fasePintada;
+        const activo = viva > 0 || moviendo || (portada.fase || 0) !== fasePintada;
         if (activo || ahora - pintado > 31) { pintar(tiempo); pintado = ahora; fasePintada = portada.fase || 0; }
         pedir();
     }

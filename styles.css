@@ -2954,6 +2954,14 @@ html.carga-fuera .carga {
     to { opacity: 0; visibility: hidden; }
 }
 
+/* Secciones que la carga visita detrás del telón: visibles aunque aún no les toque aparecer */
+.de-visita,
+.de-visita .hidden-element {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
 /* La barra de desplazamiento ya está desde el principio: al aparecer movería los puntos */
 html.cargando {
     overflow-y: scroll;
@@ -2986,18 +2994,24 @@ html.has-intro.naciendo:not(.cargando) .scroll-cue {
     from { opacity: 0; }
 }
 
-/* La barra, en negro mientras tiene la portada debajo (puntos.js quita la clase al salir) */
+/* Sobre la portada la barra no tiene fondo: los puntos llegan hasta arriba y puntos.js les baja la luz detrás
+   de los enlaces. Sólo se pone negra (.con-fondo) cuando el texto de la cabecera le pasa por debajo. */
 .navbar {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--duration-fast) var(--ease-smooth-out), border-color var(--duration-fast) var(--ease-smooth-out);
 }
 
 .navbar.sobre-portada {
     --text-primary: #ffffff;
-    --border-color: #292929;
-    background-color: #000000;
+    --border-color: transparent;
+    background-color: transparent;
     /* Desenfocar un fondo que se mueve en cada fotograma sale muy caro */
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+}
+
+.navbar.sobre-portada.con-fondo {
+    --border-color: #292929;
+    background-color: #000000;
 }
 
 html.has-intro .hero {
