@@ -1,0 +1,4 @@
+Esta demo ejecuta PHP 8.3 compilado a WebAssembly por el proyecto WordPress Playground (GPL-2.0 o posterior).
+Código: https://github.com/WordPress/wordpress-playground (paquetes @php-wasm/universal y @php-wasm/web-8-3, 3.1.72)
+Código de la demo, con la misma licencia: https://github.com/CODIGOAFRX/portfolio/tree/main/scripts/demo-leads
+PhpSpreadsheet y php-jwt: licencias MIT y BSD-3. Tipografía Archivo: SIL Open Font License 1.1.

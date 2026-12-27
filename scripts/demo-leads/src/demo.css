@@ -1,0 +1,21 @@
+@font-face { font-family: 'Heuvel Grotesk'; src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Helvetica Neue'; src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+.demo-barra { display: flex; align-items: center; gap: 8px 20px; min-height: 48px; padding: 6px max(20px, calc((100vw - 1400px) / 2)); background: #1F201D; color: #fff; font: 500 14px/1.35 'Helvetica Neue', Arial, sans-serif; }
+.demo-barra a { color: #fff; text-underline-offset: 4px; }
+.demo-barra p { margin: 0 auto 0 0; }
+.demo-barra p span { color: #d3d4cd; }
+.demo-barra button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.demo-barra button:disabled { opacity: .5; cursor: default; }
+.demo-vista { display: flex; padding: 2px; border-radius: 19px; background: #3a3c37; }
+.demo-vista [aria-pressed=true] { background: #00FF81; color: #1F201D; }
+.demo-reiniciar { text-decoration: underline; text-underline-offset: 4px; }
+.demo-barra :focus-visible { outline: 3px solid #00FF81; outline-offset: 2px; }
+#telon { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: calc(100dvh - 48px); padding: 24px; text-align: center; font-family: 'Helvetica Neue', Arial, sans-serif; color: #1F201D; }
+#telon p { margin: 0; max-width: 46ch; }
+#telon-texto { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.telon-nota { color: #5c5d57; }
+.telon-linea { width: min(420px, 80vw); height: 10px; margin-bottom: 12px; border-radius: 5px; background: #E2E2DC; overflow: hidden; }
+.telon-linea i { display: block; height: 100%; border-radius: 5px; background: #1F201D; transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
+[data-mal] .telon-linea { display: none; }
+.demo-aviso { position: fixed; z-index: 999; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 14px 20px; border-radius: 0 16px 0 16px; background: #1F201D; color: #fff; font: 600 15px/1.4 'Helvetica Neue', Arial, sans-serif; }
+@media (max-width: 760px) { .demo-barra { flex-wrap: wrap; } .demo-barra p { order: 5; flex-basis: 100%; font-size: 13px; } .demo-vista { margin-left: auto; } .demo-reiniciar { display: none; } }

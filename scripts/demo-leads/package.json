@@ -1,0 +1,15 @@
+{
+  "name": "demo-leads",
+  "private": true,
+  "type": "module",
+  "description": "Construye /proyecto/leads/demo: la interfaz y el backend PHP de Leads ejecutándose en el navegador, con datos inventados.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "node construir.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@php-wasm/universal": "^3.1.72",
+    "@php-wasm/web-8-3": "^3.1.72"
+  }
+}

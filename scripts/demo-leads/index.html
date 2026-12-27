@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo de Leads · Estación Diseño</title>
+<meta name="description" content="La aplicación del equipo comercial, con datos inventados y funcionando entera en tu navegador.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F201D">
+<link rel="icon" type="image/png" href="/proyecto/leads/favicon.png">
+<link rel="canonical" href="https://www.pedrogomez.dev/proyecto/leads">
+</head>
+<body>
+<header class="demo-barra" id="barra">
+  <a href="/proyecto/leads">Volver</a>
+  <p><strong>Demo.</strong> <span>Todos los datos son inventados y no se envía nada.</span></p>
+  <div class="demo-vista" role="group" aria-label="Quién usa la aplicación">
+    <button type="button" data-rol="comercial" aria-pressed="true" disabled>Comercial</button>
+    <button type="button" data-rol="admin" aria-pressed="false" disabled>Administración</button>
+  </div>
+  <button type="button" class="demo-reiniciar" id="reiniciar">Empezar de nuevo</button>
+</header>
+<div id="telon" role="status">
+  <div class="telon-linea" aria-hidden="true"><i id="avance"></i></div>
+  <p id="telon-texto">Descargando la aplicación</p>
+  <p class="telon-nota">La interfaz y el servidor se ejecutan en tu navegador. La primera vez tarda unos segundos.</p>
+</div>
+<div id="root"></div>
+<p class="demo-aviso" id="aviso" role="status" hidden></p>
+<noscript><p>La demo necesita JavaScript.</p></noscript>
+<script type="module" src="/src/entrada.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Biblioteca de Estación Diseño · Pedro Gómez</title>
+<meta name="description" content="El catálogo de la biblioteca de Estación Diseño: buscar, reservar y devolver libros. Cómo funciona y cómo está hecha.">
+<meta name="theme-color" content="#8ce5ff">
+<link rel="icon" type="image/png" href="/proyecto/biblioteca/favicon.png">
+<link rel="canonical" href="https://www.pedrogomez.dev/proyecto/biblioteca">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Pedro Gómez">
+<meta property="og:title" content="La Biblioteca de Estación Diseño">
+<meta property="og:description" content="El catálogo de la biblioteca de Estación Diseño: buscar, reservar y devolver libros. Cómo funciona y cómo está hecha.">
+<meta property="og:url" content="https://www.pedrogomez.dev/proyecto/biblioteca">
+<meta property="og:image" content="https://www.pedrogomez.dev/proyecto/biblioteca/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/proyecto/estacion/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/proyecto/estacion/estacion.css?v=20261227">
+<script src="/proyecto/estacion/estacion.js?v=20261227" defer></script>
+</head>
+<body style="--acento: #8ce5ff">
+<a class="saltar" href="#como-funciona">Ir al contenido</a>
+<header class="barra">
+  <a href="/#production" aria-label="Volver al portfolio de Pedro Gómez"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4 3 9l5 5"/></svg>Pedro Gómez</a>
+  <nav aria-label="Secciones"><a href="#como-funciona">Cómo funciona</a><a href="#recorrido">El camino de un libro</a><a href="#por-dentro">Por dentro</a></nav>
+  <a class="boton" href="https://biblioteca.estaciondiseno.es/" target="_blank" rel="noopener noreferrer">Visitar la web</a>
+</header>
+<main class="via">
+  <div class="rail" aria-hidden="true"><i></i></div>
+
+  <section class="parada portada">
+    <div class="cartel">
+      <h1>Los libros de la escuela, a mano de todos</h1>
+      <p class="lema">Más de 1.100 libros, revistas y proyectos de fin de estudios en un catálogo que se consulta sin cuenta y desde el que el alumnado reserva.</p>
+      <div class="acciones"><a class="boton" href="https://biblioteca.estaciondiseno.es/" target="_blank" rel="noopener noreferrer">Visitar la web original</a><a class="boton hueco" href="#como-funciona">Cómo funciona</a></div>
+      <p class="aparte">Está abierta: se entra como invitado y se puede mirar todo el catálogo.</p>
+    </div>
+    <figure class="ventana"><img src="/proyecto/biblioteca/media/libros.webp" width="1800" height="1125" fetchpriority="high" alt="Catálogo de libros con el buscador y las fichas, cada una con su título en grande sobre un color"></figure>
+  </section>
+
+  <section class="parada">
+    <h2>Una biblioteca, tres maneras de entrar</h2>
+    <p class="entradilla">Cada persona ve sólo lo que necesita. Los permisos los comprueba el servidor, no la pantalla.</p>
+    <ul class="tres">
+        <li><h3>Invitado</h3><p>Busca en el catálogo sin registrarse. No puede cambiar nada.</p></li>
+        <li><h3>Alumnado</h3><p>Reserva un libro, ve cuántos días le quedan y cancela si ya no lo quiere.</p></li>
+        <li><h3>Biblioteca</h3><p>Entrega, recoge, da de alta libros y ve quién tiene cada uno.</p></li>
+    </ul>
+  </section>
+
+  <section class="parada" id="como-funciona">
+    <h2>Cómo funciona</h2>
+    <div class="pasos">
+      <div class="mirador" aria-hidden="true"><div class="ventana">
+            <img class="sale" src="/proyecto/biblioteca/media/fichas.webp" width="1800" height="1125" loading="lazy" alt="">
+            <img src="/proyecto/biblioteca/media/proyectos.webp" width="1800" height="1125" loading="lazy" alt="">
+            <img src="/proyecto/biblioteca/media/compromiso.webp" width="1800" height="1125" loading="lazy" alt="">
+            <img src="/proyecto/biblioteca/media/reservado.webp" width="1800" height="1125" loading="lazy" alt="">
+            <img src="/proyecto/biblioteca/media/reservas.webp" width="1800" height="1125" loading="lazy" alt="">
+      </div></div>
+      <ol>
+        <li class="paso" data-color="#8ce5ff">
+          <h3>Se busca</h3>
+          <p>Por título, ISBN o referencia, con filtros por autor, editorial o año. Los libros sin portada se enseñan con su título en grande, así el catálogo nunca tiene huecos.</p>
+          <img src="/proyecto/biblioteca/media/fichas.webp" width="1800" height="1125" loading="lazy" alt="Fichas de libros con su estado, disponible o reservado, y su ubicación en la estantería">
+        </li>
+        <li class="paso" data-color="#d06efa">
+          <h3>También los proyectos</h3>
+          <p>Los trabajos de fin de grado y de máster están en el mismo catálogo, con su especialidad y su localizador.</p>
+          <img src="/proyecto/biblioteca/media/proyectos.webp" width="1800" height="1125" loading="lazy" alt="Catálogo de proyectos de fin de estudios">
+        </li>
+        <li class="paso" data-color="#00ff81">
+          <h3>Se reserva</h3>
+          <p>Antes de confirmar se acepta el compromiso de préstamo: devolverlo en el mismo estado o hacerse cargo de él.</p>
+          <img src="/proyecto/biblioteca/media/compromiso.webp" width="1800" height="1125" loading="lazy" alt="Ventana de reserva con el curso y el compromiso de préstamo">
+        </li>
+        <li class="paso" data-color="#ffff82">
+          <h3>Se recoge</h3>
+          <p>Desde el día siguiente, en recepción. A la biblioteca le llega un correo con cada reserva nueva.</p>
+          <img src="/proyecto/biblioteca/media/reservado.webp" width="1800" height="1125" loading="lazy" alt="Aviso de reserva hecha: se puede recoger a partir de mañana">
+        </li>
+        <li class="paso" data-color="#ffa83d">
+          <h3>Se gestiona</h3>
+          <p>Un botón para marcar que lo ha recogido y otro para la devolución. Una cuenta atrás enseña lo que queda de cada préstamo.</p>
+          <img src="/proyecto/biblioteca/media/reservas.webp" width="1800" height="1125" loading="lazy" alt="Panel de reservas con las pendientes de recogida y sus botones">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="parada" id="recorrido">
+    <h2>El camino de un libro</h2>
+    <p class="entradilla">Mientras está reservado o prestado, nadie más puede pedirlo. El préstamo empieza al recogerlo, no al reservarlo.</p>
+    <div class="plano"><svg viewBox="0 0 1180 330" role="img" aria-label="Un libro disponible se reserva y queda por recoger. Al recogerlo empiezan siete días de préstamo. Al devolverlo vuelve a estar disponible. Si no se recoge, se anula y también queda disponible."><defs><marker id="p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M1 1l7 4-7 4z" fill="#1f201d"/></marker><marker id="q" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l7 4-7 4z" fill="#1f201d"/></marker></defs>
+<path class="linea" d="M236 81H372" marker-end="url(#p)"/><path class="linea" d="M596 81H736" marker-end="url(#p)"/><path class="linea" d="M960 81H1010" marker-end="url(#p)"/>
+<path class="linea" d="M1096 112V258Q1096 276 1078 276H138Q120 276 120 258V126" marker-end="url(#p)"/><path class="linea fina" d="M490 112V196H180V126" marker-end="url(#q)"/>
+<g><path d="M4 50h210a22 22 0 0 1 22 22v40h-210a22 22 0 0 1-22-22z" fill="#00ff81" stroke="#1f201d" stroke-width="4"/><text x="120.0" y="88.0">Disponible</text></g><g><path d="M386 50h188a22 22 0 0 1 22 22v40h-188a22 22 0 0 1-22-22z" fill="#ffff82" stroke="#1f201d" stroke-width="4"/><text x="491.0" y="88.0">Por recoger</text></g><g><path d="M750 50h188a22 22 0 0 1 22 22v40h-188a22 22 0 0 1-22-22z" fill="#ffa83d" stroke="#1f201d" stroke-width="4"/><text x="855.0" y="88.0">En préstamo</text></g><g><path d="M1024 50h128a22 22 0 0 1 22 22v40h-128a22 22 0 0 1-22-22z" fill="#8ce5ff" stroke="#1f201d" stroke-width="4"/><text x="1099.0" y="88.0">Devuelto</text></g>
+<text class="apunte" x="304" y="58">reserva</text><text class="apunte" x="666" y="58">lo recoge</text><text class="apunte" x="855" y="146">7 días, con cuenta atrás</text><text class="apunte" x="336" y="186">no lo recoge o cancela</text><text class="apunte" x="608" y="264">vuelve a la estantería</text></svg><ol class="plano-lista"><li style="--c:#00ff81"><b>Disponible</b>Cualquiera lo ve en el catálogo.</li><li style="--c:#ffff82"><b>Por recoger</b>Reservado. Se recoge desde el día siguiente. Si no se recoge o se cancela, vuelve a estar disponible.</li><li style="--c:#ffa83d"><b>En préstamo</b>Siete días desde que se recoge.</li><li style="--c:#8ce5ff"><b>Devuelto</b>Otra vez en la estantería.</li></ol></div>
+  </section>
+
+  <section class="parada">
+    <h2>Las reglas del préstamo</h2>
+    <dl class="reglas">
+        <div><dt>1</dt><dd><strong>Libro por persona</strong>Hasta que no se devuelve, no se puede reservar otro.</dd></div>
+        <div><dt>7 días</dt><dd><strong>De préstamo</strong>Cuentan desde que se recoge. Si se pasa el plazo, se ve cuánto lleva de retraso.</dd></div>
+        <div><dt>Mañana</dt><dd><strong>Se puede recoger</strong>La biblioteca tiene un día para prepararlo.</dd></div>
+        <div><dt>CSV</dt><dd><strong>Para llevárselo todo</strong>El catálogo entero se exporta a una hoja de cálculo, con el estado de cada libro.</dd></div>
+        <div><dt>JPG</dt><dd><strong>Las portadas, en bloque</strong>Se suben muchas a la vez: cada una busca su libro por la referencia que lleva en el nombre.</dd></div>
+        <div><dt>PDF</dt><dd><strong>Dentro de la web</strong>Los documentos escaneados se leen sin descargar nada.</dd></div>
+    </dl>
+  </section>
+
+  <section class="parada">
+    <div class="bolsillo">
+      <div><h2>Delante de la estantería</h2><p class="entradilla">Se consulta con el móvil en la mano, buscando el libro. Cada ficha dice en qué estantería está.</p></div>
+      <div class="telefono"><img src="/proyecto/biblioteca/media/movil.webp" width="900" height="1948" loading="lazy" alt="Ficha de un libro en el móvil, con su ISBN y la estantería donde está"></div>
+    </div>
+  </section>
+
+  <section class="parada" id="por-dentro">
+    <h2>Por dentro</h2>
+    <div class="dentro" style="--c1:#8ce5ff;--c2:#ffff82;--c3:#ffa83d;--c4:#f2f2ee">
+      <ol class="capas">
+          <li><b>Interfaz</b>React 19, Vite y Tailwind, con la identidad de la escuela.</li>
+          <li><b>API</b>PHP 8 con rutas, controladores y sesiones con JWT.</li>
+          <li><b>Servicios</b>Reservas, importación de Excel, portadas y avisos por correo.</li>
+          <li><b>Datos</b>MariaDB. En local, todo se levanta con Docker.</li>
+      </ol>
+      <div class="texto">
+          <div><h3>Nació en Java y se tradujo a PHP</h3><p>La primera versión era Spring Boot con PostgreSQL. El servidor de la escuela sólo admite PHP, así que reescribí el backend con el mismo contrato y la interfaz siguió funcionando casi igual.</p></div>
+          <div><h3>El catálogo venía de un Excel</h3><p>La importación lee sus hojas y separa libros, revistas y proyectos.</p></div>
+          <div><h3>131 pruebas de backend</h3><p>Cubren reservas, permisos, importación y accesos. La imagen de Docker no se construye si alguna falla.</p></div>
+          <div><h3>Los datos de quien lee</h3><p>Quién tiene cada libro sólo lo ve la biblioteca. Para el resto, el libro aparece como reservado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parada">
+    <h2>Crece con quien la usa</h2>
+    <p class="entradilla">La he ido ampliando desde junio de 2026, y desde septiembre dirigiendo agentes de código.</p>
+    <ol class="fechas">
+        <li><b>Junio de 2026</b><span>Paso de Java a PHP, catálogo de proyectos y visor de PDF.</span></li>
+        <li><b>Septiembre</b><span>Rediseño con la identidad de la escuela, reservas con recogida y pruebas automáticas.</span></li>
+        <li><b>Octubre</b><span>Portadas en bloque, palabras clave y exportación del catálogo.</span></li>
+        <li><b>Diciembre</b><span>Aviso por correo de cada reserva y localizador en los proyectos.</span></li>
+    </ol>
+  </section>
+
+  <section class="final">
+    <h2>Entra y busca un libro</h2>
+    <p>No hace falta cuenta para mirar el catálogo. Es la que usa la escuela cada día.</p>
+    <div class="acciones"><a class="boton" href="https://biblioteca.estaciondiseno.es/" target="_blank" rel="noopener noreferrer">Visitar la web original</a><a class="boton hueco" href="/proyecto/leads">Ver el CRM de la escuela</a></div>
+  </section>
+</main>
+<footer class="pie">Hecho por Pedro Gómez para Estación Diseño, Escuela Superior de Diseño de Granada. Los nombres, teléfonos y correos de las capturas son inventados.</footer>
+</body>
+</html>
