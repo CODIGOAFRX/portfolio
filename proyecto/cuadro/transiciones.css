@@ -84,5 +84,5 @@
 }
 
 /* ---------- Unión con la página de Cuadro ---------- */
-/* La palanca del magnetotérmico es un interruptor (27): mismo rebote, a su escala. */
-#palanca::after { transition: transform var(--toggle-dur) var(--toggle-ease); }
+/* La palanca del magnetotérmico es un interruptor (27). Una palanca de verdad no rebota: baja con la curva común. */
+#palanca::after { transition: transform var(--toggle-dur) var(--ease-smooth-out); }

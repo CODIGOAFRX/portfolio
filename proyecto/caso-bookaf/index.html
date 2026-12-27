@@ -21,7 +21,7 @@
     <link rel="preload" href="/media/bookaf/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/media/bookaf/vt323-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/media/bookaf/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/proyecto/caso-bookaf/bookaf.css?v=20261227">
+    <link rel="stylesheet" href="/proyecto/caso-bookaf/bookaf.css?v=20261227b">
     <link rel="stylesheet" href="/proyecto/caso-bookaf/transiciones.css?v=20261227">
     <script src="/proyecto/caso-bookaf/bookaf.js?v=20261129-nitido" defer></script>
 </head>
@@ -283,7 +283,7 @@
                             <div><span>Balance de efectivo (ΣD − ΣC)</span><strong>0,00 €</strong></div>
                             <div><span>Balance de títulos (ΣD − ΣC)</span><strong>0 títulos</strong></div>
                         </div>
-                        <p class="ledger-chain"><code>prevHash &gt; SHA-256(asiento) &gt; cadena íntegra · append-only</code></p>
+                        <p class="ledger-chain" tabindex="0" role="region" aria-label="Cadena de hashes del ledger"><code>prevHash &gt; SHA-256(asiento) &gt; cadena íntegra · append-only</code></p>
                     </div>
                 </div>
             </div>
@@ -364,7 +364,7 @@
                                 <li class="bk-stamp is-on" data-st="4"><span>5 · Driven</span><b data-st-v="4">Store · OK</b></li>
                             </ol>
 
-                            <p class="corro-trace"><code data-trace>REST &gt; SubmitOrderUseCase &gt; IdempotencyStore.claim · HTTP 201 / Replay 200</code></p>
+                            <p class="corro-trace" tabindex="0" role="region" aria-label="Traza de la orden"><code data-trace>REST &gt; SubmitOrderUseCase &gt; IdempotencyStore.claim · HTTP 201 / Replay 200</code></p>
                         </div>
                     </div>
 
@@ -570,7 +570,7 @@
                     <article class="cell cell-cli reveal">
                         <h3>Dos perfiles y una CLI sobre el mismo núcleo.</h3>
                         <p>Arranca en memoria en ~3 s sin Docker, o con PostgreSQL 17 + Flyway + tabla inmutable <code>ledger_entries</code>. También funciona sin servidor web por terminal con picocli:</p>
-                        <pre><code>java -jar bookaf.jar --spring.profiles.active=cli --spring.main.web-application-type=none submit --account DEMO-1 --ticker BKAF --side BUY --type LIMIT --quantity 10 --price 99.95</code></pre>
+                        <pre tabindex="0" role="region" aria-label="Salida del terminal"><code>java -jar bookaf.jar --spring.profiles.active=cli --spring.main.web-application-type=none submit --account DEMO-1 --ticker BKAF --side BUY --type LIMIT --quantity 10 --price 99.95</code></pre>
                     </article>
                     <article class="cell cell-stack reveal">
                         <h3>Mapa de tecnologías y función</h3>

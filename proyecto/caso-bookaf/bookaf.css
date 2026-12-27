@@ -333,7 +333,7 @@ code { font-family: var(--mono); font-size: .84em; }
 .flow-step::before { content: ''; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; margin-top: -54px; background: var(--suelo); border: 2px solid var(--linea-f); transition: background-color .25s, border-color .25s; }
 .step-k { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-bottom: 6px; }
 .flow-step h3 { font-size: clamp(26px, 2.8vw, 36px); color: var(--suave); transition: color .25s; }
-.flow-step p { margin-top: 12px; color: var(--tinta); max-width: 29rem; opacity: .7; transition: opacity .25s; }
+.flow-step p { margin-top: 12px; color: var(--tinta); max-width: 29rem; opacity: .82; transition: opacity .25s; }
 .flow-step code { padding: 1px 5px; background: var(--papel); border: 1px solid var(--linea-f); color: var(--tinta); }
 .flow-step.is-active { border-color: var(--tinta); }
 .flow-step.is-active::before { background: var(--teal); border-color: var(--tinta); }

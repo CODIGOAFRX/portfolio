@@ -92,8 +92,9 @@ button.accion.peligro { border-color: var(--mal); color: var(--mal); }
 .nodo.mal i { border-color: var(--mal); }
 .nodo.cliente { border-color: transparent; background: none; }
 .nodo.cliente:hover, .nodo.cliente[aria-pressed=true] { border-color: var(--linea); }
-/* Se atenúa el contenido, no la caja: si no, los cables se ven a través. */
-.elegido .nodo:not(.toca) > * { opacity: .45; }
+/* Se atenúa el contenido, no la caja: si no, los cables se ven a través. El texto baja de tono sin dejar de leerse. */
+.elegido .nodo:not(.toca) b { color: var(--suave); font-weight: 400; }
+.elegido .nodo:not(.toca) i { opacity: .45; }
 .de-pie .region h2 { padding-left: 46px; }
 
 #ficha { width: 316px; overflow: auto; padding: 20px 24px; background: var(--plano); border-left: 1px solid var(--linea); }

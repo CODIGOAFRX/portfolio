@@ -1,6 +1,6 @@
-import { fuente } from './fuente.js?v=202612271526';
-import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612271526';
-import { mirar, repintarFilas } from './transiciones.js?v=202612271526';
+import { fuente } from './fuente.js?v=202612271603';
+import { CARRILES, GIRO, logo, minutosVisibles, pausar, pianola, quieto } from './dibujo.js?v=202612271603';
+import { mirar, repintarFilas } from './transiciones.js?v=202612271603';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -216,7 +216,7 @@ function cajaDe(p, vivo, semanal) {
     ${reparto(ss, total || 1)}
     <div class="lineas">${Object.keys(NOMBRES).map((s) => {
     const n = v(ss[s]); const cifra = `<span class="n${n ? '' : ' mudo'}">${n ? tok(n) : '0'}</span>`;
-    return p.existe && sitios(s).length ? `<button type="button" data-foco="${s}${e}" data-con="${s}" data-de="${e}" aria-label="Abrir un chat de ${NOMBRES[s]} en ${esc(p.nombre)}. Lleva ${tok(n)} tokens">${srv(s)}${cifra}<span class="abre">Abrir chat</span>${FLECHA}</button>` : `<p>${srv(s)}${cifra}</p>`;
+    return p.existe && sitios(s).length ? `<button type="button" data-foco="${s}${e}" data-con="${s}" data-de="${e}">${srv(s)} ${cifra}<span class="oculto"> tokens. Abrir chat en ${esc(p.nombre)}</span><span class="abre" aria-hidden="true">Abrir chat</span>${FLECHA}</button>` : `<p>${srv(s)}${cifra}</p>`;
   }).join('')}</div>`;
 }
 
