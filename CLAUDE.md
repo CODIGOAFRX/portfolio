@@ -14,12 +14,15 @@ Cloudflare en `worker/`. Todo el texto de la web y de los comentarios va en espa
 | Archivo | Escena |
 |---|---|
 | `intro-boot.js` + `intro.js` | Intro «Corte transversal»: el nombre se parte y por la abertura se cuenta en qué trabaja Pedro (frontend, backend, IA y sistemas multiagente). Los textos están en `OFICIOS`. **Ahí no van proyectos ni capturas:** Pedro lo descartó |
+| `letra.js` + `carga.js` + `carga-hilo.js` | Carga inicial: la P de Pedro escrita con los puntos del fondo, que al acabar se abre y se convierte en él. Cada tramo espera a algo real (página, tipografías) y al final ensaya la portada detrás del telón para que el primer scroll ya vaya fluido. La dibuja un hilo aparte. `intro-boot.js` decide si sale: al llegar y al recargar, no al volver en la misma visita ni con un enlace a una sección. Tope de 8 segundos |
 | `figuras.js` | Las cuatro figuras de esa abertura, hechas con puntos con WebGL. El scroll los lleva de una a otra, una señal roja recorre cada dibujo y el ratón los aparta. Cada figura es una función (`interfaz`, `servicios`, `red`, `agentes`) en el mismo orden que `OFICIOS` |
 | `puntos.js` | Fondo de la portada: degradado de malla con puntos de imprenta (WebGL 2) que ondulan al paso del ratón. Está presente en toda la portada, mide dónde cae el texto para dejarlo sobre lo oscuro y se funde abajo con la página blanca |
 | `hilo.js` | «Lo que sé, conectado», entre AFR-MIND y la trayectoria: un hilo rojo une las tecnologías de cada proyecto y al final se puede pulsar cualquiera. **Al publicar un proyecto, añádelo a `USOS`** (y la tecnología nueva a la lista de `#red` en `index.html`) |
 | `scenes.js` | Trayectoria, portal de proyectos (el corte de la cabecera) y órbitas del stack |
 | `horizonte.js` | Pieza destacada Horizonte: carga el sombreador de su web (`/proyecto/horizonte/gl.js`, función `descenso`) y acerca la cámara con el scroll. Si cambia esa función en el repo de Horizonte, hay que revisarlo aquí |
 | `script.js` | Globo de fondo (`WireGlobe`), navegación y proyectos |
+
+**Rendimiento:** aligerar nunca puede bajar la calidad (norma de Pedro): compara capturas al doble de resolución antes y después. En los lienzos 2D que se redibujan, agrupa los tramos en un trazo por color; en lo que escuche el scroll, no toques el documento si nada ha cambiado.
 
 Reglas: todas las escenas avanzan y retroceden con la posición del scroll (nada que se reproduzca solo,
 salvo la onda de 45 segundos del fondo de la portada, que pidió Pedro, y la señal roja de las figuras),

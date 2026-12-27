@@ -46,6 +46,9 @@ window.WireGlobe = (() => {
         const drawCurve = (points, frontColor, backColor, lineWidth, progress = 1) => {
             if (progress <= 0) return;
             const upto = progress * (points.length - 1);
+            // Un trazo por color en vez de uno por tramo: son más de mil tramos y el globo se redibuja sin parar
+            const front = new Path2D(), back = new Path2D();
+            let pen = null;
             for (let index = 1; index < points.length && index - 1 < upto; index += 1) {
                 const start = projectPoint(points[index - 1][0], points[index - 1][1]);
                 let end = projectPoint(points[index][0], points[index][1]);
@@ -54,13 +57,16 @@ window.WireGlobe = (() => {
                     end = { x: mix(start.x, end.x, part), y: mix(start.y, end.y, part), z: mix(start.z, end.z, part) };
                 }
 
-                context.beginPath();
-                context.moveTo(start.x, start.y);
-                context.lineTo(end.x, end.y);
-                context.strokeStyle = (start.z + end.z) / 2 >= 0 ? frontColor : backColor;
-                context.lineWidth = lineWidth * lineScale;
-                context.stroke();
+                const path = (start.z + end.z) / 2 >= 0 ? front : back;
+                if (path !== pen) path.moveTo(start.x, start.y);
+                path.lineTo(end.x, end.y);
+                pen = path;
             }
+            context.lineWidth = lineWidth * lineScale;
+            context.strokeStyle = backColor;
+            context.stroke(back);
+            context.strokeStyle = frontColor;
+            context.stroke(front);
         };
 
         const gridFront = colorMix([184, 184, 184], [230, 230, 226], theme);
@@ -131,6 +137,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const hiddenElements = document.querySelectorAll('.hidden-element');
     hiddenElements.forEach((el) => observer.observe(el));
+
+    // Las imágenes se piden y se decodifican unas pantallas antes de que hagan falta: si se dejan para cuando
+    // asoman, las grandes dan un tirón. Con ahorro de datos se quedan con la carga perezosa del navegador.
+    if (!(navigator.connection && navigator.connection.saveData)) {
+        const ahead = new IntersectionObserver((entries, self) => {
+            entries.forEach(({ isIntersecting, target }) => {
+                if (!isIntersecting) return;
+                self.unobserve(target);
+                target.loading = 'eager';
+                if (target.decode) target.decode().catch(() => {});
+            });
+        }, { rootMargin: '300% 0px' });
+        document.querySelectorAll('main img[loading="lazy"]').forEach(img => ahead.observe(img));
+    }
 
     // Las escenas anteriores cambian de altura al arrancar. Ajustar el enlace
     // de vuelta desde AF Studio una vez que ya se ha calculado la distribución.
@@ -590,7 +610,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 globeShell.dataset.positioned = 'true';
             }
 
-            if (!automatic || time - lastDrawTime >= 32 || themeMoving || layoutMoving) {
+            // Al moverse sólo cambian su sitio y su escala (CSS): el dibujo sigue a su ritmo. Con la portada
+            // delante no se ve, así que no se dibuja (puntos.js lleva --intro-globe)
+            const covered = globeShell.style.getPropertyValue('--intro-globe') === '0.000';
+            if (!covered && (!automatic || time - lastDrawTime >= 32)) {
                 drawGlobe();
                 lastDrawTime = time;
             }

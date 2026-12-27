@@ -28,11 +28,15 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261227-oficios">
-    <script src="intro-boot.js?v=20261227-arranque"></script>
+    <link rel="stylesheet" href="styles.css?v=20261227-carga">
+    <script src="intro-boot.js?v=20261227-carga"></script>
 </head>
 
 <body>
+    <!-- Carga inicial: la P de Pedro escrita con los puntos del fondo (carga.js). Sólo se ve si intro-boot.js lo decide -->
+    <div class="carga" role="status"><span class="carga-voz">Cargando</span><div class="carga-trama" aria-hidden="true"></div></div>
+    <script src="letra.js?v=20261227-carga"></script>
+    <script src="carga.js?v=20261227-carga"></script>
     <a class="skip-link" href="#about">Saltar al contenido</a>
     <nav class="navbar hidden-element sobre-portada" aria-label="Navegación principal">
         <!-- Mientras el nombre grande de la cabecera está a la vista, el logo dice «Desarrollador.»;
@@ -90,9 +94,9 @@
         </section>
 
         <!-- La portada arranca aquí, sin esperar al resto de la página: por eso estos tres van sin defer y en este orden -->
-        <script src="figuras.js?v=20261227-oficios"></script>
-        <script src="intro.js?v=20261227-oficios"></script>
-        <script src="puntos.js?v=20261227-puntos"></script>
+        <script src="figuras.js?v=20261227-carga"></script>
+        <script src="intro.js?v=20261227-carga"></script>
+        <script src="puntos.js?v=20261227-carga"></script>
 
         <!-- About Section -->
         <section id="about" class="about">
@@ -2122,13 +2126,13 @@ codigos_misiles.enc
             <a href="https://pdimagearchive.org/images/22f79abf-41bf-448e-b8df-30fb02ccba5a/" target="_blank" rel="noopener noreferrer">palomas mensajeras, 1884</a>.</p>
     </footer>
 
-    <script src="script.js?v=20261213-afstudio"></script>
+    <script src="script.js?v=20261227-carga"></script>
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
     <script src="/media/caseflow/tarjeta.js?v=20261225d" type="module"></script>
     <script src="hilo.js?v=20261227-escuela" defer></script>
-    <script src="scenes.js?v=20261222-granada" defer></script>
+    <script src="scenes.js?v=20261227-carga" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
 </body>
 

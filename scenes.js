@@ -438,16 +438,17 @@
             const strokeOrbits = front => {
                 for (const { pts, emph, drawn } of strokes) {
                     ctx.lineWidth = 1 + 0.6 * emph;
-                    for (let s = 1; s < pts.length; s++) {
+                    const alpha = (0.14 + 0.76 * emph) * (front ? 1 : 0.45) * Math.min(1, drawn * 1.5);
+                    ctx.strokeStyle = `rgba(17, 17, 17, ${alpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    for (let s = 1, seguido = false; s < pts.length; s++) {
                         const a = pts[s - 1], b = pts[s];
-                        if ((a.z + b.z >= 0) !== front) continue;
-                        const alpha = (0.14 + 0.76 * emph) * (front ? 1 : 0.45) * Math.min(1, drawn * 1.5);
-                        ctx.strokeStyle = `rgba(17, 17, 17, ${alpha.toFixed(3)})`;
-                        ctx.beginPath();
-                        ctx.moveTo(a.x, a.y);
+                        if ((a.z + b.z >= 0) !== front) { seguido = false; continue; }
+                        if (!seguido) ctx.moveTo(a.x, a.y);
                         ctx.lineTo(b.x, b.y);
-                        ctx.stroke();
+                        seguido = true;
                     }
+                    ctx.stroke();
                 }
             };
             strokeOrbits(false);
@@ -469,7 +470,9 @@
             }
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.globalAlpha = opacity;
-            ctx.drawImage(layer, 0, 0);
+            // Sólo el trozo del globo, no la pantalla entera
+            const lado = Math.ceil((gr + 4) * 2 * dpr), lx = Math.floor((gx - gr - 4) * dpr), ly = Math.floor((gy - gr - 4) * dpr);
+            ctx.drawImage(layer, lx, ly, lado, lado, lx, ly, lado, lado);
             ctx.globalAlpha = 1;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 

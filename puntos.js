@@ -22,15 +22,20 @@
     // ---------- lo que depende de si la portada está a la vista ----------
     const navbar = document.querySelector('.navbar');
     const globo = document.querySelector('.page-globe');
+    let final = 0, barra = 0, encima = null, luzGlobo = '';
     function alDesplazar() {
-        const fin = hero.getBoundingClientRect().bottom;
+        const fin = final - window.scrollY;
         // La barra va en negro sobre la portada; el globo de la página espera a que se vaya
-        if (navbar) navbar.classList.toggle('sobre-portada', fin > navbar.offsetHeight);
-        if (globo) globo.style.setProperty('--intro-globe', clamp(1.15 - fin / window.innerHeight * 1.5).toFixed(3));
+        const ahora = fin > barra, luz = clamp(1.15 - fin / window.innerHeight * 1.5).toFixed(3);
+        // Se llama en cada paso del scroll de toda la página: sólo se toca el documento si algo cambia
+        if (navbar && ahora !== encima) navbar.classList.toggle('sobre-portada', encima = ahora);
+        if (globo && luz !== luzGlobo) globo.style.setProperty('--intro-globe', luzGlobo = luz);
     }
+    const situar = () => { final = hero.offsetTop + hero.offsetHeight; barra = navbar ? navbar.offsetHeight : 0; alDesplazar(); };
     window.addEventListener('scroll', alDesplazar, { passive: true });
-    window.addEventListener('resize', alDesplazar);
-    alDesplazar();
+    window.addEventListener('resize', situar);
+    new ResizeObserver(situar).observe(hero);
+    situar();
 
     // ---------- lienzo ----------
     const canvas = document.createElement('canvas');
@@ -118,6 +123,7 @@ void main() {
 
     // ---------- la trama ----------
     let W = 0, H = 0, cols = 0, filas = 0;
+    let letra, alcance = 0, nace = document.documentElement.classList.contains('cargando') && portada.letra ? 0 : 1;
     let texto = 0, libre = 0;                   // borde derecho del texto y hueco que deja por debajo
     let datos, altura, vel, px, py, visibles;   // px, py: sitio de cada punto en pantalla
     function medir() {
@@ -143,6 +149,9 @@ void main() {
             if (px[k] > -40 && px[k] < W + 40 && py[k] > -40 && py[k] < H + 40) lista.push(k);
         }
         visibles = Int32Array.from(lista);
+        alcance = Math.hypot(W, H) / 2;
+        letra = new Float32Array(n);
+        if (nace < 1 && window.LetraP) for (const k of lista) letra[k] = window.LetraP.mirar(px[k] - W / 2, py[k] - H / 2, portada.letra).f;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(u.uTam, canvas.width, canvas.height);
         gl.uniform1f(u.uPaso, PASO * dpr);
@@ -220,6 +229,12 @@ void main() {
             const sombra = Math.max(franja, columna * fase, guia);
             v *= 1 - 0.78 * sombra;
             const a = altura[k], j = k * 4;
+            // Al acabar la carga, la P se abre en onda desde el centro hasta ser el fondo
+            if (nace < 1) {
+                const ex = x - W / 2, ey = y - H / 2, q = suave(0, 1, (nace * (alcance + 340) - Math.hypot(ex, ey)) / 340);
+                const f = letra[k];
+                v = q <= 0 ? (f > 0 ? 3 + f : 0) : (f > 0 ? 3 + f : 0) * (1 - q) + v * q;
+            }
             v += a * (1 - 0.45 * sombra * fase);
             // Cada punto resbala por la pendiente de la onda, sin salirse de sus vecinos
             const gx = clamp((altura[k - 1] - altura[k + 1]) * 3, -0.7, 0.7);
@@ -240,12 +255,25 @@ void main() {
     // ---------- bucle ----------
     let cuadro = 0, ultimo = 0, pintado = 0, tiempo = 6, aLaVista = true, abierto = 0, fasePintada = -1;
     const PASO_T = 1 / 120;
+    let naciendo = false;
+    portada.pintar = () => pintar(tiempo);
+    portada.nacer = () => {
+        nace = 0; altura.fill(0); vel.fill(0);
+        pintar(tiempo);
+        naciendo = true;
+        empujar(W / 2, H / 2, W / 2, H / 2, portada.letra * 0.5, 7);
+        viva = 4;
+        // Un respiro con la P entera antes de que se abra
+        setTimeout(despertar, 160);
+    };
+    const cargando = () => nace < 1 && !naciendo;     // detrás del telón no se gasta nada
     let resto = 0;
     function latido(ahora) {
         cuadro = 0;
         const dt = Math.min((ahora - ultimo) / 1000, 0.05);
         ultimo = ahora;
         tiempo += dt;
+        if (naciendo) { nace = Math.min(1, nace + dt / 1.5); naciendo = nace < 1; viva = Math.max(viva, 0.1); }
         // Al partirse el nombre, los dos bordes del corte empujan los puntos hacia fuera
         const corte = portada.corte;
         if (corte) {
@@ -275,7 +303,7 @@ void main() {
         pedir();
     }
     function pedir() {
-        if (!cuadro && !quieto && aLaVista && !document.hidden) cuadro = requestAnimationFrame(latido);
+        if (!cuadro && !quieto && !cargando() && aLaVista && !document.hidden) cuadro = requestAnimationFrame(latido);
     }
     const despertar = () => { ultimo = performance.now(); pedir(); };
 

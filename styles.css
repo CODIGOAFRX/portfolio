@@ -2903,6 +2903,89 @@ blockquote {
     pointer-events: none;
 }
 
+/* ---------- Carga inicial (carga.js): la P escrita con los puntos del fondo ---------- */
+.carga {
+    display: none;
+}
+
+html.cargando .carga,
+html.carga-fuera .carga {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: block;
+    overflow: hidden;
+    /* Un pelo de transparencia: si fuera opaco del todo, el navegador no pintaría el ensayo de detrás */
+    background: rgba(0, 0, 0, 0.996);
+    /* Por si carga.js no llegara a quitarla */
+    animation: carga-tope 0.4s 10s forwards;
+}
+
+html.carga-fuera .carga {
+    opacity: 0;
+    transition: opacity var(--duration-slow, 400ms) var(--ease-smooth-out);
+}
+
+/* Las mismas medidas que .hero-stage, para que los puntos caigan justo donde los pinta el fondo */
+.carga-trama {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    min-height: 700px;
+}
+
+.carga-trama canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.carga-voz {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@keyframes carga-tope {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* La barra de desplazamiento ya está desde el principio: al aparecer movería los puntos */
+html.cargando {
+    overflow-y: scroll;
+}
+
+/* Después de la P: el nombre se abre desde la línea del corte y entra la barra */
+html.naciendo .cut-word {
+    animation: nace-nombre 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+html.naciendo .navbar {
+    animation: nace-barra 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+}
+
+html.has-intro.cargando .scroll-cue {
+    animation: none;
+    opacity: 0;
+}
+
+html.has-intro.naciendo:not(.cargando) .scroll-cue {
+    animation-delay: 1.6s;
+}
+
+@keyframes nace-nombre {
+    from { clip-path: inset(50% -20%); }
+    to { clip-path: inset(-30% -20%); }
+}
+
+@keyframes nace-barra {
+    from { opacity: 0; }
+}
+
 /* La barra, en negro mientras tiene la portada debajo (puntos.js quita la clase al salir) */
 .navbar {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--duration-fast) var(--ease-smooth-out), border-color var(--duration-fast) var(--ease-smooth-out);
@@ -2911,7 +2994,10 @@ blockquote {
 .navbar.sobre-portada {
     --text-primary: #ffffff;
     --border-color: #292929;
-    background-color: rgba(0, 0, 0, 0.86);
+    background-color: #000000;
+    /* Desenfocar un fondo que se mueve en cada fotograma sale muy caro */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 html.has-intro .hero {
@@ -2976,13 +3062,12 @@ html.has-intro:not(.intro-ready) .hero .name {
     width: 100%;
     height: 1px;
     background: #ffffff;
-    mix-blend-mode: difference;
     transform-origin: 50% 0;
     transform: scaleX(0);
 }
 
-.cut.is-abierto .cut-rule {
-    mix-blend-mode: normal;
+.cut.is-cortando .cut-rule {
+    mix-blend-mode: difference;
 }
 
 /* La abertura entre las dos mitades: recorta las figuras, que quedan centradas en ella */
@@ -3058,7 +3143,8 @@ html.has-intro:not(.intro-ready) .hero .name {
 }
 
 @media (max-width: 768px) {
-    html.has-intro .hero-stage {
+    html.has-intro .hero-stage,
+    .carga-trama {
         min-height: 780px;
     }
 

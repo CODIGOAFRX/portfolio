@@ -122,8 +122,9 @@
             centerX: (left + right) / 2, centerY: (top + bottom) / 2,
         };
         stack.style.height = `${G}px`;
-        halves[0].style.clipPath = `polygon(-20% ${-fs}px, 120% ${-fs}px, 120% ${cutY}px, -20% ${cutY}px)`;
-        halves[1].style.clipPath = `polygon(-20% ${cutY}px, 120% ${cutY}px, 120% ${nb.height + fs}px, -20% ${nb.height + fs}px)`;
+        // Con inset() el recorte es un rectángulo y sale casi gratis; con polygon() la gráfica usa una máscara
+        halves[0].style.clipPath = `inset(${-fs}px -20% ${nb.height - cutY}px -20%)`;
+        halves[1].style.clipPath = `inset(${cutY}px -20% ${-fs}px -20%)`;
         t = -1;
     }
 
@@ -162,8 +163,8 @@
         edges[0].style.transform = `translateY(${gapTop.toFixed(2)}px) scaleX(${score.toFixed(4)})`;
         edges[1].style.transform = `translateY(${(gapTop + g).toFixed(2)}px) scaleX(${score.toFixed(4)})`;
 
-        // La línea se funde por diferencia sólo mientras cruza las letras; después basta con blanco
-        cut.classList.toggle('is-abierto', open > 0);
+        // La línea se funde por diferencia sólo mientras cruza las letras: esa mezcla obliga a recomponer la pantalla entera
+        cut.classList.toggle('is-cortando', score > 0 && open === 0);
 
         // Los puntos salen de la línea del corte, pasan por las cuatro figuras y vuelven a ser línea
         let sitio = ease(prog(p, OPEN[0], OPEN[1] - 0.005)) + prog(p, WORK[1] - 0.02, CLOSE[1] - 0.03);
@@ -201,6 +202,7 @@
     function update() {
         frame = 0;
         const p = progress();
+        if (t === p) return;                    // más abajo de la portada no hay nada que mover
         if (t < 0) t = p;
         else t += (p - t) * 0.2;
         if (Math.abs(p - t) < 0.0004) t = p;
@@ -208,6 +210,19 @@
         if (t !== p) frame = requestAnimationFrame(update);
     }
     const wake = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    // Ensayo de la escena detrás del telón de la carga: la primera vez que se pinta cada cosa es la cara
+    // (sombreadores, letras a cada tamaño), y así ya ha pasado cuando llega el scroll de verdad
+    portada.ensayar = async (cuadro, cancelado) => {
+        for (const p of [0.03, 0.08, 0.1, 0.115, 0.13, 0.145, 0.16, 0.19, 0.22, 0.3, 0.39, 0.46, 0.53, 0.6, 0.68, 0.78, 0.8, 0.82, 0.86, 0.875, 0.89, 0.905, 0.92, 0.94, 0.96, 1]) {
+            render(p);
+            if (portada.pintar) portada.pintar();
+            await cuadro();
+            if (cancelado()) break;
+        }
+        t = -1;
+        update();
+    };
 
     measure();
     root.classList.add('intro-ready');
