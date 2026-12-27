@@ -29,7 +29,7 @@
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
     <link rel="stylesheet" href="styles.css?v=20261227-oficios">
-    <script src="intro-boot.js?v=20261020-corte"></script>
+    <script src="intro-boot.js?v=20261227-arranque"></script>
 </head>
 
 <body>
@@ -88,6 +88,11 @@
                 </div>
             </div>
         </section>
+
+        <!-- La portada arranca aquí, sin esperar al resto de la página: por eso estos tres van sin defer y en este orden -->
+        <script src="figuras.js?v=20261227-oficios"></script>
+        <script src="intro.js?v=20261227-oficios"></script>
+        <script src="puntos.js?v=20261227-puntos"></script>
 
         <!-- About Section -->
         <section id="about" class="about">
@@ -2125,9 +2130,6 @@ codigos_misiles.enc
     <script src="hilo.js?v=20261227-escuela" defer></script>
     <script src="scenes.js?v=20261222-granada" defer></script>
     <script src="horizonte.js?v=20261111-estrellas" defer></script>
-    <script src="figuras.js?v=20261227-oficios" defer></script>
-    <script src="intro.js?v=20261227-oficios" defer></script>
-    <script src="puntos.js?v=20261227-puntos" defer></script>
 </body>
 
 </html>
