@@ -2,7 +2,8 @@
 // Una línea cruza el nombre y lo corta por la mitad. Al bajar, las dos mitades se separan y por la
 // abertura se ve en qué trabaja Pedro: frontend, backend, IA y sistemas multiagente, cada uno con una
 // figura hecha de puntos (figuras.js) que se deshace para formar la siguiente. Después el nombre se cierra
-// y sube a su sitio en la cabecera, donde entra el resto del texto. El fondo (puntos.js) no se va nunca.
+// y sube a su sitio en la cabecera, donde entra el resto del texto. Detrás está el globo (globo.js), que se
+// parte en dos hemisferios con el nombre y crece mientras se abre.
 // La escena depende sólo de la posición del scroll: avanza y retrocede con la rueda.
 // El nombre real (h1) sigue en el HTML; las mitades son una copia visual.
 (() => {
@@ -25,7 +26,7 @@
     // Lo que se cuenta en la abertura, en el mismo orden que las figuras de figuras.js
     const OFICIOS = [
         { nombre: 'Frontend', texto: 'Interfaces rápidas y accesibles, en el ordenador y en el móvil: de un panel de gestión a una escena en 3D.', con: 'React, TypeScript, Three.js y WebGL' },
-        { nombre: 'Backend', texto: 'APIs, reglas de negocio y servicios independientes, cada uno con su base de datos.', con: 'Java, Spring Boot, Python y PostgreSQL' },
+        { nombre: 'Backend', texto: 'Reglas de negocio y servicios independientes, cada uno con su base de datos.', con: 'Java, Spring Boot, Python y PostgreSQL' },
         { nombre: 'IA', texto: 'Redes neuronales programadas desde cero y modelos conectados a datos y herramientas.', con: 'Python, TensorFlow, Scikit-learn y MCP' },
         { nombre: 'Sistemas multiagente', texto: 'Varios agentes trabajando a la vez. El servidor pone los límites y una persona firma lo importante.', con: 'MCP, subagentes, Claude Code y Codex' },
     ];
@@ -118,7 +119,7 @@
         const sOpen = Math.min(s0, Math.max(0.5, (vh * (mobile ? 0.76 : 0.8) - G) / band));
         spec = {
             origin: { x: nb.left - sb.left, y: nb.top - sb.top },
-            cutY, G, s0, sOpen, top,
+            cutY, G, s0, sOpen, top, bottom,
             centerX: (left + right) / 2, centerY: (top + bottom) / 2,
         };
         stack.style.height = `${G}px`;
@@ -179,9 +180,10 @@
             mostrada = turno;
         }
 
-        // El fondo de puntos: los bordes del corte lo empujan y la luz se aparta del texto al colocarse
-        portada.corte = { abierto: open, arriba: gapTop, abajo: gapTop + g };
+        // El globo: se parte por el mismo corte, crece al abrirse y no vuelve a encoger hasta colocarse
+        portada.corte = { abierto: open, arriba: gapTop, abajo: gapTop + g, y: cutAt, letra: (spec.bottom - spec.top) * s / 4, crece: ease(prog(p, ...OPEN)) };
         portada.fase = settle;
+        if (portada.despertar) portada.despertar();
 
         // Resto de la cabecera
         reveal.forEach((node, i) => {

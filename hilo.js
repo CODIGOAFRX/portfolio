@@ -1,12 +1,12 @@
 // «Lo que sé, conectado»: el hilo. Va entre AFR-MIND y la trayectoria.
 // Las tecnologías son un muro de texto. Sobre el negro de AFR-MIND, un hilo rojo sale del nombre
 // de cada proyecto y pasa entre las palabras, sin pisarlas, encendiendo las que lo componen; avanza
-// y retrocede con el scroll. Al final sube el blanco de la trayectoria y el muro se puede usar:
+// y retrocede con el scroll. Al final la hoja se recoge y el muro de debajo se puede usar:
 // se elige una tecnología y el hilo lleva a los proyectos donde está.
 //
 // Las palabras viven en index.html (#red .hilo-muro). Aquí, qué usa cada proyecto. Al publicar uno
 // nuevo hay que añadirlo a USOS; tests/hilo.test.mjs avisa si una palabra no cuadra.
-// Sin JS o con movimiento reducido queda la hoja blanca, sin fijarse.
+// Sin JS o con movimiento reducido queda sólo la hoja que se usa, sin fijarse.
 (() => {
     const section = document.getElementById('red');
     const lista = section && section.querySelector('.hilo-muro');

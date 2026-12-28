@@ -1,17 +1,22 @@
 ---
 name: Pedro Gómez — portfolio
-description: Editorial en blanco y negro, un único acento rojo y escenas atadas al scroll.
+description: Editorial de noche, hecho con puntos de imprenta, un único acento rojo y escenas atadas al scroll.
 colors:
+  night: "#000000"
+  night-ink: "#ffffff"
+  night-ink-secondary: "#b9b9b6"
+  night-ink-tertiary: "#9a9a97"
+  night-ink-dim: "#858582"
+  night-ink-muted: "#8f8f8c"
+  night-rule: "#292929"
+  night-rule-strong: "#5c5c5a"
+  night-track: "#3a3a3a"
+  night-bar: "rgba(0, 0, 0, 0.86)"
   paper: "#ffffff"
-  paper-soft: "#fafafa"
-  surface-soft: "#f5f5f2"
-  surface-warm: "#eeece7"
   ink: "#111111"
   ink-secondary: "#666666"
-  ink-tertiary: "#a0a0a0"
-  rule: "#eeeeee"
-  night: "#0a0a0a"
-  night-ink: "#f1f1ef"
+  ink-tertiary: "#707070"
+  rule: "#e2e2de"
   accent: "#e5322d"
   pera-green: "#13261b"
 typography:
@@ -48,34 +53,39 @@ spacing:
   section-y: "10vh"
 components:
   text-link:
-    textColor: "{colors.ink}"
+    textColor: "{colors.night-ink}"
     padding: "0 0 0.25rem"
   text-link-accent:
-    textColor: "{colors.ink}"
+    textColor: "{colors.night-ink}"
   navbar:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.night-bar}"
+    textColor: "{colors.night-ink}"
     padding: "1.5rem 6vw"
 ---
 
 ## Overview
 
-Una revista impresa en una pantalla: papel blanco, tinta negra, una serif grande para los titulares y una
-sans neutra para el texto. El color está racionado: un único rojo (`accent`) marca lo que importa en cada
+Una sola noche hecha con puntos de imprenta: fondo negro de principio a fin, una serif grande para los titulares
+y una sans neutra para el texto. Todo gira alrededor de un solo globo de puntos: se llena en la
+carga, crece detrás del nombre, se parte con él, acompaña de fondo por la página y responde al ratón donde queda
+a la vista. Ninguna sección vuelve al blanco: Pedro
+lo vivía como «dos páginas web distintas». El color está racionado: un único rojo (`accent`) marca lo que importa en cada
 escena (el punto de «en producción», el trazo de una petición, la etapa «Hoy»). Los proyectos destacados
-tienen su propio mundo (el negro de AFR-MIND, el verde de PERA ERP, el papel antiguo de Catábasis) y
-vuelven siempre al papel blanco.
+tienen su propio mundo (el verde de Cuadro, el papel antiguo de Catábasis, el blanco de FinanX) y
+vuelven siempre a la noche.
 
 La personalidad está en el movimiento: escenas fijadas que avanzan y retroceden exactamente con el scroll,
 nunca animaciones que se disparan solas.
 
 ## Colors
 
-- `paper` / `paper-soft`: fondo general y de la trayectoria.
-- `ink`, `ink-secondary`, `ink-tertiary`: texto principal, secundario y metadatos.
-- Portada: negro con puntos de imprenta de `#000000`, `#292929`, `#A3A3A3` y `#FFFFFF` (en ese orden), a 13 px y girados 30°.
-  El texto va siempre sobre la parte oscura y el resto de la página sigue en blanco.
-- `night` / `night-ink`: bloque de AFR-MIND y hoja negra de «Lo que sé, conectado».
+- `night` y `night-ink*`: fondo y textos de toda la página (los tokens de `:root`). `night-rule` para filetes y
+  `night-rule-strong` para bordes de botones y de la columna de Formación.
+- `paper` e `ink*`: sólo dentro de las fichas de proyecto. Una regla en `styles.css` les devuelve los colores del
+  papel y les pone un filete claro, para que las negras se separen del fondo.
+- Detrás de un texto, el globo va siempre con poca luz (gris `#333333` como mucho).
+- Puntos: del `#333333` del fondo al blanco de la tierra iluminada, en una trama girada 30° (9 px; 6,5 px en el móvil).
+  El tamaño lleva la luz: mar pequeño y gris, tierra grande y clara. Detrás del nombre bajan hasta que se lee.
 - `accent` (#e5322d): sólo para un elemento por escena. Nunca en fondos grandes ni en texto largo.
 
 ## Typography
@@ -102,7 +112,7 @@ Esquinas rectas. El único círculo es el punto (estado, etapas, nodos).
 ## Components
 
 - Enlaces de texto con subrayado de 1px (`text-link`); el de AFR-MIND con subrayado rojo.
-- Barra de navegación blanca translúcida con desenfoque y el logo que alterna «Desarrollador.» / «Pedro Gómez.».
+- Barra de navegación negra translúcida con desenfoque y el logo que alterna «Desarrollador.» / «Pedro Gómez.».
 - Fichas de proyecto (`case-study`): navegador con captura + texto con `dl` de hechos.
 
 ## Do's and Don'ts

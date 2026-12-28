@@ -14,8 +14,8 @@ Suelen revisar la web en escritorio durante un proceso de selección, y a veces 
 
 ## Product Purpose
 
-pedrogomez.dev es el portfolio de Pedro Gómez, desarrollador de software de principio a fin (backend con
-Java, Spring Boot y Python; frontend con React y TypeScript; despliegue en Cloudflare y Vercel). Existe
+pedrogomez.dev es el portfolio de Pedro Gómez, que construye sistemas multiagente y automatizaciones y hace
+software de principio a fin (backend con Java, Spring Boot y Python; frontend con React y TypeScript; despliegue en Cloudflare y Vercel). Existe
 para conseguir entrevistas y ofertas: el éxito es que quien lo visita entienda su perfil, pruebe sus
 proyectos en vivo y le escriba o descargue un CV.
 
@@ -37,7 +37,7 @@ de oficio: transiciones atadas al scroll y escenas hechas a mano, sin plantillas
 
 - HTML, CSS y JavaScript sin frameworks ni dependencias en la portada; CSP estricta (`script-src 'self'`).
 - Animaciones con scroll en la portada: intro «Corte transversal» (`intro.js`), el hilo de «Lo que sé, conectado»
-  (`hilo.js`), trayectoria, portal de proyectos y órbitas del stack (`scenes.js`), globo de fondo (`script.js`).
+  (`hilo.js`), trayectoria (`trayecto.js`), portal de proyectos y órbitas del stack (`scenes.js`), globo de puntos (`globo.js`).
 - Todo debe funcionar sin JavaScript y con `prefers-reduced-motion` (página normal, sin fijados).
 - Idioma: español de España.
 

@@ -1,7 +1,7 @@
-// Carga inicial: la P de Pedro se escribe con puntos mientras la página se prepara de verdad.
-// Cada tramo del trazo espera a algo real: la portada, el resto de la página, las tipografías y, al final, un
+// Carga inicial: la Tierra se llena de puntos mientras la página se prepara de verdad.
+// Cada tramo del nivel espera a algo real: la portada, el resto de la página, las tipografías y, al final, un
 // ensayo de la escena detrás del telón, para que la primera pasada con el scroll ya vaya fluida. Con todo
-// listo, los puntos de la P se abren en onda y se convierten en el fondo de la portada (puntos.js).
+// listo, el globo de la página (globo.js) la releva en el mismo sitio, crece y se queda detrás del nombre.
 // intro-boot.js decide si toca: no sale con movimiento reducido, con un enlace a una sección ni al volver
 // a la portada en la misma visita. Pase lo que pase, a los 8 segundos se quita.
 (() => {
@@ -11,28 +11,29 @@
     const portada = window.Portada = window.Portada || {};
     const version = document.currentScript.src.split('?')[1] || '';
     const trama = telon.querySelector('.carga-trama');
-    const alto = portada.letra = window.LetraP.alto(trama.clientWidth, trama.clientHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2), lado = Math.ceil(alto * 1.25);
+    const W = trama.clientWidth, H = trama.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = window.Mundo.radio(W, H), lado = Math.ceil(r * 3.8);
+    // El giro sale de la hora: así el hilo y la página saben en todo momento por dónde va
+    const mundo = portada.mundo = { r, y: H / 2, paso: window.Mundo.paso(W), desde: performance.timeOrigin + performance.now(), giro: -1.1 };
+    mundo.ahora = () => mundo.giro + (performance.timeOrigin + performance.now() - mundo.desde) / 1000 * window.Mundo.VUELTA;
     const nuevo = () => {
         const c = document.createElement('canvas');
         c.width = c.height = lado * dpr;
         c.style.width = c.style.height = `${lado}px`;
         return trama.appendChild(c);
     };
-    // La silueta sale ya en el primer pintado; el hilo tarda un poco más en arrancar
-    const silueta = nuevo().getContext('2d'), lienzo = nuevo();
-    silueta.setTransform(dpr, 0, 0, dpr, lado * dpr / 2, lado * dpr / 2);
-    silueta.fillStyle = '#292929';
-    silueta.beginPath();
-    for (const p of window.LetraP.puntos(alto)) { const r = window.LetraP.radio(p.f) * 0.62; silueta.moveTo(p.x + r, p.y); silueta.arc(p.x, p.y, r, 0, Math.PI * 2); }
-    silueta.fill();
+    // El globo vacío sale ya en el primer pintado; el hilo tarda un poco más en arrancar
+    const vacio = nuevo().getContext('2d'), lienzo = nuevo();
+    vacio.setTransform(dpr, 0, 0, dpr, lado * dpr / 2, lado * dpr / 2);
+    window.Mundo.dibujar(vacio, { r, paso: mundo.paso, giro: mundo.giro, nivel: r + 60 });
 
+    const ajustes = { r, paso: mundo.paso, desde: mundo.desde, giro: mundo.giro };
     let hilo = null, avance = null, hasta = 0, acabada = false;
     const dibujada = new Promise(listo => {
         const enPagina = () => {
             const s = document.createElement('script');
             s.src = `carga-hilo.js?${version}`;
-            s.onload = () => { avance = window.DibujarCarga(lienzo, { alto, dpr }, listo); avance(hasta); };
+            s.onload = () => { avance = window.DibujarCarga(lienzo, { ...ajustes, dpr }, listo); avance(hasta); };
             s.onerror = listo;
             document.head.appendChild(s);
         };
@@ -40,9 +41,9 @@
         try {
             hilo = new Worker(`carga-hilo.js?${version}`);
             const fuera = lienzo.transferControlToOffscreen();
-            hilo.onmessage = listo;
+            hilo.onmessage = ({ data }) => { if (data === 'hecha') listo(); else vacio.canvas.remove(); };
             hilo.onerror = listo;
-            hilo.postMessage({ lienzo: fuera, alto, dpr, letra: `letra.js?${version}` }, [fuera]);
+            hilo.postMessage({ ...ajustes, dpr, lienzo: fuera, piezas: [`costas.js?${version}`, `mundo.js?${version}`] }, [fuera]);
         } catch (error) { listo(); }
     });
     const avanzar = valor => {
@@ -107,15 +108,17 @@
         window.removeEventListener('wheel', quieta);
         window.removeEventListener('touchmove', quieta);
         try { sessionStorage.setItem('portada-vista', '1'); } catch (error) { /* sin almacenamiento */ }
-        // Si el navegador ha vuelto a mitad de página, el telón se va sin más
-        if (window.scrollY > 10 || !portada.nacer) {
+        // Si el navegador ha vuelto a mitad de página o el globo no puede nacer, el telón se va sin más
+        let nace = window.scrollY <= 10 && !!portada.nacer;
+        if (nace) try { portada.nacer(); } catch (error) { console.error(error); nace = false; }
+        if (!nace) {
             root.classList.add('carga-fuera');
             root.classList.remove('cargando');
+            if (portada.despertar) portada.despertar();
             setTimeout(() => { telon.remove(); root.classList.remove('carga-fuera'); }, 450);
         } else {
-            // La misma P, ya dibujada por el fondo: el cambio no se nota y desde ahí se abre
+            // El mismo globo, ya dibujado por la página: el cambio no se nota y desde ahí crece
             root.classList.add('naciendo');
-            portada.nacer();
             requestAnimationFrame(() => { root.classList.remove('cargando'); telon.remove(); });
             setTimeout(() => root.classList.remove('naciendo'), 2600);
         }

@@ -7,7 +7,8 @@
     <title>Pedro Gómez — Desarrollador de Software</title>
     <meta name="description"
         content="Portfolio de Pedro Gómez, desarrollador de software de principio a fin: frontend, backend y automatización con Java, Python, TypeScript e inteligencia artificial.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" href="/favicon.png?v=20260819-2">
     <link rel="apple-touch-icon" href="/favicon.png?v=20260819-2">
@@ -28,15 +29,16 @@
     <meta name="twitter:description"
         content="Desarrollo de principio a fin. Productos web en producción y automatización con Java, Python y TypeScript.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png">
-    <link rel="stylesheet" href="styles.css?v=20261227-barra">
+    <link rel="stylesheet" href="styles.css?v=20261228-trayecto">
     <script src="intro-boot.js?v=20261227-carga"></script>
 </head>
 
 <body>
-    <!-- Carga inicial: la P de Pedro escrita con los puntos del fondo (carga.js). Sólo se ve si intro-boot.js lo decide -->
+    <!-- Carga inicial: la Tierra se llena de puntos (carga.js). Sólo se ve si intro-boot.js lo decide -->
     <div class="carga" role="status"><span class="carga-voz">Cargando</span><div class="carga-trama" aria-hidden="true"></div></div>
-    <script src="letra.js?v=20261227-carga"></script>
-    <script src="carga.js?v=20261227-visitas"></script>
+    <script src="costas.js?v=20261228-trayecto"></script>
+    <script src="mundo.js?v=20261228-trayecto"></script>
+    <script src="carga.js?v=20261228-trayecto"></script>
     <a class="skip-link" href="#about">Saltar al contenido</a>
     <nav class="navbar hidden-element sobre-portada" aria-label="Navegación principal">
         <!-- Mientras el nombre grande de la cabecera está a la vista, el logo dice «Desarrollador.»;
@@ -54,14 +56,13 @@
         </div>
     </nav>
 
-    <div class="page-globe" aria-hidden="true">
-        <canvas id="scroll-globe"></canvas>
-    </div>
+    <!-- El globo de puntos de toda la página, desde la portada hasta el contacto (globo.js) -->
+    <canvas class="globo" aria-hidden="true"></canvas>
 
     <main>
         <!-- Hero Section -->
         <section id="hero" class="hero">
-            <!-- Fondo de puntos (puntos.js) y «corte transversal» (intro.js): con el scroll el nombre se parte, por la
+            <!-- Globo de puntos (globo.js) y «corte transversal» (intro.js): con el scroll el nombre se parte, por la
                  abertura pasan cuatro figuras (figuras.js) y después entra el resto. El texto de la cabecera es HTML real. -->
             <div class="hero-stage">
                 <!-- Indicador de scroll de la intro: se recoge en cuanto se hace scroll -->
@@ -93,8 +94,8 @@
 
         <!-- La portada arranca aquí, sin esperar al resto de la página: por eso estos tres van sin defer y en este orden -->
         <script src="figuras.js?v=20261227-carga"></script>
-        <script src="intro.js?v=20261227-visitas"></script>
-        <script src="puntos.js?v=20261227-barra"></script>
+        <script src="intro.js?v=20261228-trayecto"></script>
+        <script src="globo.js?v=20261228-trayecto"></script>
 
         <!-- About Section -->
         <section id="about" class="about">
@@ -106,26 +107,19 @@
                     </h2>
                     <div class="profile-grid">
                         <p class="secondary-text hidden-element slide-in-right">
-                            Mi base está en el backend con Java, Spring Boot y Python. Construyo APIs, modelos de datos,
-                            automatizaciones e integraciones pensando tanto en la arquitectura como en quien utilizará
-                            el producto cada día.
+                            Construyo sistemas multiagente y automatizaciones sobre una base de backend con Java, Spring
+                            Boot y Python. Pienso tanto en la arquitectura como en quien utilizará el producto cada día.
                         </p>
                         <p class="profile-note hidden-element slide-in-right">
-                            Cuando el proyecto lo pide, llevo el trabajo de extremo a extremo: interfaz, lógica de
-                            negocio, persistencia, despliegue, correos, analítica y paneles privados.
+                            Cuando el proyecto lo pide, llevo el trabajo de extremo a extremo: agentes de IA, interfaz,
+                            lógica de negocio, persistencia, despliegue, correos, analítica y paneles privados.
                         </p>
                     </div>
-                    <!-- Lámina de dominio público (Public Domain Image Archive): el oficio viene de lejos -->
-                    <figure class="lamina lamina-leibniz hidden-element">
-                        <img src="/media/laminas/leibniz-1727.webp" width="616" height="973" loading="lazy" decoding="async"
-                            alt="Grabado de la máquina de calcular de Leibniz: la caja con sus diales, el cilindro escalonado y el mecanismo de engranajes">
-                        <figcaption><span class="lamina-num">Lámina I</span>La máquina de calcular de Leibniz, en el
-                            <cite>Theatrum arithmetico-geometricum</cite> de Jacob Leupold, 1727. Antes del software ya
-                            había alguien convirtiendo un problema en un mecanismo.</figcaption>
-                    </figure>
+                    <!-- En el móvil, el sitio del globo de puntos (globo.js); en escritorio va a la derecha del texto -->
+                    <div class="globo-hueco" aria-hidden="true"></div>
                     <div class="proof-strip hidden-element" aria-label="Resumen profesional">
-                        <div class="proof-products"><strong>06</strong><span>productos públicos en producción</span></div>
-                        <div class="proof-skills"><strong>Java · Python · IA</strong><span>Desarrollo de software y uso de herramientas de inteligencia artificial.</span></div>
+                        <div class="proof-products"><strong>23</strong><span>productos públicos en producción</span></div>
+                        <div class="proof-skills"><strong>IA · Java · Python</strong><span>Sistemas multiagente, automatización y desarrollo de software.</span></div>
                     </div>
                 </div>
             </div>
@@ -286,7 +280,7 @@
                         <figure class="hilo-cajal lamina-dark">
                             <img src="/media/laminas/cajal-1894.webp" width="1400" height="1222" loading="lazy" decoding="async"
                                 alt="Dibujo de neuronas de Santiago Ramón y Cajal: células con sus ramificaciones conectadas en capas">
-                            <figcaption><span class="lamina-num">Lámina II</span>Santiago Ramón y Cajal, neuronas del asta
+                            <figcaption><span class="lamina-num">Lámina I</span>Santiago Ramón y Cajal, neuronas del asta
                                 de Ammon, 1894.</figcaption>
                         </figure>
                     </div>
@@ -296,76 +290,52 @@
 
         <!-- Timeline Section (Experience & Education) -->
         <section id="timeline" class="timeline">
-            <div class="content-wrapper hidden-element">
+            <div class="content-wrapper">
                 <div class="timeline-header">
-                    <h3 class="section-label">03 / Experiencia y Educación</h3>
+                    <h3 class="section-label">03 / Experiencia y formación</h3>
                     <div class="line"></div>
                 </div>
 
-                <div class="timeline-grid">
-                    <div class="timeline-col col-left">
-                        <h4 class="col-title">Formación</h4>
-
-                        <div class="timeline-item">
-                            <span class="timeline-meta">2023 - 2025</span>
-                            <h5 class="timeline-role">Desarrollo de Aplicaciones Multiplataforma (DAM)</h5>
-                            <p class="timeline-context">MEDAC Nevada, Granada <br><em>Premio al Mejor Expediente
-                                    Académico</em></p>
+                <!-- Línea de tiempo de puntos (trayecto.js): cada franja va entre data-desde y data-hasta, y con el scroll
+                     se llenan de 2023 a hoy. Lo más reciente arriba. --a y --b colocan la franja de reserva sin JS -->
+                <ol class="trayecto">
+                    <li class="trayecto-etapa" data-desde="2026-01" data-hasta="hoy" data-tipo="trabajo">
+                        <div class="trayecto-texto">
+                            <p class="trayecto-cuando"><span>Ene 2026 - hoy</span> <span>Experiencia</span></p>
+                            <h4 class="trayecto-puesto">Desarrollador de Software, Docente de IA y Especialista en E-learning</h4>
+                            <p class="trayecto-donde">Estación Diseño</p>
+                            <p class="trayecto-que">Aplicaciones de la escuela en producción, docencia de IA y contenidos e-learning.</p>
                         </div>
-
-                        <div class="timeline-item">
-                            <span class="timeline-meta">2023 - 2025</span>
-                            <h5 class="timeline-role">Máster en Big Data e Inteligencia Artificial</h5>
-                            <p class="timeline-context">UCAM <br><em>Machine Learning, Ciencia de Datos</em></p>
+                        <div class="trayecto-banda" style="--a: 75%; --b: 0%"></div>
+                    </li>
+                    <li class="trayecto-etapa" data-desde="2025-03" data-hasta="2025-06" data-tipo="trabajo">
+                        <div class="trayecto-texto">
+                            <p class="trayecto-cuando"><span>Mar - jun 2025</span> <span>Experiencia</span></p>
+                            <h4 class="trayecto-puesto">Servicios de Monitorización</h4>
+                            <p class="trayecto-donde">Kyndryl (El Corte Inglés)</p>
+                            <p class="trayecto-que">Navegaciones sintéticas con Python y Selenium. Monitorización con ITM y Splunk.</p>
                         </div>
-                    </div>
-
-                    <div class="timeline-col col-right inverted">
-                        <h4 class="col-title">Experiencia</h4>
-
-                        <div class="timeline-item">
-                            <span class="timeline-meta">Ene 2026 - Presente</span>
-                            <h5 class="timeline-role">Desarrollador de Software, Docente de IA y Especialista en E-learning</h5>
-                            <p class="timeline-context">Estación Diseño <br><em>Aplicaciones de la escuela en producción, docencia de IA
-                                    y contenidos e-learning</em></p>
+                        <div class="trayecto-banda" style="--a: 54%; --b: 37%"></div>
+                    </li>
+                    <li class="trayecto-etapa" data-desde="2023-09" data-hasta="2025-06" data-tipo="estudio">
+                        <div class="trayecto-texto">
+                            <p class="trayecto-cuando"><span>2023 - 2025</span> <span>Formación</span></p>
+                            <h4 class="trayecto-puesto">Máster en Big Data e Inteligencia Artificial</h4>
+                            <p class="trayecto-donde">UCAM</p>
+                            <p class="trayecto-que">Machine Learning y Ciencia de Datos.</p>
                         </div>
-
-                        <div class="timeline-item">
-                            <span class="timeline-meta">2025</span>
-                            <h5 class="timeline-role">Servicios de Monitorización</h5>
-                            <p class="timeline-context">Kyndryl (El Corte Inglés) <br><em>Desarrollo de navegaciones
-                                    sintéticas con Python y Selenium. Monitorización con ITM y Splunk.</em></p>
+                        <div class="trayecto-banda" style="--a: 17%; --b: 37%"></div>
+                    </li>
+                    <li class="trayecto-etapa" data-desde="2023-09" data-hasta="2025-06" data-tipo="estudio">
+                        <div class="trayecto-texto">
+                            <p class="trayecto-cuando"><span>2023 - 2025</span> <span>Formación</span></p>
+                            <h4 class="trayecto-puesto">Desarrollo de Aplicaciones Multiplataforma (DAM)</h4>
+                            <p class="trayecto-donde">MEDAC Nevada, Granada</p>
+                            <p class="trayecto-que">Premio al Mejor Expediente Académico.</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Horizonte: pieza destacada. El agujero negro es el de su web, en vivo: horizonte.js carga
-             su sombreador (/proyecto/horizonte/gl.js, servido por su Worker) y acerca la cámara con el
-             scroll. Sin JS, sin WebGL o con movimiento reducido queda el texto sobre negro. -->
-        <section id="horizonte" class="horizonte" aria-labelledby="horizonte-title">
-            <div class="horizonte-plano">
-                <canvas class="horizonte-lienzo" role="img" aria-label="Agujero negro con su disco de acreción, dibujado en directo: la luz de la parte trasera del disco se curva y aparece por encima y por debajo de la sombra"></canvas>
-                <div class="horizonte-cabeza">
-                    <p class="case-index horizonte-index">Proyecto visual / Relatividad general</p>
-                    <h2 id="horizonte-title" class="horizonte-titulo">Horizonte</h2>
-                    <div class="horizonte-texto">
-                        <p class="horizonte-sub">Una caída hasta el borde de un agujero negro. No es un vídeo: cada píxel es un rayo de luz que tu navegador está calculando ahora mismo.</p>
-                        <div class="horizonte-pie">
-                            <p>Ocho escenas ligadas al scroll sobre la gravedad: curvatura, planetas, relojes que se separan, luz que cae y un agujero de gusano. WebGL escrito a mano, sin librerías, y cada cifra sale de su fórmula.</p>
-                            <div class="case-links horizonte-links">
-                                <a href="/proyecto/horizonte/">Empezar la caída</a>
-                                <a href="https://github.com/CODIGOAFRX/horizonte" target="_blank" rel="noopener noreferrer">Ver código</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <dl class="horizonte-lecturas">
-                    <div><dt><i>r</i>, distancia al centro</dt><dd><span data-hz="r">22,00</span> radios</dd></div>
-                    <div><dt><i>dτ</i>/<i>dt</i>, ritmo del reloj</dt><dd data-hz="ritmo">0,977</dd></div>
-                    <div><dt>Velocidad de escape</dt><dd data-hz="escape">21,3 % de c</dd></div>
-                </dl>
+                        <div class="trayecto-banda" style="--a: 17%; --b: 37%"></div>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -1354,10 +1324,10 @@ Authorization: Bearer laf_…
                         <h3 class="section-label">05 / Laboratorio visual</h3>
                         <h2 id="visual-title">Código para mirar y tocar.</h2>
                     </div>
-                    <p>Catorce piezas hechas a mano: láminas antiguas, mapas, geometría, astronomía y mundos 3D en Three.js que avanzan con el scroll, junto a una web de skills y una guía de instalación.</p>
+                    <p>Quince piezas hechas a mano: láminas antiguas, mapas, geometría, astronomía, un agujero negro y mundos 3D en Three.js que avanzan con el scroll, junto a una web de skills y una guía de instalación.</p>
                 </div>
             </div>
-            <!-- Granada dos veces: Alhambra y Palimpsesto, a la misma altura en escritorio -->
+            <!-- Alhambra, Horizonte y Palimpsesto, a la misma altura en escritorio -->
             <div class="granada">
                 <article id="alhambra" class="alhambra-destacado" aria-labelledby="alhambra-title">
                     <div class="alhambra-escena">
@@ -1378,6 +1348,28 @@ Authorization: Bearer laf_…
                                 <a href="https://github.com/CODIGOAFRX/alhambra" target="_blank" rel="noopener noreferrer">Ver código</a>
                             </div>
                             <p class="alhambra-credito">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:Nasrid_Palaces_and_Palace_of_Charles_V._Alhambra,_Granada._Spain.jpg" target="_blank" rel="noopener noreferrer">Ввласенко</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, modificada.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Horizonte: el agujero negro es el de su web, en vivo. horizonte.js carga su sombreador
+                     (/proyecto/horizonte/gl.js, servido por su Worker) y acerca la cámara mientras la ficha cruza la
+                     pantalla. Sin JS, sin WebGL o con movimiento reducido queda el texto sobre negro. -->
+                <article id="horizonte" class="horizonte" aria-labelledby="horizonte-title">
+                    <canvas class="horizonte-lienzo" role="img" aria-label="Agujero negro con su disco de acreción, dibujado en directo: la luz de la parte trasera del disco se curva y aparece por encima y por debajo de la sombra"></canvas>
+                    <div class="horizonte-cabeza">
+                        <p class="case-index horizonte-index">Proyecto visual / Relatividad general</p>
+                        <h3 id="horizonte-title" class="horizonte-titulo">Horizonte</h3>
+                        <p class="horizonte-sub">Una caída hasta el borde de un agujero negro.</p>
+                        <p>No es un vídeo: cada píxel es un rayo de luz que tu navegador está calculando ahora mismo. Ocho escenas sobre la gravedad en WebGL escrito a mano, y cada cifra sale de su fórmula.</p>
+                        <dl class="horizonte-lecturas">
+                            <div><dt><i>r</i>, distancia al centro</dt><dd><span data-hz="r">22,00</span> radios</dd></div>
+                            <div><dt><i>dτ</i>/<i>dt</i>, ritmo del reloj</dt><dd data-hz="ritmo">0,977</dd></div>
+                            <div><dt>Velocidad de escape</dt><dd data-hz="escape">21,3 % de c</dd></div>
+                        </dl>
+                        <div class="case-links horizonte-links">
+                            <a href="/proyecto/horizonte/">Empezar la caída</a>
+                            <a href="https://github.com/CODIGOAFRX/horizonte" target="_blank" rel="noopener noreferrer">Ver código</a>
                         </div>
                     </div>
                 </article>
@@ -1998,17 +1990,12 @@ codigos_misiles.enc
         <section id="projects" class="projects">
             <div class="content-wrapper">
                 <div class="projects-heading hidden-element">
-                    <h3 class="section-label">07 / Otros proyectos</h3>
-                    <h2>Más allá del frontend.</h2>
+                    <div>
+                        <h3 class="section-label">07 / Otros proyectos</h3>
+                        <h2>Más allá del frontend.</h2>
+                    </div>
                     <p>Arquitectura backend, datos, automatización y experimentación técnica. Una selección corta,
                         centrada en los proyectos que mejor explican cómo trabajo.</p>
-                    <figure class="lamina lamina-oscura lamina-kempelen">
-                        <img src="/media/laminas/kempelen-1791.webp" width="1300" height="840" loading="lazy" decoding="async"
-                            alt="Grabado de las piezas de la máquina parlante de Kempelen: una caja con orificios, un fuelle y su soporte">
-                        <figcaption><span class="lamina-num">Lámina III</span>Piezas de la máquina parlante de Wolfgang von
-                            Kempelen, 1791: un fuelle y una caja que imitaban los pulmones y la boca. Una máquina que
-                            hablaba dos siglos antes que los asistentes de voz.</figcaption>
-                    </figure>
                 </div>
 
                 <div class="projects-list" id="github-projects">
@@ -2025,6 +2012,15 @@ codigos_misiles.enc
                     <h3 class="section-label">08 / Tecnologías y Habilidades</h3>
                     <div class="tech-grid-blueprint">
                         <div class="tech-blueprint-row">
+                            <span class="tech-blueprint-label">IA & SISTEMAS MULTIAGENTE</span>
+                            <span class="tech-blueprint-data">Orquestador · Subagentes · Guardarraíles · Trazabilidad ·
+                                Herramientas MCP · Skills y hooks · Pruebas · Firma humana<br><span class="tech-nota">Un
+                                orquestador reparte el trabajo, los agentes lo hacen y otro lo comprueba. Las normas las aplica
+                                el servidor, lo importante lo firma una persona y cada paso queda registrado.</span><span
+                                class="tech-nota tech-con">Con Claude Code, Codex, Antigravity, OpenCode y OpenClaw. Funcionando en
+                                <a href="/proyecto/caseflow/como-funciona/">CaseFlow</a>.</span></span>
+                        </div>
+                        <div class="tech-blueprint-row">
                             <span class="tech-blueprint-label">BACKEND & CORE</span>
                             <span class="tech-blueprint-data">Java 17 / 21 / 25 · Spring Boot · Spring MVC · REST APIs · PHP ·
                                 Python</span>
@@ -2037,11 +2033,6 @@ codigos_misiles.enc
                             <span class="tech-blueprint-label">DATA & AI</span>
                             <span class="tech-blueprint-data">Machine Learning · Scikit-Learn · TensorFlow · ETL Pipelines ·
                                 Pandas · NumPy</span>
-                        </div>
-                        <div class="tech-blueprint-row">
-                            <span class="tech-blueprint-label">DESARROLLO CON IA</span>
-                            <span class="tech-blueprint-data">Claude · Claude Code · ChatGPT · Codex · Antigravity · OpenCode · OpenClaw<br>
-                                IA aplicada al frontend y al backend, con revisión del código, pruebas y criterio técnico.</span>
                         </div>
                         <div class="tech-blueprint-row">
                             <span class="tech-blueprint-label">DATABASES</span>
@@ -2073,7 +2064,7 @@ codigos_misiles.enc
                     <figure class="lamina lamina-rueda">
                         <img src="/media/laminas/rueda-1883.webp" width="801" height="1000" loading="lazy" decoding="async"
                             alt="Grabado de un hombre sentado ante una gran rueda de lectura con libros abiertos en sus estantes">
-                        <figcaption><span class="lamina-num">Lámina IV</span>Rueda de lectura para tener varios libros
+                        <figcaption><span class="lamina-num">Lámina II</span>Rueda de lectura para tener varios libros
                             abiertos a mano, según el diseño de Agostino Ramelli de 1588. Gaston Tissandier,
                             <cite>Scientific Amusements</cite>, 1883.</figcaption>
                     </figure>
@@ -2102,13 +2093,7 @@ codigos_misiles.enc
                     <a href="https://www.linkedin.com/in/pedro-jes%C3%BAs-g%C3%B3mez-p%C3%A9rez-2b5534157/"
                         target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </div>
-                <figure class="lamina lamina-palomas">
-                    <img src="/media/laminas/palomas-1884.webp" width="1300" height="848" loading="lazy" decoding="async"
-                        alt="Grabado de un salón donde una linterna mágica proyecta en la pared un mensaje microscópico mientras varios hombres lo copian">
-                    <figcaption><span class="lamina-num">Lámina V</span>Despachos microscópicos llegados a París por
-                        paloma mensajera, ampliados con una linterna mágica para copiarlos a mano. <cite>Chemistry,
-                        Developed by Facts and Principles</cite>, 1884. Escribirme es más sencillo.</figcaption>
-                </figure>
+                <div class="globo-hueco" aria-hidden="true"></div>
             </div>
         </section>
     </main>
@@ -2117,21 +2102,19 @@ codigos_misiles.enc
         <p>&copy; 2026 Pedro Gómez.</p>
         <p class="footer-credits">Láminas de dominio público vía
             <a href="https://pdimagearchive.org/" target="_blank" rel="noopener noreferrer">Public Domain Image Archive</a>:
-            <a href="https://pdimagearchive.org/images/26152c15-8b32-4edb-980e-ffae030cceae/" target="_blank" rel="noopener noreferrer">Leupold, 1727</a>,
-            <a href="https://pdimagearchive.org/images/894978be-b5e9-4bff-8b27-b593071929f4/" target="_blank" rel="noopener noreferrer">Ramón y Cajal, 1894</a>,
-            <a href="https://pdimagearchive.org/images/fa8444ae-796d-4d26-9f86-9718a49b8b09/" target="_blank" rel="noopener noreferrer">Kempelen, 1791</a>,
-            <a href="https://pdimagearchive.org/images/81921d12-96b9-4b2c-b1d4-e7b6242b9f3a/" target="_blank" rel="noopener noreferrer">Tissandier, 1883</a> y
-            <a href="https://pdimagearchive.org/images/22f79abf-41bf-448e-b8df-30fb02ccba5a/" target="_blank" rel="noopener noreferrer">palomas mensajeras, 1884</a>.</p>
+            <a href="https://pdimagearchive.org/images/894978be-b5e9-4bff-8b27-b593071929f4/" target="_blank" rel="noopener noreferrer">Ramón y Cajal, 1894</a> y
+            <a href="https://pdimagearchive.org/images/81921d12-96b9-4b2c-b1d4-e7b6242b9f3a/" target="_blank" rel="noopener noreferrer">Tissandier, 1883</a>.</p>
     </footer>
 
-    <script src="script.js?v=20261227-visitas"></script>
+    <script src="script.js?v=20261228-trayecto"></script>
     <script src="/media/riesgoaf/preview.js" defer></script>
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
     <script src="/media/caseflow/tarjeta.js?v=20261225d" type="module"></script>
     <script src="hilo.js?v=20261227-escuela" defer></script>
-    <script src="scenes.js?v=20261227-carga" defer></script>
-    <script src="horizonte.js?v=20261111-estrellas" defer></script>
+    <script src="scenes.js?v=20261228-trayecto" defer></script>
+    <script src="horizonte.js?v=20261228-trayecto" defer></script>
+    <script src="trayecto.js?v=20261228-trayecto" defer></script>
 </body>
 
 </html>

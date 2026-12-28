@@ -26,23 +26,63 @@ test('the public interfaces do not contain arrow glyphs that iOS can render as e
     assert.doesNotMatch(visibleInterface, /[\u2190-\u2199\u21b4-\u21b5\u2b06-\u2b07\u279c-\u27a4]/u);
 });
 
-test('the globe is a fixed page-level layer instead of a hero-only decoration', () => {
+test('the dot globe is a fixed page-level layer instead of a hero-only decoration', () => {
     const heroMarkup = index.match(/<section id="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
 
-    assert.match(index, /<nav[\s\S]*?<\/nav>\s*<div class="page-globe"[\s\S]*?<main>/);
-    assert.doesNotMatch(heroMarkup, /page-globe|scroll-globe/);
-    assert.match(styles, /\.page-globe\s*{[\s\S]*?position:\s*fixed;/);
+    assert.match(index, /<canvas class="globo" aria-hidden="true"><\/canvas>[\s\S]*?<main>/);
+    assert.doesNotMatch(heroMarkup, /class="globo"/);
+    assert.match(styles, /\.globo\s*{[^}]*position:\s*fixed;[^}]*z-index:\s*1;[^}]*pointer-events:\s*none;/);
     assert.match(styles, /\.content-wrapper\s*{[\s\S]*?z-index:\s*2;/);
+    // Las costas, las cuentas compartidas, la carga, la portada y el globo, antes que las escenas que lo toman prestado
+    const orden = ['costas.js', 'mundo.js', 'carga.js', 'intro.js', 'globo.js', 'scenes.js'].map(f => index.indexOf(`src="${f}?v=`));
+    assert.ok(orden.every((at, n) => at > 0 && (!n || at > orden[n - 1])));
 });
 
-test('the globe supports scroll growth, dark contrast and continuous autonomous rotation', () => {
-    assert.match(script, /targetScale = mix\(startSize \/ maximumSize, 1, growProgress\)/);
-    assert.match(script, /targetTheme = overDarkSection \? 1 : 0/);
-    assert.match(script, /const automaticRotationSpeed = 0\.0001/);
-    assert.match(script, /const automatic = !reducedMotion;/);
-    assert.match(script, /automaticRotation \+= deltaTime \* automaticRotationSpeed/);
-    assert.doesNotMatch(script, /automaticRotation \+= deltaTime[^;]*contactProgress/);
-    assert.match(script, /globeShell\.dataset\.phase = phase/);
+test('the dot globe knows every section that covers it and rests when it cannot be seen', () => {
+    const globo = read('globo.js');
+    for (const id of globo.match(/tapas = \[\.\.\.document\.querySelectorAll\('([^']+)'/)[1].split(', ')) assert.match(index, new RegExp(`<section id="${id.slice(1)}"`));
+    assert.match(globo, /if \(!libre\) { borrar\(\); ultimo = -1; return; }/);
+    assert.match(globo, /prefers-reduced-motion: reduce/);
+    assert.match(globo, /!document\.hidden/);
+});
+
+test('the loading globe hands over to the page globe with the same light, tilt and dot size', () => {
+    const mundo = read('mundo.js'), globo = read('globo.js');
+    // Las dos versiones (lienzo 2D y sombreador) usan las mismas constantes
+    for (const n of ['0.085', '0.86', '0.34', '0.36', '0.64', '0.72', '0.96', '0.76']) {
+        assert.ok(mundo.includes(n), `mundo.js: ${n}`);
+        assert.ok(globo.includes(n.slice(1)), `globo.js: ${n}`);
+    }
+    assert.match(globo, /const { INCLINACION, LUZ, COS, SEN } = window\.Mundo;/);
+    assert.match(read('carga.js'), /try { portada\.nacer\(\); } catch/);
+    // Granada mirando de frente queda en el hemisferio norte y a la vista
+    globalThis.self = globalThis;
+    (0, eval)(read('costas.js')); (0, eval)(mundo);
+    const g = globalThis.Mundo.granada(0.14);
+    assert.ok(g.z > 0.8 && g.y < 0 && Math.abs(g.x) < 0.15);
+    assert.equal(globalThis.Mundo.costas().length, 512 * 256);
+});
+
+test('the profile figure matches the products on the page and Horizonte sits between Alhambra and Palimpsesto', () => {
+    const productos = index.slice(index.indexOf('<section id="production"'), index.indexOf('<section id="visual"'));
+    const total = (productos.match(/<article/g) || []).length;
+    assert.match(index, new RegExp(`class="proof-products"><strong>${total}</strong>`), `hay ${total} productos en la sección`);
+    const orden = ['alhambra', 'horizonte', 'palimpsesto', 'catabasis'].map(id => index.indexOf(`<article id="${id}"`));
+    assert.ok(orden.every((at, n) => at > 0 && (!n || at > orden[n - 1])));
+});
+
+test('the timeline carries real dates and starts with the current job; AI leads the stack', () => {
+    const etapas = [...index.matchAll(/class="trayecto-etapa" data-desde="(\d{4}-\d{2})" data-hasta="(hoy|\d{4}-\d{2})" data-tipo="(trabajo|estudio)"/g)];
+    assert.equal(etapas.length, 4);
+    assert.equal(etapas[0][2], 'hoy');
+    for (const [, desde, hasta] of etapas) assert.ok(hasta === 'hoy' || desde < hasta);
+    assert.match(index.match(/class="tech-blueprint-label">([^<]+)</)[1], /^IA/);
+});
+
+test('the page stays dark and only project cards bring back the paper colours', () => {
+    assert.match(styles, /:root\s*{[^}]*--bg-color:\s*#000000;[^}]*--text-primary:\s*#ffffff;/);
+    assert.match(index, /<meta name="theme-color" content="#000000">/);
+    assert.deepEqual([...index.matchAll(/class="lamina-num">(L\u00e1mina [IVX]+)</g)].map(m => m[1]), ['L\u00e1mina I', 'L\u00e1mina II']);
 });
 
 test('the intro and the thread scene follow the scroll position and never play on their own', () => {

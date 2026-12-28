@@ -1,10 +1,7 @@
-// Escenas con scroll de la portada (la intro vive en intro.js y el hilo de «Lo que sé, conectado» en hilo.js):
-//  - Trayectoria: Formación entra por la izquierda y Experiencia por la derecha hasta
-//    juntarse. En escritorio la sección se queda fija mientras ocurre y un buen tramo
-//    después, así la inercia del scroll no se la salta.
+// Escenas con scroll de la portada (la intro vive en intro.js, el hilo de «Lo que sé, conectado» en hilo.js y la trayectoria en trayecto.js):
 //  - Proyectos: una línea roja cruza el título de «En producción» y la cabecera se abre por
 //    ahí en dos hojas; debajo esperan los proyectos. Al subir, las hojas se cierran.
-//  - Tecnologías: amanece en el globo de la página y cada categoría es una órbita.
+//  - Tecnologías: amanece en el globo de puntos de la página y cada categoría es una órbita.
 // Sin JS o con movimiento reducido todo queda como una página normal.
 (() => {
     // La Trilogía AF · estado de progreso (nodos hexagonales, swipe móvil y saltos por clic/hash)
@@ -99,60 +96,6 @@
     const mix = (a, b, t) => a + (b - a) * t;
     const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-    // ---------- Trayectoria ----------
-    function timelineScene(section) {
-        const header = section.querySelector('.timeline-header');
-        const grid = section.querySelector('.timeline-grid');
-        const cols = [...section.querySelectorAll('.timeline-col')];
-        if (!header || !grid || !cols.length) return null;
-        section.classList.add('tl-scene');
-        let pin = false;
-        let current = 0;
-
-        const setVars = (el, c) => {
-            el.style.setProperty('--tl-c', c.toFixed(4));
-            el.style.setProperty('--tl-o', clamp(c * 1.8).toFixed(3));
-        };
-
-        const measure = () => {
-            section.classList.remove('tl-pin');
-            const height = grid.getBoundingClientRect().bottom - header.getBoundingClientRect().top;
-            // Fijarla sólo si cabe entera en pantalla (escritorio con las columnas lado a lado)
-            pin = window.innerWidth > 1024 && height <= window.innerHeight * 0.9;
-            section.classList.toggle('tl-pin', pin);
-            cols.forEach(col => { col.style.removeProperty('--tl-c'); col.style.removeProperty('--tl-o'); col.shown = undefined; });
-            section.style.removeProperty('--tl-c');
-            section.style.removeProperty('--tl-o');
-            section.style.removeProperty('--tl-h');
-            current = -1;
-        };
-
-        const update = () => {
-            const vh = window.innerHeight;
-            if (pin) {
-                // s = 0 cuando la sección asoma por abajo, 1 cuando queda fija
-                const s = (vh - section.getBoundingClientRect().top) / vh;
-                const target = smooth(0.25, 1.0, s);
-                current = current < 0 ? target : current + (target - current) * 0.2;
-                if (Math.abs(target - current) < 0.001) current = target;
-                setVars(section, current);
-                section.style.setProperty('--tl-h', smooth(0.55, 1, current).toFixed(3));
-                return current !== target;
-            }
-            // Columnas apiladas: cada una entra cuando llega a la pantalla
-            const headerOn = header.getBoundingClientRect().top < vh * 0.9;
-            section.style.setProperty('--tl-h', headerOn ? '1' : '0');
-            cols.forEach(col => {
-                const on = col.getBoundingClientRect().top < vh * 0.85;
-                if (on !== col.shown) { col.shown = on; setVars(col, on ? 1 : 0); }
-            });
-            return false;
-        };
-
-        measure();
-        return { measure, update };
-    }
-
     // ---------- Portal de proyectos: el corte ----------
     // La cabecera de «En producción» ocupa la pantalla como una hoja. Una línea roja subraya
     // la última línea del título y la hoja se abre por ahí: la mitad de arriba
@@ -238,17 +181,16 @@
     }
 
     // ---------- Tecnologías: amanecer sobre el globo y órbitas ----------
-    // Toma prestado el globo de fondo de la página (script.js) en el punto exacto en el que
-    // está, lo trae al centro, amanece en él como las fases de la luna y su luz tiñe la
-    // pantalla de blanco. Después cada categoría es una órbita con sus tecnologías como
-    // satélites, y el scroll las activa una a una. Al final devuelve el globo a su sitio.
+    // Toma prestado el globo de puntos de la página (globo.js) en el punto exacto en el que está, lo trae al
+    // centro y amanece en él como en las fases de la luna, con un halo de puntos alrededor. Después cada
+    // categoría es una órbita con sus tecnologías como satélites, y el scroll las activa una a una. Al final
+    // devuelve el globo a su sitio.
     function orbitScene(section) {
-        const G = window.WireGlobe;
-        const shell = document.querySelector('.page-globe');
+        const G = window.Globo;
         const stage = section.querySelector('.orbit-stage');
         const panel = stage && stage.querySelector('.content-wrapper');
         const rows = [...section.querySelectorAll('.tech-blueprint-row')];
-        if (!G || !shell || !stage || !panel || rows.length < 2) return null;
+        if (!G || !G.base || !stage || !panel || rows.length < 2) return null;
 
         // Tecnologías de cada categoría, tal y como están en la lista (sin la frase tras el <br>)
         const cats = rows.map(row => {
@@ -329,9 +271,6 @@
         canvas.setAttribute('aria-hidden', 'true');
         stage.insertBefore(canvas, panel);
         const ctx = canvas.getContext('2d');
-        // El globo se pinta aparte y se compone con su opacidad, igual que el globo de fondo
-        const layer = document.createElement('canvas');
-        const lctx = layer.getContext('2d');
 
         let vw = 0, vh = 0, dpr = 1;
         let current = -1;
@@ -343,8 +282,8 @@
             vw = stage.clientWidth;
             vh = stage.clientHeight;
             dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = layer.width = Math.round(vw * dpr);
-            canvas.height = layer.height = Math.round(vh * dpr);
+            canvas.width = Math.round(vw * dpr);
+            canvas.height = Math.round(vh * dpr);
             current = -1;
             edge = '';
         };
@@ -356,68 +295,45 @@
             const y1 = -z * Math.sin(o.incl), z1 = z * Math.cos(o.incl);
             const x2 = x * Math.cos(o.node) + z1 * Math.sin(o.node);
             const z2 = -x * Math.sin(o.node) + z1 * Math.cos(o.node);
-            const ty = y1 * Math.cos(G.tilt) - z2 * Math.sin(G.tilt);
-            const tz = y1 * Math.sin(G.tilt) + z2 * Math.cos(G.tilt);
+            const ty = y1 * Math.cos(G.inclinacion) - z2 * Math.sin(G.inclinacion);
+            const tz = y1 * Math.sin(G.inclinacion) + z2 * Math.cos(G.inclinacion);
             return { x: cx + x2 * R, y: cy - ty * R, z: tz };
         };
 
-        // Parte iluminada del disco, como las fases de la luna: f = 0 nueva, 1 llena
-        const litPath = (c, x, y, r, f) => {
-            c.beginPath();
-            if (f >= 0.999) { c.arc(x, y, r, 0, Math.PI * 2); return; }
-            c.moveTo(x, y - r);
-            c.arc(x, y, r, -Math.PI / 2, Math.PI / 2, false);
-            c.ellipse(x, y, Math.max(r * Math.abs(Math.cos(Math.PI * f)), 0.01), r, 0, Math.PI / 2, -Math.PI / 2, f < 0.5);
-            c.closePath();
-        };
-
-        const fill = color => {
+        const clear = () => {
             ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.fillStyle = color;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
         };
 
         const draw = p => {
-            const l = G.live;
-            if (!l || !l.size) return;
             const mobile = vw <= 768;
             // El globo tal y como está en el fondo de la página, y su sitio en la escena
-            const live = { x: l.x, y: l.y, r: 0.445 * l.size * l.scale, line: l.scale, opacity: l.opacity };
+            const live = G.base;
             const R = mobile ? Math.min(vw * 0.2, vh * 0.12) : Math.min(vh * 0.2, vw * 0.13);
-            const home = { x: vw * (mobile ? 0.5 : 0.68), y: vh * (mobile ? 0.3 : 0.5), r: R };
+            const home = { x: vw * (mobile ? 0.5 : 0.68), y: vh * (mobile ? 0.235 : 0.5), r: R };
 
             const enter = smooth(0, 0.07, p);
             // La salida termina antes del final del tramo fijo: al soltarse ya no queda nada por hacer
             const exit = smooth(0.9, 0.98, p);
-            const lit = smooth(0.065, 0.135, p);
-            const flood = smooth(0.115, 0.2, p);
             const k = enter * (1 - exit);
-            const gx = mix(live.x, home.x, k), gy = mix(live.y, home.y, k), gr = mix(live.r, home.r, k);
-            const line = mix(live.line, 1, k);
-            const opacity = mix(live.opacity, 1, k);
-            const rotation = l.rotation + Math.sin(Math.PI * p) * 0.9;
+            // En el móvil el globo no está de fondo: nace y se apaga en su sitio
+            const from = mobile ? { ...home, brillo: 0 } : live;
+            const gx = mix(from.x, home.x, k), gy = mix(from.y, home.y, k), gr = mix(from.r, home.r, k);
 
-            // Fondo: noche y la luz del globo derramándose hasta cubrir la pantalla
-            fill('#111111');
+            // La luz se va por detrás del globo y vuelve por la izquierda: anochece y amanece
+            const lit = smooth(0.055, 0.19, p);
+            const az = lit > 0 ? mix(3, 0.56, lit) : mix(0.56, 3, smooth(0, 0.05, p));
+            const ly = 0.5 * Math.max(lit, 1 - smooth(0, 0.05, p)), lh = Math.sqrt(1 - ly * ly);
+            const brillo = mix(from.brillo, 1, k);
+            G.prestar({
+                x: gx, y: gy, r: gr, brillo,
+                giro: live.giro + Math.sin(Math.PI * p) * 0.9,
+                luz: [-Math.sin(az) * lh, ly, Math.cos(az) * lh],
+                halo: mix(from.brillo * 0.55, 1.15 * lit, k),
+            });
+
+            clear();
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            if (lit > 0 && flood < 1) {
-                const halo = ctx.createRadialGradient(gx, gy, gr * 0.9, gx, gy, gr * 2.4);
-                halo.addColorStop(0, `rgba(255, 255, 255, ${0.22 * lit})`);
-                halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                ctx.fillStyle = halo;
-                ctx.fillRect(0, 0, vw, vh);
-            }
-            if (flood > 0) {
-                const far = Math.hypot(Math.max(gx, vw - gx), Math.max(gy, vh - gy));
-                const inner = gr + (far * 1.05 - gr) * flood;
-                const feather = gr * 1.6 * (1 - flood) + 1;
-                const light = ctx.createRadialGradient(gx, gy, 0, gx, gy, inner + feather);
-                light.addColorStop(0, '#ffffff');
-                light.addColorStop(inner / (inner + feather), '#ffffff');
-                light.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                ctx.fillStyle = light;
-                ctx.fillRect(0, 0, vw, vh);
-            }
 
             // Órbitas: se trazan tras el amanecer y se activan una por categoría
             const orbitsIn = smooth(0.15, 0.26, p) * (1 - exit);
@@ -439,11 +355,12 @@
                 for (const { pts, emph, drawn } of strokes) {
                     ctx.lineWidth = 1 + 0.6 * emph;
                     const alpha = (0.14 + 0.76 * emph) * (front ? 1 : 0.45) * Math.min(1, drawn * 1.5);
-                    ctx.strokeStyle = `rgba(17, 17, 17, ${alpha.toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
                     ctx.beginPath();
                     for (let s = 1, seguido = false; s < pts.length; s++) {
                         const a = pts[s - 1], b = pts[s];
-                        if ((a.z + b.z >= 0) !== front) { seguido = false; continue; }
+                        const tapado = !front && Math.hypot((a.x + b.x) / 2 - gx, (a.y + b.y) / 2 - gy) < gr + 2;
+                        if (tapado || (a.z + b.z >= 0) !== front) { seguido = false; continue; }
                         if (!seguido) ctx.moveTo(a.x, a.y);
                         ctx.lineTo(b.x, b.y);
                         seguido = true;
@@ -453,30 +370,23 @@
             };
             strokeOrbits(false);
 
-            // Globo: cara nocturna con las líneas claras y cara de día con las oscuras
-            lctx.setTransform(1, 0, 0, 1, 0, 0);
-            lctx.clearRect(0, 0, layer.width, layer.height);
-            lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const opts = { centerX: gx, centerY: gy, radius: gr, rotation, lineScale: line };
-            if (lit < 1) G.draw(lctx, { ...opts, theme: 1 });
-            if (lit > 0) {
-                lctx.save();
-                litPath(lctx, gx, gy, gr, lit);
-                lctx.clip();
-                lctx.fillStyle = `rgba(255, 255, 255, ${1 - exit})`;
-                lctx.fillRect(gx - gr - 2, gy - gr - 2, gr * 2 + 4, gr * 2 + 4);
-                G.draw(lctx, { ...opts, theme: mix(0, l.theme, exit) });
-                lctx.restore();
-            }
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.globalAlpha = opacity;
-            // Sólo el trozo del globo, no la pantalla entera
-            const lado = Math.ceil((gr + 4) * 2 * dpr), lx = Math.floor((gx - gr - 4) * dpr), ly = Math.floor((gy - gr - 4) * dpr);
-            ctx.drawImage(layer, lx, ly, lado, lado, lx, ly, lado, lado);
-            ctx.globalAlpha = 1;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
             strokeOrbits(true);
+
+            // Primera órbita: el orquestador, el punto rojo, manda señales a los demás agentes por los dos lados
+            if (strokes[0] && strokes[0].emph * (1 - finale) > 0.02) {
+                const { o, emph, drawn } = strokes[0], salida = o.phase + o.dir * spin, reloj = (performance.now() - start) / 1000 * 0.17;
+                for (let q = 0; q < 6; q++) {
+                    const viaje = (reloj + (q >> 1) / 3) % 1, lado = q % 2 ? -1 : 1;
+                    for (let cola = 0; cola < 5; cola++) {
+                        const pt = orbitPoint(o, salida + lado * Math.max(0, viaje - cola * 0.012) * Math.PI, gx, gy, gr);
+                        if (pt.z < 0 && Math.hypot(pt.x - gx, pt.y - gy) < gr * 1.02) continue;
+                        ctx.fillStyle = `rgba(229, 50, 45, ${(Math.sin(Math.PI * viaje) * emph * (1 - finale) * drawn * (1 - cola / 5)).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 2.8 - cola * 0.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
 
             // Satélites: las tecnologías de cada órbita; la activa lleva sus nombres
             const fontSize = mobile ? 10.5 : 12;
@@ -494,7 +404,7 @@
                     const depth = pt.z >= 0 ? 1 : 0.4;
                     const lead = j === 0 && emph > 0.5;
                     const alpha = (0.25 + 0.75 * emph) * depth * Math.min(1, drawn * 1.5);
-                    ctx.fillStyle = lead ? `rgba(229, 50, 45, ${alpha.toFixed(3)})` : `rgba(17, 17, 17, ${alpha.toFixed(3)})`;
+                    ctx.fillStyle = lead ? `rgba(229, 50, 45, ${alpha.toFixed(3)})` : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
                     ctx.beginPath();
                     ctx.arc(pt.x, pt.y, 1.8 + 1.6 * emph, 0, Math.PI * 2);
                     ctx.fill();
@@ -507,7 +417,7 @@
                         if (right && pt.x + 13 + width > vw - 6) right = false;
                         else if (!right && pt.x - 13 - width < 6) right = true;
                         ctx.textAlign = right ? 'left' : 'right';
-                        ctx.fillStyle = `rgba(17, 17, 17, ${labelAlpha.toFixed(3)})`;
+                        ctx.fillStyle = `rgba(255, 255, 255, ${labelAlpha.toFixed(3)})`;
                         ctx.fillText(tech, pt.x + (right ? 9 : -9), pt.y + (dy / d) * 6);
                     }
                 });
@@ -540,23 +450,16 @@
             // dibujándose en él subiría con la sección y luego saltaría a su sitio. Se devuelve ya.
             if (Math.abs(target - current) < 0.0005 || target <= 0 || target >= 1) current = target;
             const inside = current > 0 && current < 1;
-            shell.classList.toggle('is-borrowed', inside);
-            // Mientras dura la noche el globo de fondo debe seguir en su tema oscuro (script.js)
-            section.dataset.night = current < 0.12 ? '1' : '';
             if (inside) {
                 draw(current);
                 edge = '';
-            } else if (current >= 1 && edge !== 'end') {
-                // Ya de día: el globo vuelve a ser el de fondo
-                fill('#ffffff');
+            } else if (edge !== 'out') {
+                // Fuera del tramo fijo el globo vuelve a ser el de fondo
+                G.soltar();
+                clear();
                 stage.style.setProperty('--orbit-panel', '0');
                 section.classList.remove('orbit-interactive');
-                edge = 'end';
-            } else if (current <= 0 && edge !== 'start') {
-                fill('#111111');
-                stage.style.setProperty('--orbit-panel', '0');
-                section.classList.remove('orbit-interactive');
-                edge = 'start';
+                edge = 'out';
             }
             // Mientras está fijada se redibuja siempre: el globo sigue girando solo
             return inside || current !== target;
@@ -942,7 +845,6 @@
     }
 
     const scenes = [];
-    const timeline = document.getElementById('timeline');
     const production = document.getElementById('production');
     const stack = document.getElementById('stack');
     const boveda = document.querySelector('.boveda-lamina');
@@ -957,7 +859,7 @@
     const dualFig = document.querySelector('.dual-croquis');
     const ripcloudOnda = document.querySelector('.ripcloud-onda');
     const arbol = document.querySelector('.milenario-corte');
-    [timeline && timelineScene(timeline), production && portalScene(production), stack && orbitScene(stack),
+    [production && portalScene(production), stack && orbitScene(stack),
         trilogia && trilogiaScene(trilogia),
         alhambra && alhambraScene(alhambra), boveda && bovedaScene(boveda), maps && cortinaScene(maps), disc && compasScene(disc), floron && floronScene(floron),
         capas && capasScene(capas), mediatriz && mediatrizScene(mediatriz), ciudad && ciudadScene(ciudad),

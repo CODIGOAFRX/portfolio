@@ -1,10 +1,10 @@
 :root {
-    /* Editorial Minimalist Theme */
-    --bg-color: #ffffff;
-    --text-primary: #111111;
-    --text-secondary: #666666;
-    --text-tertiary: #a0a0a0;
-    --border-color: #eeeeee;
+    /* La noche de la portada, en toda la página: el negro y los grises de los puntos (globo.js) */
+    --bg-color: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #b9b9b6;
+    --text-tertiary: #9a9a97;
+    --border-color: #292929;
 
     /* Typography */
     --font-heading: Georgia, "Times New Roman", serif;
@@ -25,6 +25,9 @@ html {
     scroll-behavior: auto;
     font-size: 16px;
     background-color: var(--bg-color);
+    /* Barra de desplazamiento y controles del navegador, también de noche */
+    color-scheme: dark;
+    scrollbar-color: #6b6b69 #000000;
     overflow-x: clip;
 }
 
@@ -49,6 +52,19 @@ blockquote {
     font-family: var(--font-heading);
     font-weight: 400;
     text-wrap: balance;
+}
+
+/* Cada proyecto es una pieza con su propio mundo: dentro valen los colores del papel, que es donde se diseñaron.
+   Un filete las separa de la noche cuando también son negras. Las parejas (.duo) van sin ficha, sobre el fondo. */
+:where(.production, .visual-lab, .juegos) :where(article:not(.duo article, .mundos > .case-study)) {
+    --bg-color: #ffffff;
+    --text-primary: #111111;
+    --text-secondary: #666666;
+    --text-tertiary: #a0a0a0;
+    --border-color: #eeeeee;
+    color: #111111;
+    outline: 1px solid rgba(255, 255, 255, 0.14);
+    outline-offset: -1px;
 }
 
 ::selection {
@@ -179,49 +195,21 @@ section {
     z-index: 2;
 }
 
-.page-globe {
-    --globe-x: 82vw;
-    --globe-y: 50vh;
-    --globe-scale: 0.62;
-    --globe-opacity: 0;
+/* La trama de puntos de toda la página (globo.js): por encima de los fondos y por debajo del contenido */
+.globo {
     position: fixed;
-    top: var(--globe-y);
-    left: var(--globe-x);
-    width: min(92vh, 56vw);
-    width: min(92svh, 56vw);
-    aspect-ratio: 1;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(var(--globe-scale));
-    transform-origin: center;
-    pointer-events: none;
+    inset: 0;
     z-index: 1;
-    will-change: top, left, transform, opacity;
-}
-
-.page-globe.is-ready {
-    /* --intro-globe: aparece al salir de la portada, que tiene su propio fondo (puntos.js) */
-    opacity: calc(var(--globe-opacity) * var(--intro-globe, 0));
-}
-
-/* La escena de tecnologías (scenes.js) dibuja este mismo globo mientras lo anima */
-.page-globe.is-borrowed {
-    visibility: hidden;
-}
-
-.page-globe canvas {
     display: block;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
 }
 
 @media (max-width: 768px) {
     .hero-content {
         z-index: 2;
-    }
-
-    .page-globe {
-        width: 86vh;
-        width: 86svh;
     }
 }
 
@@ -300,7 +288,7 @@ section {
 }
 
 .timeline {
-    background-color: #fafafa;
+    background-color: var(--bg-color);
     min-height: auto;
     padding-top: 12vh;
     padding-bottom: 12vh;
@@ -321,98 +309,6 @@ section {
     flex-grow: 1;
     height: 1px;
     background-color: var(--text-primary);
-}
-
-.timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 3vw, 2rem);
-}
-
-.timeline-col {
-    min-width: 0;
-    padding: clamp(2rem, 4vw, 3rem);
-    border: 1px solid var(--text-primary);
-    background-color: #fafafa;
-}
-
-.timeline-col.inverted {
-    background-color: var(--text-primary);
-    color: var(--bg-color);
-}
-
-.timeline-col.inverted .timeline-meta {
-    color: var(--bg-color);
-    border-color: var(--bg-color);
-}
-
-.timeline-col.inverted .timeline-context {
-    color: var(--text-tertiary);
-}
-
-.timeline-col.inverted .col-title::after {
-    background-color: var(--bg-color);
-}
-
-.col-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    margin-bottom: 2.5rem;
-    display: inline-block;
-}
-
-.col-title::after {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 2px;
-    background-color: var(--text-primary);
-    margin-top: 5px;
-}
-
-@media (max-width: 1024px) {
-    .timeline-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .timeline-col {
-        padding: 2rem;
-    }
-}
-
-.timeline-item {
-    margin-bottom: 2.5rem;
-}
-
-.timeline-item:last-child {
-    margin-bottom: 0;
-}
-
-.timeline-meta {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 1rem;
-    border-left: 2px solid var(--text-primary);
-    padding-left: 15px;
-}
-
-.timeline-role {
-    font-size: clamp(1.2rem, 3vw, 1.8rem);
-    font-weight: 500;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-}
-
-.timeline-context {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
 }
 
 /* Currently Working On */
@@ -506,16 +402,16 @@ section {
 
 /* Projects Section (Minimalist List) */
 .projects {
-    background-color: var(--text-primary);
-    color: var(--bg-color);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
 }
 
 .projects .section-label {
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
 }
 
 .projects a {
-    color: var(--bg-color);
+    color: var(--text-primary);
 }
 
 .projects-list {
@@ -594,7 +490,7 @@ section {
 .project-link {
     font-size: 1rem;
     font-weight: 500;
-    border: 1px solid var(--bg-color);
+    border: 1px solid var(--text-primary);
     padding: 0.8rem 1.5rem;
     border-radius: 40px;
     white-space: nowrap;
@@ -603,13 +499,13 @@ section {
 }
 
 .project-link:hover {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
+    background-color: var(--text-primary);
+    color: var(--bg-color);
     opacity: 1;
 }
 
 .project-link-disabled {
-    color: #777777;
+    color: #8f8f8c;
     border-color: #555555;
     cursor: default;
 }
@@ -659,7 +555,7 @@ section {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #666666;
+    color: #8f8f8c;
     margin-bottom: 0.5rem;
     display: block;
 }
@@ -685,13 +581,13 @@ section {
 .tech-blueprint-row {
     display: grid;
     grid-template-columns: 300px 1fr;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--border-color);
     padding: 3rem 0;
     transition: background-color 0.4s ease, padding-left 0.4s ease;
 }
 
 .tech-blueprint-row:hover {
-    background-color: #f7f7f7;
+    background-color: #111111;
     padding-left: 15px;
 }
 
@@ -721,7 +617,7 @@ section {
 .contact {
     padding-top: 15vh;
     padding-bottom: 15vh;
-    background-color: #f9f9f9;
+    background-color: var(--bg-color);
 }
 
 .contact-title {
@@ -761,7 +657,15 @@ section {
     align-items: center;
     font-size: 0.9rem;
     color: var(--text-secondary);
-    background-color: #f9f9f9;
+    background-color: var(--bg-color);
+}
+
+/* Sin JavaScript nadie va a enseñar lo que espera al scroll: se ve desde el principio */
+@media (scripting: none) {
+    .hidden-element {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
 
 /* Refined Animations */
@@ -820,8 +724,8 @@ section {
 
 /* 2026 portfolio refinement */
 :root {
-    --surface-soft: #f5f5f2;
-    --surface-warm: #eeece7;
+    --surface-soft: #000000;
+    --surface-warm: #000000;
 }
 
 a:focus-visible,
@@ -831,7 +735,7 @@ button:focus-visible {
 }
 
 .navbar {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(0, 0, 0, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
@@ -1146,7 +1050,7 @@ button:focus-visible {
 }
 
 .case-study:last-child {
-    border-bottom: 1px solid #d7d7d2;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .case-study-reverse .case-browser {
@@ -1266,7 +1170,7 @@ button:focus-visible {
 
 .case-facts {
     margin: 2.5rem 0;
-    border-top: 1px solid #d7d7d2;
+    border-top: 1px solid var(--border-color);
 }
 
 .case-facts div {
@@ -1274,7 +1178,7 @@ button:focus-visible {
     grid-template-columns: 120px 1fr;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid #d7d7d2;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .case-facts dt {
@@ -1285,7 +1189,7 @@ button:focus-visible {
 }
 
 .case-facts dd {
-    color: #454545;
+    color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.55;
 }
@@ -1305,7 +1209,7 @@ button:focus-visible {
 
 .case-link-muted {
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid #cbc9c3;
+    border-bottom: 1px solid #5c5c5a;
     color: var(--text-tertiary);
 }
 
@@ -1408,8 +1312,14 @@ button:focus-visible {
 @media (min-width: 1100px) {
     .mundos > .case-study {
         gap: clamp(1.8rem, 3vh, 2.4rem);
-        border: 1.5px solid var(--text-primary);
+        /* Con ficha blanca, como las demás medias páginas: sus colores son los del papel */
+        --text-primary: #111111;
+        --text-secondary: #666666;
+        --text-tertiary: #707070;
+        --border-color: #e2e2de;
+        border: 0;
         background: #ffffff;
+        color: var(--text-primary);
     }
 
     .mundos > .case-study .case-browser {
@@ -1456,7 +1366,7 @@ button:focus-visible {
 }
 
 .projects-heading {
-    color: var(--bg-color);
+    color: var(--text-primary);
 }
 
 .projects-heading > p {
@@ -1519,8 +1429,8 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: transparent;
-    color: var(--bg-color);
+    background: var(--bg-color);
+    color: var(--text-primary);
     font: inherit;
     font-size: 0.78rem;
     font-weight: 600;
@@ -1531,21 +1441,21 @@ button:focus-visible {
 
 .project-link:hover,
 .project-toggle:hover {
-    border-color: var(--bg-color);
-    background: var(--bg-color);
-    color: var(--text-primary);
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-color);
     opacity: 1;
 }
 
 .project-link-disabled {
-    color: #777777;
+    color: #8f8f8c;
     cursor: default;
 }
 
 .project-link-disabled:hover {
     border-color: #5a5a5a;
     background: transparent;
-    color: #777777;
+    color: #8f8f8c;
 }
 
 .recommendation {
@@ -1579,20 +1489,6 @@ button:focus-visible {
     font-weight: 400;
     line-height: 0.91;
     letter-spacing: -0.055em;
-}
-
-.col-title {
-    font-size: clamp(2.6rem, 3.4vw, 4rem);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-}
-
-.timeline-role {
-    font-size: clamp(2rem, 2.5vw, 3rem);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
 }
 
 .contact-title {
@@ -1847,7 +1743,7 @@ button:focus-visible {
     min-height: auto;
     padding-top: 14vh;
     padding-bottom: 14vh;
-    background: #0a0a0a;
+    background: var(--bg-color);
     color: #f1f1ef;
     position: relative;
     z-index: 1;
@@ -2065,7 +1961,7 @@ button:focus-visible {
     z-index: 3;
     min-height: 0;
     padding: 0;
-    background: #fafafa;
+    background: var(--bg-color);
 }
 
 .hilo.is-on:not(.is-still) {
@@ -2100,12 +1996,14 @@ button:focus-visible {
 }
 
 .hilo-dia {
-    background: #fafafa;
+    background: var(--bg-color);
     color: var(--text-primary);
 }
 
 .hilo-noche {
-    background: #0a0a0a;
+    background: var(--bg-color);
+    /* El filo de la hoja: al recogerse se ve que debajo queda el mismo muro, ya para usarlo */
+    border-bottom: 1px solid #5c5c5a;
     color: #f1f1ef;
 }
 
@@ -2177,7 +2075,7 @@ button:focus-visible {
 }
 
 .hilo.is-on .hilo-dia .hilo-palabra {
-    color: #707070;
+    color: #858582;
 }
 
 .hilo.is-on .hilo-dia .hilo-palabra.es-afin,
@@ -2278,7 +2176,7 @@ button:focus-visible {
     font-size: 1rem;
     line-height: 1.4;
     text-decoration: underline;
-    text-decoration-color: #c4c4c0;
+    text-decoration-color: #6b6b69;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
     transition: text-decoration-color 0.16s ease;
@@ -2392,39 +2290,143 @@ button:focus-visible {
     }
 }
 
-/* ---------- Trayectoria: Formación entra por la izquierda y Experiencia por la derecha ----------
-   scenes.js añade .tl-scene. En escritorio (.tl-pin) la sección se queda fija mientras las
-   columnas se juntan y un buen tramo después, para que no se pase de largo con la inercia del
-   scroll; el avance (--tl-c) lo marca el propio scroll. En móvil las columnas están apiladas y
-   cada una entra con una transición cuando llega a la pantalla. */
-.timeline.tl-scene .content-wrapper {
-    opacity: 1;
-    transform: none;
+/* ---------- Trayectoria (trayecto.js): una línea de tiempo con los puntos del globo ----------
+   Lo más reciente arriba. A la izquierda, cada etapa; a la derecha, su franja de puntos entre sus fechas. El
+   scroll lleva el presente (línea fina y punto rojo) de 2023 a hoy: las franjas se llenan y las etapas se encienden
+   (--on). En escritorio la sección se queda fija mientras ocurre y un buen tramo después. */
+.trayecto {
+    position: relative;
+    display: grid;
+    padding-bottom: 3.25rem;
+    list-style: none;
 }
 
-.timeline.tl-scene .timeline-header {
-    opacity: var(--tl-h, 1);
+.trayecto-etapa {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(0.8rem, 2vh, 1.5rem);
 }
 
-.timeline.tl-scene .col-left {
-    opacity: var(--tl-o, 1);
-    transform: translateX(calc((1 - var(--tl-c, 1)) * (-100% - 6vw)));
+.trayecto-etapa + .trayecto-etapa .trayecto-texto {
+    border-top: 1px solid var(--border-color);
+    padding-top: clamp(0.8rem, 2vh, 1.5rem);
 }
 
-.timeline.tl-scene .col-right {
-    opacity: var(--tl-o, 1);
-    transform: translateX(calc((1 - var(--tl-c, 1)) * (100% + 6vw)));
+.trayecto-etapa + .trayecto-etapa {
+    padding-top: 0;
 }
 
-.timeline.tl-scene:not(.tl-pin) .timeline-header,
-.timeline.tl-scene:not(.tl-pin) .timeline-col {
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+.tl-vivo .trayecto-texto > * {
+    opacity: calc(0.42 + 0.58 * var(--on, 0));
+}
+
+.trayecto-cuando {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.trayecto-cuando span + span {
+    color: var(--text-tertiary);
+    font-weight: 400;
+}
+
+.trayecto-puesto {
+    margin: 0.45rem 0 0.5rem;
+    font-size: clamp(1.6rem, 2.15vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+}
+
+.trayecto-donde {
+    font-size: 1rem;
+}
+
+.trayecto-que {
+    max-width: 56ch;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Sin JS, la franja es una trama fija entre las mismas fechas */
+.trayecto-banda {
+    position: relative;
+    align-self: center;
+    height: clamp(56px, 9.5vh, 92px);
+}
+
+.timeline:not(.tl-vivo) .trayecto-banda::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--b) 0 var(--a);
+    background: radial-gradient(circle, #ffffff 2.6px, transparent 3.2px) 0 0 / 9px 9px;
+}
+
+.trayecto-lienzo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.trayecto-eje {
+    position: absolute;
+    bottom: 0;
+    height: 2.2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.trayecto-eje span {
+    position: absolute;
+    top: 0.7rem;
+}
+
+/* El presente: baja por las cuatro franjas y su punto rojo corre por el eje */
+.trayecto-presente {
+    position: absolute;
+    top: 0;
+    bottom: 2.2rem;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.28));
+    pointer-events: none;
+}
+
+.trayecto-presente::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #e5322d;
+    box-shadow: 0 0 0 4px var(--bg-color);
+}
+
+.trayecto-presente span {
+    position: absolute;
+    top: -0.35rem;
+    right: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 .timeline.tl-pin {
     display: block;
-    height: 260vh;
-    height: 260svh;
+    height: 270vh;
+    height: 270svh;
     padding-top: 0;
     padding-bottom: 0;
 }
@@ -2437,6 +2439,53 @@ button:focus-visible {
     justify-content: center;
     height: 100vh;
     height: 100svh;
+}
+
+/* Portátiles bajos: más apretada, para que quepa entera y se pueda fijar */
+@media (min-width: 1025px) and (max-height: 820px) {
+    .trayecto {
+        padding-bottom: 2.4rem;
+    }
+
+    .trayecto-etapa,
+    .trayecto-etapa + .trayecto-etapa .trayecto-texto {
+        padding-block: 0.55rem;
+    }
+
+    .trayecto-etapa + .trayecto-etapa {
+        padding-block: 0;
+    }
+
+    .trayecto-puesto {
+        margin: 0.25rem 0 0.3rem;
+        font-size: 1.5rem;
+    }
+
+    .trayecto-donde,
+    .trayecto-que {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .timeline-header {
+        margin-bottom: 1.2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .trayecto-etapa {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        padding-block: 0 2.75rem;
+    }
+
+    .trayecto-banda {
+        height: 54px;
+    }
+
+    .trayecto-presente {
+        display: none;
+    }
 }
 
 /* ---------- Proyectos: el corte ----------
@@ -2541,11 +2590,10 @@ button:focus-visible {
 }
 
 /* ---------- Tecnologías: amanecer sobre el globo y órbitas ----------
-   scenes.js añade .orbit-on. El escenario se queda fijo: el globo de fondo viaja al centro,
-   amanece en él (fases, como la luna) y su luz tiñe la pantalla de blanco; después cada
-   categoría es una órbita con sus tecnologías como satélites y se activan una a una con el
-   scroll mientras a la izquierda se despliega la categoría activa. El canvas dibuja fondo,
-   globo y órbitas; la lista HTML sigue siendo el contenido real. */
+   scenes.js añade .orbit-on. El escenario se queda fijo: el globo de puntos viaja al centro y
+   amanece en él (fases, como la luna); después cada categoría es una órbita con sus tecnologías
+   como satélites y se activan una a una con el scroll mientras a la izquierda se despliega la
+   categoría activa. El canvas dibuja las órbitas; la lista HTML sigue siendo el contenido real. */
 .orbit-stage {
     width: 100%;
 }
@@ -2563,7 +2611,8 @@ button:focus-visible {
     height: 100vh;
     height: 100lvh;
     overflow: hidden;
-    background: var(--text-primary);
+    /* Por encima del globo de puntos: las órbitas pasan por delante de él */
+    z-index: 2;
 }
 
 .orbit-canvas {
@@ -2630,6 +2679,57 @@ button:focus-visible {
     transition: max-height 0.5s ease, opacity 0.35s ease, margin-top 0.5s ease;
 }
 
+/* El texto que acompaña a la lista: prosa, no código */
+.tech-nota {
+    display: block;
+    max-width: 62ch;
+    margin-top: 0.8rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.tech-con {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+}
+
+/* Pantallas bajas y móvil: la categoría de IA es la más larga y tiene que caber */
+@media (min-width: 769px) and (max-height: 840px) {
+    .orbit-on .tech-blueprint-row {
+        gap: 0;
+        padding: 0.5rem 0;
+    }
+
+    .orbit-foot {
+        margin-top: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .orbit-on .tech-blueprint-data,
+    .orbit-on .tech-nota {
+        font-size: 0.9rem;
+    }
+
+    .orbit-on .tech-blueprint-row {
+        gap: 0;
+    }
+
+    .orbit-on .orbit-head {
+        margin-bottom: 0.75rem;
+    }
+}
+
+.tech-con a {
+    border-bottom: 1px solid currentColor;
+}
+
+.orbit-on .tech-nota {
+    font-size: 0.95rem;
+}
+
 .orbit-on .tech-blueprint-row.is-active .tech-blueprint-label {
     color: var(--text-primary);
 }
@@ -2640,7 +2740,7 @@ button:focus-visible {
 }
 
 .orbit-on .tech-blueprint-row.is-active .tech-blueprint-data {
-    max-height: 12rem;
+    max-height: 19rem;
     margin-top: 0.75rem;
     opacity: 1;
 }
@@ -2685,8 +2785,8 @@ button:focus-visible {
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border: 1px solid #d7d7d2;
-    background: #ffffff;
+    border: 1px solid #5c5c5a;
+    background: transparent;
     color: var(--text-primary);
     font: inherit;
     font-size: 0.95rem;
@@ -2699,7 +2799,7 @@ button:focus-visible {
 .orbit-btn:hover:not(:disabled) {
     border-color: var(--text-primary);
     background: var(--text-primary);
-    color: #ffffff;
+    color: var(--bg-color);
 }
 
 .orbit-btn:active:not(:disabled) {
@@ -2707,7 +2807,8 @@ button:focus-visible {
 }
 
 .orbit-btn:disabled {
-    color: #c4c4c0;
+    border-color: var(--border-color);
+    color: #5c5c5a;
     cursor: default;
 }
 
@@ -2745,7 +2846,7 @@ button:focus-visible {
 
 .orbit-progress i {
     height: 2px;
-    background: #dcdcd8;
+    background: #3a3a3a;
     transition: background-color 0.3s ease;
 }
 
@@ -2846,11 +2947,6 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Fechas y cifras alineadas */
-.timeline-meta {
-    font-variant-numeric: tabular-nums;
-}
-
 p {
     text-wrap: pretty;
 }
@@ -2870,40 +2966,28 @@ blockquote {
     }
 }
 
-/* ---------- Portada (puntos.js + intro-boot.js + intro.js) ----------
-   Un fondo de puntos de imprenta en blanco y negro que reacciona al ratón y acompaña a toda la portada.
-   Encima, el «Corte transversal»: el scroll parte el nombre, por la abertura pasan cuatro figuras de puntos y
-   el nombre se vuelve a cerrar. Sin JS o con movimiento reducido queda la cabecera ya colocada. */
-.hero {
-    --bg-color: #000000;
-    --text-primary: #ffffff;
-    --text-secondary: #b9b9b6;
-    --text-tertiary: #8f8f8c;
-    --border-color: #292929;
-    color: var(--text-primary);
-}
-
+/* ---------- Portada (globo.js + intro-boot.js + intro.js) ----------
+   Detrás del nombre está el globo de puntos de toda la página. El «Corte transversal»: el scroll parte el nombre y
+   el globo, por la abertura pasan cuatro figuras de puntos y todo se vuelve a cerrar. Sin JS o con movimiento
+   reducido queda la cabecera ya colocada. */
 .hero-stage {
     position: relative;
+    /* Por encima del globo (.globo) */
+    z-index: 2;
     isolation: isolate;
     align-self: flex-start;
     width: 100%;
     height: 100%;
-    /* Sin WebGL o sin JS, una trama fija del mismo paso */
-    background: radial-gradient(circle, #292929 1.6px, transparent 2.1px) 0 0 / 13px 13px var(--bg-color);
 }
 
-.puntos {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+/* Sin JavaScript no hay globo: una trama fija de puntos */
+@media (scripting: none) {
+    .hero-stage {
+        background: radial-gradient(circle, #292929 1.6px, transparent 2.1px) 0 0 / 13px 13px var(--bg-color);
+    }
 }
 
-/* ---------- Carga inicial (carga.js): la P escrita con los puntos del fondo ---------- */
+/* ---------- Carga inicial (carga.js): la Tierra se llena de puntos ---------- */
 .carga {
     display: none;
 }
@@ -2926,7 +3010,7 @@ html.carga-fuera .carga {
     transition: opacity var(--duration-slow, 400ms) var(--ease-smooth-out);
 }
 
-/* Las mismas medidas que .hero-stage, para que los puntos caigan justo donde los pinta el fondo */
+/* Las mismas medidas que .hero-stage: el globo de la carga queda justo donde nace el de la página */
 .carga-trama {
     position: relative;
     width: 100%;
@@ -2967,7 +3051,7 @@ html.cargando {
     overflow-y: scroll;
 }
 
-/* Después de la P: el nombre se abre desde la línea del corte y entra la barra */
+/* Después del globo: el nombre se abre desde la línea del corte y entra la barra */
 html.naciendo .cut-word {
     animation: nace-nombre 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
 }
@@ -2994,7 +3078,7 @@ html.has-intro.naciendo:not(.cargando) .scroll-cue {
     from { opacity: 0; }
 }
 
-/* Sobre la portada la barra no tiene fondo: los puntos llegan hasta arriba y puntos.js les baja la luz detrás
+/* Sobre la portada la barra no tiene fondo: el globo llega hasta arriba y globo.js le baja la luz detrás
    de los enlaces. Sólo se pone negra (.con-fondo) cuando el texto de la cabecera le pasa por debajo. */
 .navbar {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--duration-fast) var(--ease-smooth-out), border-color var(--duration-fast) var(--ease-smooth-out);
@@ -6153,8 +6237,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 /* ---------- Láminas de dominio público (Public Domain Image Archive) ----------
-   Grabados antiguos en blanco y negro, con su pie, como en Catábasis. Sobre papel blanco se
-   imprimen con multiply; la de la transición va invertida, en trazo blanco sobre negro. */
+   Quedan dos grabados: las neuronas de Cajal en «Lo que sé, conectado» (.hilo-cajal) y la rueda de
+   lectura en la recomendación. Van invertidos, en trazo blanco sobre el negro de la página. */
 .lamina {
     margin: 0;
 }
@@ -6187,42 +6271,44 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     font-style: italic;
 }
 
-/* Perfil: la lámina ocupa una columna a la derecha del titular */
-.about .large-text-container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 330px);
-    column-gap: clamp(2.5rem, 6vw, 6rem);
+/* Perfil: el texto a la izquierda y el globo de puntos (globo.js) a la derecha, que se llena al salir de la
+   portada. En pantallas estrechas el globo tiene su hueco entre el texto y las cifras */
+.globo-hueco {
+    display: none;
 }
 
-.about .large-text-container > * {
-    grid-column: 1;
-}
+@media (min-width: 901px) {
+    .about .large-text-container {
+        max-width: 58%;
+    }
 
-.about .proof-strip {
-    grid-column: 1 / -1;
-}
+    .about .large-text {
+        font-size: clamp(3.4rem, 5.4vw, 6.6rem);
+    }
 
-.lamina-leibniz {
-    grid-column: 2 !important;
-    grid-row: 1 / span 3;
-    align-self: start;
-    margin-top: 2.6rem;
-}
+    /* Los dos párrafos, uno debajo del otro: la segunda columna es del globo */
+    .about .profile-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
 
-.lamina-leibniz img {
-    mix-blend-mode: multiply;
+    .about .secondary-text {
+        max-width: 38ch;
+        font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+    }
+
+    /* El titular del contacto en dos líneas, sin pisar el globo */
+    .contact .contact-title {
+        max-width: 46vw;
+    }
 }
 
 @media (max-width: 900px) {
-    .about .large-text-container {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .lamina-leibniz {
-        grid-column: 1 !important;
-        grid-row: auto;
-        width: min(100%, 320px);
-        margin-top: 3.5rem;
+    .globo-hueco {
+        display: block;
+        width: min(100%, 26rem);
+        margin: 3.5rem auto 0;
+        aspect-ratio: 1;
     }
 }
 
@@ -6249,24 +6335,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     }
 }
 
-/* Otros proyectos (fondo oscuro): grabado invertido, trazo claro sobre el negro */
-.lamina-oscura img {
-    mix-blend-mode: screen;
-    opacity: 0.88;
-}
-
-.lamina-oscura figcaption {
-    color: #9d9d9d;
-}
-
-.lamina-oscura .lamina-num {
-    color: #6f6f6f;
-}
-
-.lamina-kempelen {
-    max-width: 520px;
-}
-
 /* Recomendación: la rueda de lectura bajo el contexto, en la columna estrecha */
 .lamina-rueda {
     width: min(100%, 250px);
@@ -6274,7 +6342,9 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .lamina-rueda img {
-    mix-blend-mode: multiply;
+    filter: invert(1) grayscale(1);
+    mix-blend-mode: screen;
+    opacity: 0.82;
 }
 
 /* Sin los estilos de la cita de la recomendación, que también es un figure */
@@ -6292,22 +6362,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     display: block;
     color: var(--text-tertiary);
     line-height: 1.5;
-}
-
-/* Contacto: las palomas mensajeras debajo de los enlaces */
-.lamina-palomas {
-    width: min(100%, 420px);
-    margin-top: 5rem;
-}
-
-.lamina-palomas img {
-    mix-blend-mode: multiply;
-}
-
-@media (max-width: 900px) {
-    .lamina-kempelen {
-        max-width: 100%;
-    }
 }
 
 /* ——— AFR · Claude Skills: la carátula de su web (/proyecto/skills). Negro de J-card, etiqueta lila a rotulador,
@@ -6480,50 +6534,32 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 /* ---------- Horizonte: pieza destacada ----------
    El negro, la Computer Modern y los dos colores de cuerpo negro de su web (/proyecto/horizonte,
    servida por su Worker). El agujero negro es el suyo, en vivo: horizonte.js carga su sombreador
-   y acerca la cámara con el scroll (.hz-on fija el plano; .hz-vivo, que ya pinta). Sin JS, sin
+   y acerca la cámara con el scroll (.hz-vivo: ya pinta). Sin JS, sin
    WebGL o con movimiento reducido queda el texto sobre negro, de corrido. */
 @font-face { font-family: "CMU Serif"; src: url("/proyecto/horizonte/fonts/cmu-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "CMU Serif"; src: url("/proyecto/horizonte/fonts/cmu-serif-italica.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "CMU Bright"; src: url("/proyecto/horizonte/fonts/cmu-bright.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
+/* Va entre Alhambra y Palimpsesto (.granada). Las medidas salen del ancho de la ficha (cqw): a un tercio en
+   escritorio y a todo el ancho por debajo */
 .horizonte {
     --hz-fondo: #04060b;
     --hz-texto: #ece7dc;
     --hz-tenue: #a4abba;
     --hz-frio: #bfd3ff;
     --hz-calido: #ffb87b;
+    --relleno: clamp(1.35rem, 7cqw, 3.6rem);
     position: relative;
-    z-index: 3;
-    display: block;
-    min-height: 0;
-    padding: 0;
+    container-type: inline-size;
+    display: grid;
+    align-items: end;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+    overflow: clip;
     background: var(--hz-fondo);
     color: var(--hz-texto);
     font-family: "CMU Serif", Georgia, serif;
-}
-
-.horizonte.hz-on {
-    height: 280vh;
-    height: 280svh;
-}
-
-.horizonte-plano {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
-    align-items: end;
-    gap: 2.5rem clamp(2rem, 6vw, 6rem);
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 18vh var(--padding-x) clamp(2.5rem, 7vh, 4.5rem);
-    overflow: hidden;
-}
-
-.hz-on .horizonte-plano {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
 }
 
 .horizonte-lienzo {
@@ -6535,26 +6571,35 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* En una ficha estrecha el agujero negro ocupa la parte de arriba, entero, y se funde con el texto */
+@container (max-width: 700px) {
+    .horizonte-lienzo {
+        height: 58%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent);
+    }
+}
+
 .hz-vivo .horizonte-lienzo {
     opacity: 1;
 }
 
-.horizonte-plano::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(4 6 11 / 0.82), rgb(4 6 11 / 0) 52%);
-    pointer-events: none;
+.hz-sin-gl {
+    background: radial-gradient(circle at 50% 30%, #000 0 11vh, #3a1c08 11.3vh, var(--hz-fondo) 46vh);
 }
 
-.hz-sin-gl .horizonte-plano {
-    background: radial-gradient(circle at 70% 42%, #000 0 11vh, #3a1c08 11.3vh, var(--hz-fondo) 52vh);
-}
-
-.horizonte-cabeza,
-.horizonte-lecturas {
+.horizonte-cabeza {
     position: relative;
-    z-index: 1;
+    display: grid;
+    justify-items: start;
+    padding: 16rem clamp(1.35rem, 7cqw, 3.6rem) clamp(2rem, 7cqw, 3.6rem);
+    background: linear-gradient(to top, rgb(4 6 11 / 0.94) 0%, rgb(4 6 11 / 0.86) 58%, rgb(4 6 11 / 0));
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.horizonte-cabeza > p {
+    max-width: 34rem;
 }
 
 .horizonte .horizonte-index {
@@ -6564,52 +6609,25 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .horizonte .horizonte-titulo {
-    margin: 0 0 1.5rem -0.04em;
-    max-width: none;
+    margin: 0 0 0.9rem -0.04em;
     color: var(--hz-texto);
     font-family: inherit;
-    font-size: clamp(4.2rem, 1rem + 15vw, 12rem);
+    font-size: clamp(3.2rem, 19cqw, 11rem);
     font-weight: 400;
-    line-height: 0.86;
+    line-height: 0.9;
     letter-spacing: -0.035em;
 }
 
-.horizonte-texto {
-    display: grid;
-    gap: 1.6rem;
-    max-width: 31rem;
-    font-size: clamp(1.125rem, 0.95rem + 0.5vw, 1.3125rem);
-    line-height: 1.5;
-}
-
-.horizonte-texto p {
-    margin: 0;
-    color: var(--hz-texto);
-}
-
-.hz-on .horizonte-texto > * {
-    grid-area: 1 / 1;
-    align-self: end;
-}
-
-.hz-on .horizonte-sub {
-    opacity: calc(1 - var(--hz-fin, 0));
-    transform: translateY(calc(var(--hz-fin, 0) * -0.8rem));
-}
-
-.hz-on .horizonte-pie {
-    opacity: var(--hz-fin, 0);
-    transform: translateY(calc((1 - var(--hz-fin, 0)) * 0.8rem));
-    pointer-events: none;
-}
-
-.hz-on.hz-fin .horizonte-pie {
-    pointer-events: auto;
+.horizonte .horizonte-sub {
+    max-width: 22ch;
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 5.4cqw, 2.1rem);
+    font-style: italic;
+    line-height: 1.15;
 }
 
 .horizonte .horizonte-links {
     margin-top: 1.4rem;
-    color: var(--hz-texto);
 }
 
 .horizonte .horizonte-links a {
@@ -6624,9 +6642,8 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .horizonte-lecturas {
-    margin: 0;
-    padding: 0.2rem 0.9rem 0.3rem;
-    background: rgb(4 6 11 / 0.7);
+    width: min(100%, 26rem);
+    margin-top: 1.2rem;
     font-family: "CMU Bright", Arial, sans-serif;
     font-size: 0.9rem;
     line-height: 1.3;
@@ -6642,10 +6659,6 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     border-top: 1px solid rgb(191 211 255 / 0.2);
 }
 
-.horizonte-lecturas > div:first-child {
-    border-top: 0;
-}
-
 .horizonte-lecturas dt {
     color: var(--hz-tenue);
 }
@@ -6657,26 +6670,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
 }
 
 .horizonte-lecturas dd {
-    margin: 0;
     text-align: right;
-}
-
-@media (max-width: 860px) {
-    .horizonte-plano {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.6rem;
-        padding-bottom: 1.6rem;
-    }
-
-    .horizonte-plano::after {
-        background: linear-gradient(to top, rgb(4 6 11 / 0.92) 0%, rgb(4 6 11 / 0.8) 38%, rgb(4 6 11 / 0) 62%);
-    }
-
-    .horizonte-lecturas {
-        padding-inline: 0;
-        background: transparent;
-        font-size: 0.82rem;
-    }
 }
 
 /* ---------- Nocturna: tarjeta con el negro, el rojo y la tipografía de su web ---------- */
@@ -9109,7 +9103,7 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     align-items: center;
     gap: 1.5rem;
 }
-.juegos .section-label::after { content: ''; height: 1px; flex: 1; background: #d7d7d7; }
+.juegos .section-label::after { content: ''; height: 1px; flex: 1; background: var(--border-color); }
 .juegos-lista { display: grid; gap: clamp(2rem, 5vw, 5rem); }
 .gambit {
     position: relative;
@@ -9534,9 +9528,9 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------------
-   Granada, dos veces: Alhambra y Palimpsesto a la misma altura en
-   escritorio. Comparten la fila y miden lo mismo; el amanecer deja de
-   fijarse a la pantalla y avanza mientras la pareja la cruza (scenes.js).
+   Alhambra, Horizonte y Palimpsesto a la misma altura en escritorio.
+   Comparten la fila y miden lo mismo; el amanecer deja de fijarse a la
+   pantalla y avanza mientras la fila la cruza (scenes.js).
    Por debajo de 1100px van apiladas y la Alhambra conserva su escena.
    ------------------------------------------------------------------ */
 .granada { margin-bottom: clamp(1rem, 1.5vw, 1.5rem); }
@@ -9545,16 +9539,16 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 @media (min-width: 1100px) {
     .granada {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1rem, 1.5vw, 1.5rem);
         padding-inline: clamp(1rem, 2.2vw, 2.5rem);
     }
-    .granada > article { height: auto; min-width: 0; margin-bottom: 0; }
+    .granada > article { height: auto; min-width: 0; min-height: 0; margin-bottom: 0; }
     .granada .alhambra-escena { position: relative; height: 100%; }
-    .granada .alhambra-pie { left: clamp(2rem, 3.4vw, 3.6rem); max-width: calc(100% - 2 * clamp(2rem, 3.4vw, 3.6rem)); bottom: clamp(2rem, 3.4vw, 3.6rem); }
-    .granada .alhambra-pie .alhambra-sub { font-size: clamp(1.5rem, 2.1vw, 2.1rem); }
-    .granada .palimpsesto-destacado { --relleno: clamp(2rem, 3.4vw, 3.6rem); display: flex; flex-direction: column; }
-    .granada .palimpsesto-titulo { font-size: clamp(3.4rem, 5.6vw, 6rem); }
+    .granada .alhambra-pie { left: clamp(1.5rem, 2.3vw, 2.8rem); max-width: calc(100% - 2 * clamp(1.5rem, 2.3vw, 2.8rem)); bottom: clamp(1.5rem, 2.3vw, 2.8rem); }
+    .granada .alhambra-pie .alhambra-sub { font-size: clamp(1.4rem, 1.75vw, 2rem); }
+    .granada .palimpsesto-destacado { --relleno: clamp(1.5rem, 2.3vw, 2.8rem); display: flex; flex-direction: column; }
+    .granada .palimpsesto-titulo { font-size: clamp(3rem, 4.5vw, 5.4rem); }
     .granada .palimpsesto-sub { font-size: clamp(1.2rem, 1.45vw, 1.55rem); }
     .granada .palimpsesto-pie { grid-template-columns: 1fr; gap: 1.4rem; margin-top: auto; padding-top: clamp(2rem, 4vh, 3rem); }
     .granada .palimpsesto-pie p { font-size: .98rem; }
