@@ -86,9 +86,7 @@
   .page-break { break-before: page; }
   .p2-top { height: 8mm; }
 
-  /* Página 2 (proyectos y formación): más aire entre entradas */
-  .page-break .entry { margin-bottom: 2.3mm; }
-  .page-break li { margin: .3mm 0; }
+  /* Página 2: margen de arriba de los demás CV */
 </style>
 </head>
 <body>
@@ -156,9 +154,9 @@
       <div class="e-title">Estación Diseño (Higher School of Design) — Granada, Spain</div>
       <div class="e-sub">Software Developer, AI Instructor &amp; E-learning Specialist · Jan 2026 – Present</div>
       <ul>
-        <li><strong>Leads</strong>, the sales team’s CRM, in production. It replaced a shared spreadsheet: it ranks who to call next, stops two people calling the same contact and emails course brochures. PHP 8.1, MariaDB, React 19; 267 backend tests, CI.</li>
-        <li><strong>Library</strong>, in production: catalogue and bookings for 1,100+ books, magazines and student projects. I rewrote the backend from Spring Boot to PHP while keeping the API contract; 130+ tests.</li>
-        <li>I maintain and extend both by <strong>directing coding agents</strong>, based on what their users ask for.</li>
+        <li>I design, build and maintain the two applications the school works with every day: the <strong>Leads</strong> sales CRM and the <strong>Library</strong> (see Projects in production).</li>
+        <li>I run both by <strong>directing AI agents</strong>, with code review and automated tests before every deployment.</li>
+        <li>I own the full cycle: understanding what each team needs, defining the product, deciding the architecture, deploying and maintaining.</li>
         <li><strong>Artificial Intelligence lecturer</strong> on a master’s programme (2026/27): AI applied to branding.</li>
         <li>SCORM-to-PDF converter (TypeScript), e-learning content and support for the school’s ERP.</li>
       </ul>
@@ -171,7 +169,8 @@
       <div class="e-title">Kyndryl (client: El Corte Inglés) — Granada, Spain</div>
       <div class="e-sub">Monitoring &amp; Automation Technician (internship) · Mar 2025 – Jun 2025</div>
       <ul>
-        <li>Synthetic web journeys with <strong>Python and Selenium</strong> to watch business-critical flows; monitoring with ITM and Splunk and failure analysis to reduce false positives.</li>
+        <li>Synthetic web journeys with <strong>Python and Selenium</strong> to watch business-critical web flows.</li>
+        <li>Large-scale monitoring with ITM and Splunk and failure analysis to reduce false positives.</li>
       </ul>
     </div>
   </div>
@@ -186,6 +185,37 @@
 </section>
 
 <section class="page-break">
+  <h2>Projects in production</h2>
+
+  <div class="entry">
+    <div class="date">2026</div>
+    <div>
+      <div class="e-title">Leads — Sales CRM for Estación Diseño · In daily use</div>
+      <div class="e-stack">PHP 8.1 · MariaDB · React 19 · Vite · JWT · Docker · PHPUnit · PHPStan · GitHub Actions · pedrogomez.dev/proyecto/leads</div>
+      <ul>
+        <li>Replaces a shared spreadsheet where contacts got lost and two people would call the same one. It follows each prospect from the first enquiry to enrolment.</li>
+        <li><strong>Automation:</strong> it says who to call now, brings back unanswered calls on the next working day and prepares the email with the right course brochure.</li>
+        <li><strong>Orchestration:</strong> a lead agent splits the work between PHP, SQL, React, code review and accessibility subagents. I define the product and validate every delivery.</li>
+        <li><strong>Validation:</strong> 267 backend tests, static analysis and continuous integration on every change.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="date">2026</div>
+    <div>
+      <div class="e-title">Library — Catalogue and bookings for Estación Diseño · In daily use</div>
+      <div class="e-stack">PHP 8 · MariaDB · React 19 · Vite · Tailwind · JWT · Docker · PHPUnit · biblioteca.estaciondiseno.es</div>
+      <ul>
+        <li>1,100+ books, magazines and student projects that students browse and book. Staff manage pick-ups, loans and returns, and get an email for every booking.</li>
+        <li><strong>Architecture:</strong> I rewrote the original Spring Boot backend in PHP and kept the API contract, because the school’s server only supports PHP.</li>
+        <li><strong>Built with agents:</strong> redesign, booking system and 130+ tests, directed and validated by me.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>Personal projects</h2>
 
   <div class="entry">
@@ -195,21 +225,10 @@
       <div class="e-stack">Rust · axum · SQLite · MCP · OpenAI API · Claude Code · Gemini · SSE · Three.js · Tauri · pedrogomez.dev/proyecto/caseflow</div>
       <ul>
         <li><strong>Orchestration:</strong> three agents (ChatGPT, Claude and Gemini) work through one queue of cases at the same time. If one loses its session or runs out of quota, its case returns to the queue and another picks it up.</li>
-        <li><strong>Tools and guardrails:</strong> eleven business operations, with no access to the database, a terminal or the internet. The server enforces the rules, not the prompt.</li>
+        <li><strong>Tools and guardrails:</strong> eleven business operations, which Claude and Gemini call over <strong>MCP</strong>, with no access to the database, a terminal or the internet. The server enforces the rules, not the prompt.</li>
         <li><strong>Human approval:</strong> refunds above €100 wait for a person to sign off while the agent moves on to other cases.</li>
         <li><strong>Traceability:</strong> every change and its event are saved in the same transaction, and each case can be reviewed step by step.</li>
         <li><strong>Result:</strong> 10 cases from a fictional shop closed in 45 seconds in a measured run; 87 automated tests.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Horario — Weekly planner with its own MCP server · In production</div>
-      <div class="e-stack">MCP (Streamable HTTP) · OAuth 2.1 · PKCE · Node.js · Vercel · Cloudflare Workers · D1 · pedrogomez.dev</div>
-      <ul>
-        <li>Remote connector that lets Claude <strong>read tasks and mark them as done</strong>. Two tools with input and output schemas, and each account can only reach its own schedule.</li>
       </ul>
     </div>
   </div>
@@ -221,29 +240,7 @@
       <div class="e-stack">Cloudflare Workers · Durable Objects · D1 · SQLite · WebSocket · pedrogomez.dev/proyecto/libretaf · /mealsaf</div>
       <ul>
         <li><strong>LibretAF:</strong> real-time tasks and notes. Each agent writes with its own key, and whatever it adds is signed.</li>
-        <li><strong>MealsAF:</strong> an agent prepares the weekly menu and shopping list. The API validates the whole plan, respects what the person has already changed and logs every edit.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">AFORO — Seat booking with concurrency, built by three agents · Live demo</div>
-      <div class="e-stack">Claude Code · Next.js 16 · TypeScript · Supabase · PostgreSQL · Vitest · aforo-next.vercel.app</div>
-      <ul>
-        <li>An orchestrator, a developer and a reviewer: eight tasks and <strong>eleven documented review rounds</strong>. A PostgreSQL function decides who gets each seat in a single transaction.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="date">2026</div>
-    <div>
-      <div class="e-title">Caudal — Limits and usage of coding agents · Windows app</div>
-      <div class="e-stack">Node.js · Electron · SQLite · Claude Code · Codex · Antigravity · pedrogomez.dev/proyecto/caudal</div>
-      <ul>
-        <li>Shows what is left on each subscription, <strong>splits every token by project</strong> and displays live what each agent is doing.</li>
+        <li><strong>MealsAF:</strong> an agent prepares the weekly menu and shopping list. The API validates the plan and logs every change.</li>
       </ul>
     </div>
   </div>
@@ -264,7 +261,7 @@
     <div class="date">2026</div>
     <div>
       <div class="e-title">More at pedrogomez.dev</div>
-      <div class="e-sub"><strong>AFR-MIND</strong>, a neural network written from scratch and trained on my CV · <strong>Publicador</strong>, which takes a project from folder to portfolio (Rust, Tauri) · <strong>AFR · Claude Skills</strong>, my catalogue of skills for Claude Code.</div>
+      <div class="e-sub"><strong>AFR-MIND</strong>, a neural network written from scratch and trained on my CV · <strong>Caudal</strong>, a Windows app that splits Claude, Codex and Antigravity tokens by project · <strong>AFR · Claude Skills</strong>, my catalogue of skills for Claude Code.</div>
     </div>
   </div>
 </section>

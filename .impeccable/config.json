@@ -209,6 +209,12 @@
         ],
         "createdAt": "2026-12-25T10:17:16.314Z",
         "reason": "Claude: falso positivo, medido en la web a 1440 y 390: el texto va a 1,60 y las preguntas a 1,45; sólo los titulares grandes van a 1,03"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-28T19:25:05.720Z",
+        "reason": "DESIGN.md: el sistema tipográfico del portfolio es Georgia + Arial"
       }
     ]
   }
