@@ -23,3 +23,6 @@ proyecto/pera-erp/media/raw/
 .claude/settings.local.json
 .claude/skills/impeccable/
 .tmp-*/
+
+# Tipografía comercial de los CV: se copia a mano (ver cv/README.md) y no se publica
+cv/cv-assets/ScalaSans-*
