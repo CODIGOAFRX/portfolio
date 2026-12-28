@@ -1,5 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@leads/styles/index.css';
+import '@leads/styles/transiciones.css';
+import { despedir, mirar } from '@leads/lib/transiciones.js';
 import './demo.css';
 import App from '@leads/App.jsx';
 import { authApi } from '@leads/api/endpoints.js';
@@ -65,3 +67,8 @@ try {
   decir('La demo no ha podido arrancar en este navegador.');
   $('.telon-nota').textContent = 'Prueba con la última versión de Chrome, Edge, Firefox o Safari.';
 }
+
+// Lo mismo que hace main.jsx en la aplicación.
+mirar();
+despedir('.ed-overlay');
+despedir('.ed-toast', '--toast-close');

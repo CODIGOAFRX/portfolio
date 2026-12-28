@@ -119,6 +119,96 @@
         ],
         "createdAt": "2026-12-13T09:10:36.236Z",
         "reason": "Claude: pila monoespaciada del sistema, solo en teclas y codigo real"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "scala sans",
+        "files": [
+          "cv/*.html"
+        ],
+        "createdAt": "2026-12-23T08:37:49.562Z",
+        "reason": "Claude: tipografía propia de los CV imprimibles, documentada en cv/README.md; DESIGN.md describe la web y cv/ no se publica"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "asap",
+        "files": [
+          "cv/*.html"
+        ],
+        "createdAt": "2026-12-23T08:37:49.710Z",
+        "reason": "Claude: tipografía propia de los CV imprimibles, documentada en cv/README.md; DESIGN.md describe la web y cv/ no se publica"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "calibri",
+        "files": [
+          "cv/*.html"
+        ],
+        "createdAt": "2026-12-23T08:37:49.873Z",
+        "reason": "Claude: tipografía propia de los CV imprimibles, documentada en cv/README.md; DESIGN.md describe la web y cv/ no se publica"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk variable",
+        "files": [
+          "proyecto/caseflow/**"
+        ],
+        "createdAt": "2026-12-25T01:20:42.530Z",
+        "reason": "Claude: tipografía declarada en el DESIGN.md propio de CaseFlow; esta carpeta es su web compilada"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia mono",
+        "files": [
+          "proyecto/caseflow/**"
+        ],
+        "createdAt": "2026-12-25T01:20:42.807Z",
+        "reason": "Claude: tipografía declarada en el DESIGN.md propio de CaseFlow; esta carpeta es su web compilada"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "proyecto/caseflow/index.html"
+        ],
+        "createdAt": "2026-12-25T01:20:43.150Z",
+        "reason": "Claude: falso positivo; las sombras son neutras, desplazadas hacia abajo y sobre fondo claro (base.css, --sombra)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "files": [
+          "proyecto/caudal/demo/**"
+        ],
+        "createdAt": "2026-12-25T10:17:15.843Z",
+        "reason": "Claude: es la letra declarada en el DESIGN.md propio de Caudal; esta carpeta es la copia de su interfaz"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "code\",\"cascadia mono\",consolas,monospace",
+        "files": [
+          "proyecto/caudal/demo/**"
+        ],
+        "createdAt": "2026-12-25T10:17:15.996Z",
+        "reason": "Claude: es la letra declarada en el DESIGN.md propio de Caudal; esta carpeta es la copia de su interfaz (pila leída a medias por el detector)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "proyecto/caseflow/como-funciona/index.html"
+        ],
+        "createdAt": "2026-12-25T10:17:16.149Z",
+        "reason": "Claude: falso positivo, medido en la web a 1440 y 390: lista de preguntas con sólo una línea fina arriba y filas de 68 px con la letra de 19 px centrada"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "proyecto/caseflow/como-funciona/index.html"
+        ],
+        "createdAt": "2026-12-25T10:17:16.314Z",
+        "reason": "Claude: falso positivo, medido en la web a 1440 y 390: el texto va a 1,60 y las preguntas a 1,45; sólo los titulares grandes van a 1,03"
       }
     ]
   }
