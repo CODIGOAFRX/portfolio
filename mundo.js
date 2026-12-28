@@ -54,8 +54,8 @@
         },
         // Dibuja el globo con el origen del lienzo en su centro. Cada punto es del gris que le toca: se agrupan
         // en unos pocos trazos, de más oscuro a más claro, para que donde se pisan mande el más claro
-        dibujar(ctx, { r, paso, giro, nivel = -1000, tiempo = 0, halo = 0.55 }) {
-            const n = Math.ceil(r * 1.9 / paso), TONOS = 14, trazos = Array.from({ length: TONOS + 1 }, () => new Path2D());
+        dibujar(ctx, { r, paso, giro, nivel = -1000, tiempo = 0, halo = 0.55, tonos: TONOS = 14 }) {
+            const n = Math.ceil(r * 1.9 / paso), trazos = Array.from({ length: TONOS + 1 }, () => new Path2D());
             for (let j = -n; j < n; j++) for (let i = -n; i < n; i++) {
                 const gx = (i + 0.5) * paso, gy = (j + 0.5) * paso, x = gx * COS - gy * SEN, y = gx * SEN + gy * COS;
                 const qx = x / r, qy = y / r, d = Math.hypot(qx, qy);

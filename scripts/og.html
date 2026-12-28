@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- La imagen que sale al compartir pedrogomez.dev (og.png, 1200 × 630), con el globo de la portada (mundo.js).
+     Para rehacerla, desde la raíz del repositorio:
+     "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot="%CD%\og.png" "file:///%CD:\=/%/scripts/og.html"
+     Al cambiarla, sube el ?v= de og:image y twitter:image en index.html: las redes guardan la anterior. -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Imagen para compartir</title>
+<style>
+    html, body { margin: 0; background: #000; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #fff; }
+    canvas { position: absolute; inset: 0; }
+    .texto { position: absolute; left: 68px; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    h1 { margin: 0 0 0 -7px; font: 400 178px/0.86 Georgia, 'Times New Roman', serif; letter-spacing: -0.055em; }
+    .titulo { margin: 46px 0 0; font: 400 45px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -0.02em; }
+    .web { margin: 22px 0 0; font: 400 27px/1.2 Arial, Helvetica, sans-serif; color: #b9b9b6; }
+</style>
+</head>
+<body>
+<canvas width="1200" height="630"></canvas>
+<div class="texto">
+    <h1>Pedro<br>Gómez</h1>
+    <p class="titulo">Agentic Software Developer</p>
+    <p class="web">pedrogomez.dev</p>
+</div>
+<script src="../costas.js"></script>
+<script src="../mundo.js"></script>
+<script>
+    const ctx = document.querySelector('canvas').getContext('2d'), r = 330, giro = -0.42, x = 965, y = 335;
+    ctx.translate(x, y);
+    Mundo.dibujar(ctx, { r, paso: 10, giro, tonos: 90 });
+    const g = Mundo.granada(giro);
+    for (const [R, color] of [[15, '#000'], [9.5, '#e5322d']]) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(g.x * r, g.y * r, R, 0, Math.PI * 2); ctx.fill(); }
+    // El halo se apaga detrás del texto, para que las letras queden limpias
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const sombra = ctx.createLinearGradient(560, 0, 700, 0);
+    sombra.addColorStop(0, '#000'); sombra.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = sombra; ctx.fillRect(0, 0, 700, 630);
+</script>
+</body>
+</html>
