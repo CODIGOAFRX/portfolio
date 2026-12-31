@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trasvase · Pasa carpetas a otro disco sin perder nada</title>
-  <meta name="description" content="Aplicación de Windows para ver qué llena cada disco, saber qué archivos faltan entre dos carpetas y mudar carpetas a otro disco sin romper sus rutas. Pruébala en el navegador.">
+  <meta name="description" content="Aplicación de Windows para ver qué llena cada disco, saber qué archivos faltan entre dos carpetas y mudar carpetas o clonar un disco entero sin salir de Windows. Pruébala en el navegador.">
   <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/trasvase/">
   <link rel="icon" type="image/svg+xml" href="/proyecto/trasvase/icono.svg">
   <meta name="theme-color" content="#0c0c0c">
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/trasvase/media/og.jpg">
   <meta property="og:image:alt" content="Trasvase comparando dos carpetas: un mapa de cuadros azules con tres rojos, que son los archivos que faltan">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/proyecto/trasvase/trasvase.css?v=20261231b">
+  <link rel="stylesheet" href="/proyecto/trasvase/trasvase.css?v=20261231c">
   <link rel="stylesheet" href="/proyecto/trasvase/transiciones.css?v=20261231">
   <script src="/proyecto/trasvase/trasvase.js?v=20261231" type="module"></script>
 </head>
@@ -28,6 +28,7 @@
   <nav aria-label="Secciones">
     <a href="#demo">Demo</a>
     <a href="#mudanza">Mudanzas</a>
+    <a href="#clonar">Clonar</a>
     <a href="#pruebas">Pruebas</a>
     <a href="https://github.com/CODIGOAFRX/trasvase">Código</a>
     <a href="/#trasvase">Pedro Gómez</a>
@@ -40,7 +41,7 @@
     <div class="dicho">
       <h1 id="titulo">Pasa carpetas a otro disco sin perder un archivo.</h1>
       <div class="lado">
-        <p>Trasvase es una aplicación de Windows que copia, relee cada archivo en los dos discos y te dice cuál falta. El instalador ocupa 3,2 MB.</p>
+        <p>Trasvase es una aplicación de Windows que copia, relee cada archivo en los dos discos y te dice cuál falta. El instalador ocupa 3,3 MB.</p>
         <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/trasvase/releases/latest/download/Instalar-Trasvase.exe">Descargar para Windows</a> <a class="boton boton--linea" href="#demo">Probar la demo</a></p>
       </div>
     </div>
@@ -56,7 +57,7 @@
   <section id="demo" class="demo" aria-labelledby="demo-titulo">
     <div class="cabeza">
       <h2 id="demo-titulo">La aplicación entera, aquí mismo. <span>Con discos y archivos inventados.</span></h2>
-      <p>Es la misma ventana del programa, compilada a WebAssembly. Entra en «Comparar» y pulsa el botón blanco, o muda los vídeos de Lucía a otro disco.</p>
+      <p>Es la misma ventana del programa, compilada a WebAssembly. Entra en «Comparar» y pulsa el botón blanco, muda los vídeos de Lucía o clona un disco entero.</p>
     </div>
     <iframe class="ventana" data-src="/proyecto/trasvase/demo/" title="Demo de Trasvase con discos inventados"></iframe>
     <p class="pantalla-entera"><a href="/proyecto/trasvase/demo/">Abrir la demo a pantalla completa</a></p>
@@ -88,6 +89,14 @@
     </div>
   </section>
 
+  <section id="clonar" class="espacio clonar" aria-labelledby="clonar-titulo">
+    <div class="cabeza">
+      <h2 id="clonar-titulo">Clona un disco entero. <span>Sin salir de Windows.</span></h2>
+      <p>Enchufas el disco nuevo, lo eliges y sigues trabajando. Trasvase congela el viejo un momento, lo copia, relee los dos y corrige el arranque del nuevo. También lo guarda en un archivo.</p>
+    </div>
+    <picture><source media="(max-width: 700px)" srcset="/proyecto/trasvase/media/clonar-movil.webp" width="1200" height="382"><img src="/proyecto/trasvase/media/clonar.webp" width="2160" height="1350" loading="lazy" alt="Pantalla Clonar: el disco de Windows elegido a la izquierda, un NVMe por USB a la derecha y, debajo, el aviso de lo que se perderá al borrarlo"></picture>
+  </section>
+
   <section class="espacio" aria-labelledby="espacio-titulo">
     <div class="cabeza">
       <h2 id="espacio-titulo">Qué llena cada disco. <span>De mayor a menor, mientras cuenta.</span></h2>
@@ -98,8 +107,8 @@
 
   <section id="pruebas" class="pruebas" aria-labelledby="pruebas-titulo">
     <div class="cabeza">
-      <h2 id="pruebas-titulo">32 pruebas con archivos de verdad. <span>Éstas son las que más importan.</span></h2>
-      <p>Un programa aparte rompe cosas a propósito y comprueba por su cuenta cómo ha quedado cada disco.</p>
+      <h2 id="pruebas-titulo">71 pruebas con archivos y discos. <span>Éstas son las que más importan.</span></h2>
+      <p>Un programa aparte rompe cosas a propósito y comprueba por su cuenta cómo ha quedado todo. Los clonados se prueban entre discos virtuales.</p>
     </div>
     <table>
       <thead><tr><th scope="col">Qué pasa</th><th scope="col">Qué hace Trasvase</th></tr></thead>
@@ -110,6 +119,8 @@
         <tr data-e="distinto"><th scope="row">En el destino ya había cosas tuyas</th><td>No empieza la mudanza</td></tr>
         <tr data-e="falta"><th scope="row">Falta un archivo en el disco nuevo</th><td>No borra el original</td></tr>
         <tr data-e="distinto"><th scope="row">No cabe</th><td>Lo dice antes de copiar nada</td></tr>
+        <tr data-e="falta"><th scope="row">Un clonado se corta a la mitad</th><td>El disco nuevo queda vacío, no con pinta de entero</td></tr>
+        <tr data-e="distinto"><th scope="row">El disco que eliges borrar es una pieza de otra unidad</th><td>No te deja</td></tr>
       </tbody>
     </table>
   </section>
@@ -120,8 +131,9 @@
       <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/trasvase/releases/latest/download/Instalar-Trasvase.exe">Descargar para Windows</a> <a class="boton boton--linea" href="https://github.com/CODIGOAFRX/trasvase">Ver el código</a></p>
     </div>
     <ul>
-      <li>No pide permisos de administrador. Como no está firmado, Windows avisará de que el editor es desconocido.</li>
-      <li>No formatea discos ni clona Windows. Ayuda a vaciar un disco, no a sustituirlo.</li>
+      <li>Sólo pide permiso de administrador para clonar. Como no está firmado, Windows avisará de que el editor es desconocido.</li>
+      <li>Clonar es lo más nuevo: falta probarlo arrancando desde un disco real. Comprueba que el nuevo arranca antes de borrar el viejo. Tiene que ser igual de grande o mayor.</li>
+      <li>Mira si hay versión nueva al abrirse y la instala cuando se lo pides. No envía ningún dato tuyo.</li>
       <li>La temperatura y el desgaste sólo salen en discos NVMe.</li>
       <li>El motor y la ventana están escritos en Blood, un lenguaje publicado en diciembre de 2026 y todavía experimental. Empieza por una carpeta que no te importe.</li>
     </ul>
