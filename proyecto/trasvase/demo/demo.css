@@ -1,6 +1,6 @@
 /* La demo ocupa el marco entero: el programa ya trae su propio diseño. */
 @font-face { font-family: "Mono de Trasvase"; font-weight: 200 700; font-display: swap; size-adjust: 94%; src: url(../fuentes/cascadia-code-latin-wght-normal.woff2) format("woff2"); }
-:root { color-scheme: dark; background: #0c0c0c; }
+:root { color-scheme: dark; background: #0c0c0c; color: #fafafa; }
 * { box-sizing: border-box; }
 html, body, main { height: 100%; margin: 0; overflow: hidden; }
 #surface { position: relative; width: 100%; height: 100%; background: #0c0c0c; user-select: none; touch-action: none; }

@@ -215,6 +215,24 @@
         "value": "arial",
         "createdAt": "2026-12-28T19:25:05.720Z",
         "reason": "DESIGN.md: el sistema tipográfico del portfolio es Georgia + Arial"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mono de trasvase",
+        "files": [
+          "proyecto/trasvase/trasvase.css"
+        ],
+        "createdAt": "2026-12-31T10:51:07.064Z",
+        "reason": "Claude: Pedro pidió que la landing siga la estética de la aplicación, cuya letra es Consolas; ésta es su sustituta donde no está instalada"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mono de trasvase",
+        "files": [
+          "proyecto/trasvase/demo/demo.css"
+        ],
+        "createdAt": "2026-12-31T10:51:07.227Z",
+        "reason": "Claude: Pedro pidió que la landing siga la estética de la aplicación, cuya letra es Consolas; ésta es su sustituta donde no está instalada"
       }
     ]
   }
