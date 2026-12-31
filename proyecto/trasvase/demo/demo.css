@@ -1,0 +1,13 @@
+/* La demo ocupa el marco entero: el programa ya trae su propio diseño. */
+@font-face { font-family: "Mono de Trasvase"; font-weight: 200 700; font-display: swap; size-adjust: 94%; src: url(../fuentes/cascadia-code-latin-wght-normal.woff2) format("woff2"); }
+:root { color-scheme: dark; background: #0c0c0c; }
+* { box-sizing: border-box; }
+html, body, main { height: 100%; margin: 0; overflow: hidden; }
+#surface { position: relative; width: 100%; height: 100%; background: #0c0c0c; user-select: none; touch-action: none; }
+#surface canvas, #access, #access-overlay, :is(#access, #access-overlay) button { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:is(#access, #access-overlay) button { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: transparent; }
+:is(#access, #access-overlay) button:focus-visible { outline: 2px solid #7c9cff; outline-offset: -2px; }
+:is(#access, #access-overlay) input { position: absolute; top: 0; left: 0; margin: 0; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: #fafafa; caret-color: #fafafa; font: 13px Consolas, "Mono de Trasvase", monospace; pointer-events: auto; user-select: text; outline: none; }
+:is(#access, #access-overlay).pointer-focus :is(input, button):focus { outline: none; }
+#error { position: absolute; inset: auto 24px 24px; margin: 0; color: #f0584c; font: 14px/1.5 Consolas, monospace; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

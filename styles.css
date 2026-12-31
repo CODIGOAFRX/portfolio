@@ -3883,6 +3883,15 @@ html.has-intro .hero.cue-hidden .scroll-cue {
     --pc-letra: 'Cascadia Code', Consolas, monospace;
 }
 
+.trv {
+    --pc-fondo: #0c0c0c;
+    --pc-tinta: #fafafa;
+    --pc-suave: #aeaeae;
+    --pc-linea: #2b2b2b;
+    --pc-acento: #7c9cff;
+    --pc-letra: Consolas, 'Cascadia Code', monospace;
+}
+
 .pc-cabeza {
     display: flex;
     flex-direction: column;
@@ -9616,6 +9625,7 @@ html:has(#gambit-cine[open]) { overflow: hidden; }
 
 /* Publicador: tarjetas generadas por el panel. Las de Productos comparten la construcción de Cuadro y Caudal;
    las de Juegos, la de las fichas de su sección. Los colores vienen en el atributo style. */
+.trv .pc-titulo { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; letter-spacing: -.03em; }
 .gen { --pc-letra: Georgia, 'Times New Roman', serif; }
 .gen .pc-titulo { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; overflow-wrap: anywhere; }
 .gen-juego { background: var(--pc-fondo); }

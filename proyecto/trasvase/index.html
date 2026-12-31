@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trasvase · Pasa carpetas a otro disco sin perder nada</title>
+  <meta name="description" content="Aplicación de Windows para ver qué llena cada disco, saber qué archivos faltan entre dos carpetas y mudar carpetas a otro disco sin romper sus rutas. Pruébala en el navegador.">
+  <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/trasvase/">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/trasvase/icono.svg">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Pedro Gómez">
+  <meta property="og:title" content="Trasvase · Pasa carpetas a otro disco sin perder nada">
+  <meta property="og:description" content="Aplicación de Windows que copia, relee cada archivo y te dice cuál falta. Pruébala en el navegador.">
+  <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/trasvase/">
+  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/trasvase/media/og.jpg">
+  <meta property="og:image:alt" content="Trasvase comparando dos carpetas: un mapa de cuadros azules con tres rojos, que son los archivos que faltan">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/proyecto/trasvase/trasvase.css?v=20261231">
+  <link rel="stylesheet" href="/proyecto/trasvase/transiciones.css?v=20261231">
+  <script src="/proyecto/trasvase/trasvase.js?v=20261231" type="module"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/proyecto/trasvase/icono.svg" alt="" width="28" height="28">Trasvase</a>
+  <nav aria-label="Secciones">
+    <a href="#demo">Demo</a>
+    <a href="#mudanza">Mudanzas</a>
+    <a href="#pruebas">Pruebas</a>
+    <a href="https://github.com/CODIGOAFRX/trasvase">Código</a>
+    <a href="/#trasvase">Pedro Gómez</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <!-- El mapa de la aplicación, a tamaño de portada: se puede romper y él lo encuentra. -->
+  <section class="portada" aria-labelledby="titulo">
+    <div class="dicho">
+      <h1 id="titulo">Pasa carpetas a otro disco sin perder un archivo.</h1>
+      <div class="lado">
+        <p>Trasvase es una aplicación de Windows que copia, relee cada archivo en los dos discos y te dice cuál falta. El instalador ocupa 3,2 MB.</p>
+        <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/trasvase/releases/latest/download/Instalar-Trasvase.exe">Descargar para Windows</a> <a class="boton boton--linea" href="#demo">Probar la demo</a></p>
+      </div>
+    </div>
+    <div class="mapa">
+      <div class="mapa-pie">
+        <p id="mapa-dice" aria-live="polite"><strong>Cada cuadro es un archivo.</strong> Quita uno y lo encuentra.</p>
+        <button id="quitar" class="boton boton--linea" type="button">Quitar tres al azar</button>
+      </div>
+      <canvas id="mapa" role="img" aria-label="Mapa de archivos copiados. Los azules son idénticos en los dos discos y los rojos son los que faltan"></canvas>
+    </div>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="demo-titulo">
+    <div class="cabeza">
+      <h2 id="demo-titulo">La aplicación entera, aquí mismo. <span>Con discos y archivos inventados.</span></h2>
+      <p>Es la misma ventana del programa, compilada a WebAssembly. Entra en «Comparar» y pulsa el botón blanco, o muda los vídeos de Lucía a otro disco.</p>
+    </div>
+    <iframe class="ventana" data-src="/proyecto/trasvase/demo/" title="Demo de Trasvase con discos inventados"></iframe>
+    <p class="pantalla-entera"><a href="/proyecto/trasvase/demo/">Abrir la demo a pantalla completa</a></p>
+    <picture class="ventana-movil"><source media="(max-width: 700px)" srcset="/proyecto/trasvase/media/comparar-movil.webp" width="1200" height="472"><img src="/proyecto/trasvase/media/comparar.webp" width="2160" height="1350" loading="lazy" alt="Trasvase tras comparar dos carpetas: 12.394 archivos idénticos, cuatro que faltan y dos distintos"></picture>
+    <p class="nota-movil">La ventana está pensada para un ordenador. Desde ahí podrás usar la demo completa.</p>
+  </section>
+
+  <!-- Una mudanza de principio a fin. El scroll mueve la carpeta de un disco al otro. -->
+  <section id="mudanza" class="mudanza" aria-labelledby="mudanza-titulo">
+    <div class="escena">
+      <h2 id="mudanza-titulo">Una carpeta cambia de disco. <span>Su ruta, no.</span></h2>
+      <div class="discos" aria-hidden="true">
+        <div class="disco">
+          <p><b>Windows (C:)</b><span><i id="libre-c">57,4</i> GB libres</span></p>
+          <div class="tira"><i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="t carpeta" id="en-c"></i><i class="libre"></i></div>
+        </div>
+        <p class="ruta"><span>C:\Usuarios\Lucía\Vídeos</span><i class="flecha"></i><span class="destino">X:\Trasvase\Vídeos</span></p>
+        <div class="disco">
+          <p><b>Disco duro (X:)</b><span><i id="libre-x">584</i> GB libres</span></p>
+          <div class="tira"><i class="t t4"></i><i class="t t5"></i><i class="hueco"><i class="carpeta" id="en-x"></i><i class="lector"></i></i><i class="libre"></i></div>
+        </div>
+      </div>
+      <ol class="pasos">
+        <li><h3>Copia</h3><p>Pasa la carpeta al otro disco. Se puede pausar y seguir otro día.</p></li>
+        <li><h3>Relee</h3><p>Abre los dos lados y los compara byte a byte, leyendo del disco y no de la memoria.</p></li>
+        <li><h3>Enlaza</h3><p>Aparta el original y deja un enlace en su ruta. Los programas la abren donde siempre.</p></li>
+        <li><h3>Libera</h3><p>Borra el original sólo cuando tú lo pides, y antes vuelve a mirar que no falte nada.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="espacio" aria-labelledby="espacio-titulo">
+    <div class="cabeza">
+      <h2 id="espacio-titulo">Qué llena cada disco. <span>De mayor a menor, mientras cuenta.</span></h2>
+      <p>Las carpetas salen al momento y van creciendo. En mi portátil, los 58 GB de AppData tardan diez segundos la primera vez. Desde cada fila copias o mudas la carpeta.</p>
+    </div>
+    <picture><source media="(max-width: 700px)" srcset="/proyecto/trasvase/media/espacio-movil.webp" width="1200" height="590"><img src="/proyecto/trasvase/media/espacio.webp" width="2160" height="1350" loading="lazy" alt="Pantalla Espacio: siete elementos de C: ordenados por tamaño, cada uno con su barra de color"></picture>
+  </section>
+
+  <section id="pruebas" class="pruebas" aria-labelledby="pruebas-titulo">
+    <div class="cabeza">
+      <h2 id="pruebas-titulo">32 pruebas con archivos de verdad. <span>Éstas son las que más importan.</span></h2>
+      <p>Un programa aparte rompe cosas a propósito y comprueba por su cuenta cómo ha quedado cada disco.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Qué pasa</th><th scope="col">Qué hace Trasvase</th></tr></thead>
+      <tbody>
+        <tr data-e="distinto"><th scope="row">Cambia un solo bit, con la misma fecha y el mismo tamaño</th><td>Lo encuentra</td></tr>
+        <tr data-e="falta"><th scope="row">El programa se cierra a la fuerza a media copia</th><td>Al repetir, termina lo que faltaba</td></tr>
+        <tr data-e="falta"><th scope="row">Otro programa tiene abierto un archivo</th><td>Dice cuál y copia los demás</td></tr>
+        <tr data-e="distinto"><th scope="row">En el destino ya había cosas tuyas</th><td>No empieza la mudanza</td></tr>
+        <tr data-e="falta"><th scope="row">Falta un archivo en el disco nuevo</th><td>No borra el original</td></tr>
+        <tr data-e="distinto"><th scope="row">No cabe</th><td>Lo dice antes de copiar nada</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="descarga" aria-labelledby="descarga-titulo">
+    <div>
+      <h2 id="descarga-titulo">Trasvase para Windows 10 y 11. <span>Gratis y con el código abierto.</span></h2>
+      <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/trasvase/releases/latest/download/Instalar-Trasvase.exe">Descargar para Windows</a> <a class="boton boton--linea" href="https://github.com/CODIGOAFRX/trasvase">Ver el código</a></p>
+    </div>
+    <ul>
+      <li>No pide permisos de administrador. Como no está firmado, Windows avisará de que el editor es desconocido.</li>
+      <li>No formatea discos ni clona Windows. Ayuda a vaciar un disco, no a sustituirlo.</li>
+      <li>La temperatura y el desgaste sólo salen en discos NVMe.</li>
+      <li>El motor y la ventana están escritos en Blood, un lenguaje publicado en diciembre de 2026 y todavía experimental. Empieza por una carpeta que no te importe.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Diseñado y desarrollado por <a href="/">Pedro Gómez</a>.</p>
+</footer>
+</body>
+</html>

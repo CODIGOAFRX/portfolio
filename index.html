@@ -29,7 +29,7 @@
     <meta name="twitter:description"
         content="Productos completos con agentes de IA, de la idea al despliegue: sistemas multiagente, automatización y aplicaciones en producción.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png?v=20261228-agentic">
-    <link rel="stylesheet" href="styles.css?v=20261228-agentic">
+    <link rel="stylesheet" href="styles.css?v=20261231-trasvase">
     <script src="intro-boot.js?v=20261227-carga"></script>
 </head>
 
@@ -123,7 +123,7 @@
                     <!-- En el móvil, el sitio del globo de puntos (globo.js); en escritorio va a la derecha del texto -->
                     <div class="globo-hueco" aria-hidden="true"></div>
                     <div class="proof-strip hidden-element" aria-label="Resumen profesional">
-                        <div class="proof-products"><strong>23</strong><span>productos públicos en producción</span></div>
+                        <div class="proof-products"><strong>24</strong><span>productos públicos en producción</span></div>
                         <div class="proof-skills"><strong>IA · Java · Python</strong><span>Sistemas multiagente, automatización y desarrollo de software.</span></div>
                     </div>
                 </div>
@@ -197,6 +197,7 @@
                         <li>PHP</li>
                         <li>Python</li>
                         <li>Rust</li>
+                        <li>Blood</li>
                         <li>C#</li>
                         <li>Node.js</li>
                         <li>PostgreSQL</li>
@@ -545,6 +546,36 @@
                                     <a href="/proyecto/caudal/">Probarlo en el navegador</a>
                                     <a href="https://github.com/CODIGOAFRX/caudal/releases/latest/download/Instalar-Caudal.exe">Descargar para Windows</a>
                                     <a href="https://github.com/CODIGOAFRX/caudal" target="_blank" rel="noopener noreferrer">Ver código</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Trasvase: aplicación de escritorio en Blood. Conserva la letra y los colores de su página, en /proyecto/trasvase. -->
+                        <div class="pareja-pc pareja-pc--sola">
+                            <article id="trasvase" class="trv hidden-element" aria-labelledby="trasvase-title">
+                                <div class="pc-cabeza">
+                                    <p class="case-index">Aplicación para Windows</p>
+                                    <h3 id="trasvase-title" class="pc-titulo">Trasvase</h3>
+                                </div>
+                                <div class="pc-texto">
+                                    <p class="pc-sub">Pasa carpetas a otro disco sin perder un archivo.</p>
+                                    <p>Enseña qué llena cada disco, copia, relee los dos lados y dice <strong>qué archivo falta</strong>. Al mudar una
+                                        carpeta deja un enlace en su sitio, y <strong>los programas la siguen encontrando</strong>.</p>
+                                </div>
+                                <a class="pc-ventana" href="/proyecto/trasvase/" aria-label="Probar Trasvase en el navegador">
+                                    <img src="/proyecto/trasvase/media/comparar.webp" width="2160" height="1350" loading="lazy" alt="Mapa de 12.400 archivos comparados entre dos discos: casi todos en azul, cuatro que faltan en rojo y dos distintos en naranja">
+                                    <img src="/proyecto/trasvase/media/discos.webp" width="2160" height="1350" loading="lazy" alt="Tres discos con lo que ocupa cada carpeta en un color, su espacio libre, temperatura y vida útil">
+                                    <img src="/proyecto/trasvase/media/mudar.webp" width="2160" height="1350" loading="lazy" alt="Una mudanza preparada: cuánto quedará libre en cada disco antes de mover la carpeta">
+                                </a>
+                                <dl class="case-facts">
+                                    <div><dt>Probado con</dt><dd>32 pruebas con archivos reales: un bit cambiado, un cierre a media copia, archivos abiertos y falta de sitio.</dd></div>
+                                    <div><dt>Sistema</dt><dd>Compara byte a byte leyendo del disco, no de la memoria. No borra el original hasta que se lo pides.</dd></div>
+                                    <div><dt>Stack</dt><dd>Blood · API de Windows · Direct3D 12 · WebAssembly</dd></div>
+                                </dl>
+                                <div class="case-links">
+                                    <a href="/proyecto/trasvase/">Probarlo en el navegador</a>
+                                    <a href="https://github.com/CODIGOAFRX/trasvase/releases/latest/download/Instalar-Trasvase.exe">Descargar para Windows</a>
+                                    <a href="https://github.com/CODIGOAFRX/trasvase" target="_blank" rel="noopener noreferrer">Ver código</a>
                                 </div>
                             </article>
                         </div>
@@ -2116,7 +2147,7 @@ codigos_misiles.enc
     <script src="/media/neon-gambit/trailer.js?v=20261213-rafaga3d" defer></script>
     <script src="/media/cobraf/tarjeta.js?v=20261222" type="module"></script>
     <script src="/media/caseflow/tarjeta.js?v=20261225d" type="module"></script>
-    <script src="hilo.js?v=20261227-escuela" defer></script>
+    <script src="hilo.js?v=20261231-trasvase" defer></script>
     <script src="scenes.js?v=20261228-trayecto" defer></script>
     <script src="horizonte.js?v=20261228-trayecto" defer></script>
     <script src="trayecto.js?v=20261228-trayecto" defer></script>
