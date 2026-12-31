@@ -54,7 +54,7 @@ p { text-wrap: pretty; }
 .cabeza p { color: var(--gris); max-width: 54ch; }
 .demo, .espacio, .pruebas, .descarga { padding: clamp(88px, 15vh, 168px) var(--margen) 0; }
 
-.ventana { display: block; width: 100%; height: min(880px, calc(100svh - 96px)); min-height: 640px; border: 1px solid var(--filete); background: var(--fondo); }
+.ventana { display: block; width: 100%; width: round(down, 100%, 1px); height: min(880px, calc(100svh - 96px)); min-height: 640px; border: 1px solid var(--filete); background: var(--fondo); }
 .ventana-movil, .nota-movil { display: none; }
 .pantalla-entera { margin-top: 16px; color: var(--gris); }
 .pantalla-entera a { display: inline-flex; align-items: center; min-height: 44px; }
