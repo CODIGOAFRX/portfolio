@@ -1,6 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/proyecto/:web(FinanX|afr-mind|alhambra|boveda|catabasis|comedia|diseccion|herbario|horizonte|lodo|neon-gambit|ornamentos|palimpsesto|poda|protocolo-polo-norte|ripcloud|skills|sphaera|trazado)",
+      "destination": "/proyecto/:web/",
+      "permanent": false
+    },
+    {
+      "source": "/:carpeta(proyecto|proyectos)/:web(EscapAF|escapaf)",
+      "destination": "/proyectos/EscapAF/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/proyecto/aforo",
