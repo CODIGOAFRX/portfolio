@@ -589,7 +589,7 @@ export function semantics(
   }
   // Córtex: la hoja de varias líneas no es un campo del navegador. Las letras y los atajos van directos a Blood.
   const TECLAS = { Enter: 13, Escape: 27, Backspace: 127, ' ': 32, ArrowUp: 63232, ArrowDown: 63233, ArrowLeft: 63234, ArrowRight: 63235, Delete: 63272, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277 }
-  const HOJA = /^(Instrucciones|Situación|Texto)/
+  const HOJA = /^(Instrucciones|Situación|Texto|Tu pregunta)/
   const enHoja = e => HOJA.test(e.target?.getAttribute?.('aria-label') ?? '')
   const onKeyDown = e => {
     if (enHoja(e) && !e.defaultPrevented && !e.altKey && !e.isComposing && e.key !== 'Tab') {
