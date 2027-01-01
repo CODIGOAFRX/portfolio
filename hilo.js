@@ -55,6 +55,7 @@
         ['Caudal', '/proyecto/caudal/', ['Node.js', 'Electron', 'JavaScript', 'SQLite', 'Claude Code', 'Codex']],
         ['Cuadro', '/proyecto/cuadro/', ['Rust', 'API de Windows', 'JavaScript', 'Docker']],
         ['Trasvase', '/proyecto/trasvase/', ['Blood', 'API de Windows', 'WebAssembly']],
+        ['Córtex', '/proyecto/cortex/', ['Blood', 'API de Windows', 'WebAssembly', 'WebGL', 'IA agéntica', 'MCP', 'Claude Code', 'Codex']],
         ['CaseFlow', '/proyecto/caseflow/', ['Rust', 'SQLite', 'Three.js', 'IA agéntica', 'MCP', 'Claude Code', 'Codex', 'Subagentes']],
     ];
     const INICIAL = 'Java';   // la que aparece elegida cuando el muro se puede usar

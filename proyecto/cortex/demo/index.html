@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo de Córtex</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/proyecto/cortex/icono.svg">
+<link rel="stylesheet" href="/proyecto/cortex/demo/demo.css">
+<script type="module" src="/proyecto/cortex/demo/host.js"></script>
+</head>
+<body>
+<main>
+  <h1 class="oculto">Demo de Córtex con respuestas grabadas</h1>
+  <div id="surface" data-height="auto" role="group" aria-label="Ventana de Córtex">
+    <canvas id="back" aria-hidden="true"></canvas>
+    <canvas id="labels" aria-hidden="true"></canvas>
+    <div id="access"></div>
+  </div>
+  <section id="movil">
+    <h2>Esta ventana es para un ordenador</h2>
+    <p>Córtex es un programa de Windows y aquí no cabe. Ábrela en una pantalla más ancha para usar la demo.</p>
+    <img src="/proyecto/cortex/media/prueba.webp" width="2160" height="1350" alt="Una prueba de Córtex: ChatGPT acierta y el equipo falla en el caso de la recogida a domicilio">
+    <p><a href="/proyecto/cortex/">Volver a la página de Córtex</a></p>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <p id="status" class="oculto"></p>
+</main>
+</body>
+</html>

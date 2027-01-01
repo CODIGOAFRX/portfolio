@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" data-modo="rojo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Córtex · Prueba agentes de IA con tus propios documentos</title>
+  <meta name="description" content="Aplicación de Windows que pone a ChatGPT, Claude y Gemini ante los mismos casos y documentos, comprueba cada cita y te dice en qué situaciones fallan. Pruébala en el navegador.">
+  <link rel="canonical" href="https://www.pedrogomez.dev/proyecto/cortex/">
+  <link rel="icon" type="image/svg+xml" href="/proyecto/cortex/icono.svg">
+  <meta name="theme-color" content="#f03a2f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Pedro Gómez">
+  <meta property="og:title" content="Córtex · Prueba agentes de IA con tus propios documentos">
+  <meta property="og:description" content="Los mismos casos y documentos para ChatGPT, Claude y Gemini. El programa comprueba cada cita y te dice cuándo fallan.">
+  <meta property="og:url" content="https://www.pedrogomez.dev/proyecto/cortex/">
+  <meta property="og:image" content="https://www.pedrogomez.dev/proyecto/cortex/media/og.jpg">
+  <meta property="og:image:alt" content="Un cerebro dibujado con puntos negros sobre rojo, junto al título «Prueba a tus agentes de IA antes de fiarte de ellos»">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/proyecto/cortex/modo.js?v=20270104"></script>
+  <link rel="stylesheet" href="/proyecto/cortex/cortex.css?v=20270104">
+  <link rel="stylesheet" href="/proyecto/cortex/transiciones.css?v=20270104">
+  <script src="/proyecto/cortex/cortex.js?v=20270104" type="module"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<canvas id="trama" aria-hidden="true"></canvas>
+<canvas id="carga" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100"></canvas>
+<header class="barra">
+  <a class="marca" href="#contenido"><svg viewBox="0 3.4 64 57.2" aria-hidden="true"><circle cx="40.34" cy="4.98" r="1.55"/><circle cx="43.11" cy="6.37" r="1.55"/><circle cx="45.89" cy="7.75" r="1.23"/><circle cx="51.43" cy="10.52" r="1.55"/><circle cx="54.2" cy="11.91" r="1.55"/><circle cx="36.19" cy="6.37" r="1.55"/><circle cx="38.96" cy="7.75" r="1.55"/><circle cx="41.73" cy="9.14" r="1.55"/><circle cx="44.5" cy="10.52" r="1.52"/><circle cx="50.04" cy="13.3" r="1.55"/><circle cx="52.81" cy="14.68" r="1.55"/><circle cx="55.58" cy="16.07" r="1.55"/><circle cx="58.36" cy="17.45" r="1.55"/><circle cx="29.26" cy="6.37" r="1.55"/><circle cx="34.8" cy="9.14" r="1.55"/><circle cx="37.57" cy="10.52" r="1.55"/><circle cx="40.34" cy="11.91" r="1.55"/><circle cx="43.11" cy="13.3" r="1.55"/><circle cx="45.89" cy="14.68" r="0.51"/><circle cx="51.43" cy="17.45" r="0.71"/><circle cx="54.2" cy="18.84" r="1.55"/><circle cx="56.97" cy="20.22" r="1.55"/><circle cx="59.74" cy="21.61" r="1.55"/><circle cx="25.1" cy="7.75" r="1.55"/><circle cx="27.87" cy="9.14" r="1.55"/><circle cx="36.19" cy="13.3" r="1.55"/><circle cx="38.96" cy="14.68" r="1.55"/><circle cx="41.73" cy="16.07" r="1.55"/><circle cx="44.5" cy="17.45" r="1.55"/><circle cx="47.27" cy="18.84" r="1.34"/><circle cx="52.81" cy="21.61" r="1.55"/><circle cx="55.58" cy="22.99" r="1.55"/><circle cx="58.36" cy="24.38" r="1.55"/><circle cx="61.13" cy="25.77" r="1.55"/><circle cx="18.18" cy="7.75" r="1.55"/><circle cx="20.95" cy="9.14" r="1.55"/><circle cx="23.72" cy="10.52" r="1.55"/><circle cx="26.49" cy="11.91" r="1.55"/><circle cx="29.26" cy="13.3" r="1.55"/><circle cx="32.03" cy="14.68" r="0.83"/><circle cx="37.57" cy="17.45" r="1.55"/><circle cx="40.34" cy="18.84" r="1.55"/><circle cx="43.11" cy="20.22" r="1.55"/><circle cx="45.89" cy="21.61" r="1.47"/><circle cx="51.43" cy="24.38" r="1.55"/><circle cx="54.2" cy="25.77" r="1.55"/><circle cx="56.97" cy="27.15" r="1.55"/><circle cx="59.74" cy="28.54" r="1.55"/><circle cx="62.51" cy="29.92" r="1.49"/><circle cx="16.79" cy="10.52" r="1.55"/><circle cx="19.56" cy="11.91" r="1.55"/><circle cx="22.33" cy="13.3" r="1.41"/><circle cx="25.1" cy="14.68" r="1.53"/><circle cx="27.87" cy="16.07" r="1.55"/><circle cx="30.65" cy="17.45" r="1.55"/><circle cx="36.19" cy="20.22" r="1.55"/><circle cx="38.96" cy="21.61" r="0.87"/><circle cx="44.5" cy="24.38" r="1.55"/><circle cx="47.27" cy="25.77" r="1.55"/><circle cx="50.04" cy="27.15" r="1.55"/><circle cx="52.81" cy="28.54" r="1.55"/><circle cx="55.58" cy="29.92" r="1.55"/><circle cx="58.36" cy="31.31" r="0.5"/><circle cx="12.63" cy="11.91" r="1.55"/><circle cx="15.4" cy="13.3" r="1.55"/><circle cx="18.18" cy="14.68" r="1.55"/><circle cx="23.72" cy="17.45" r="1.28"/><circle cx="26.49" cy="18.84" r="1.55"/><circle cx="29.26" cy="20.22" r="1.55"/><circle cx="34.8" cy="22.99" r="1.41"/><circle cx="40.34" cy="25.77" r="1.55"/><circle cx="43.11" cy="27.15" r="1.55"/><circle cx="45.89" cy="28.54" r="1.55"/><circle cx="48.66" cy="29.92" r="1.55"/><circle cx="51.43" cy="31.31" r="0.97"/><circle cx="56.97" cy="34.08" r="0.6"/><circle cx="11.25" cy="14.68" r="0.51"/><circle cx="22.33" cy="20.22" r="1.55"/><circle cx="25.1" cy="21.61" r="1.55"/><circle cx="27.87" cy="22.99" r="1.55"/><circle cx="30.65" cy="24.38" r="0.91"/><circle cx="36.19" cy="27.15" r="1.26"/><circle cx="38.96" cy="28.54" r="1.55"/><circle cx="41.73" cy="29.92" r="1.55"/><circle cx="44.5" cy="31.31" r="1.52"/><circle cx="52.81" cy="35.46" r="1.52"/><circle cx="55.58" cy="36.85" r="1.55"/><circle cx="58.36" cy="38.23" r="1.55"/><circle cx="7.09" cy="16.07" r="0.51"/><circle cx="12.63" cy="18.84" r="1.55"/><circle cx="15.4" cy="20.22" r="1.52"/><circle cx="18.18" cy="21.61" r="1.48"/><circle cx="20.95" cy="22.99" r="1.55"/><circle cx="23.72" cy="24.38" r="1.55"/><circle cx="26.49" cy="25.77" r="1.55"/><circle cx="32.03" cy="28.54" r="0.69"/><circle cx="34.8" cy="29.92" r="1.55"/><circle cx="37.57" cy="31.31" r="1.55"/><circle cx="40.34" cy="32.69" r="1.55"/><circle cx="45.89" cy="35.46" r="0.98"/><circle cx="48.66" cy="36.85" r="1.55"/><circle cx="51.43" cy="38.23" r="1.55"/><circle cx="54.2" cy="39.62" r="1.55"/><circle cx="56.97" cy="41.01" r="1.55"/><circle cx="59.74" cy="42.39" r="1.55"/><circle cx="8.48" cy="20.22" r="1.55"/><circle cx="11.25" cy="21.61" r="1.55"/><circle cx="14.02" cy="22.99" r="1.55"/><circle cx="16.79" cy="24.38" r="1.55"/><circle cx="19.56" cy="25.77" r="1.55"/><circle cx="22.33" cy="27.15" r="1.55"/><circle cx="27.87" cy="29.92" r="0.5"/><circle cx="30.65" cy="31.31" r="1.55"/><circle cx="33.42" cy="32.69" r="1.55"/><circle cx="36.19" cy="34.08" r="1.55"/><circle cx="41.73" cy="36.85" r="0.8"/><circle cx="44.5" cy="38.23" r="1.55"/><circle cx="47.27" cy="39.62" r="1.55"/><circle cx="50.04" cy="41.01" r="1.55"/><circle cx="52.81" cy="42.39" r="1.55"/><circle cx="55.58" cy="43.78" r="1.55"/><circle cx="58.36" cy="45.16" r="1.55"/><circle cx="4.32" cy="21.61" r="1.55"/><circle cx="7.09" cy="22.99" r="1.55"/><circle cx="9.86" cy="24.38" r="1.55"/><circle cx="12.63" cy="25.77" r="1.55"/><circle cx="15.4" cy="27.15" r="1.55"/><circle cx="18.18" cy="28.54" r="1.55"/><circle cx="26.49" cy="32.69" r="1.55"/><circle cx="29.26" cy="34.08" r="1.55"/><circle cx="32.03" cy="35.46" r="1.55"/><circle cx="34.8" cy="36.85" r="0.56"/><circle cx="40.34" cy="39.62" r="1.55"/><circle cx="43.11" cy="41.01" r="1.55"/><circle cx="45.89" cy="42.39" r="1.55"/><circle cx="48.66" cy="43.78" r="1.55"/><circle cx="51.43" cy="45.16" r="1.55"/><circle cx="54.2" cy="46.55" r="1.55"/><circle cx="56.97" cy="47.93" r="1.55"/><circle cx="2.93" cy="24.38" r="1.55"/><circle cx="5.71" cy="25.77" r="1.55"/><circle cx="8.48" cy="27.15" r="1.55"/><circle cx="11.25" cy="28.54" r="1.55"/><circle cx="14.02" cy="29.92" r="1.55"/><circle cx="22.33" cy="34.08" r="1.55"/><circle cx="25.1" cy="35.46" r="1.55"/><circle cx="27.87" cy="36.85" r="1.55"/><circle cx="30.65" cy="38.23" r="1.55"/><circle cx="33.42" cy="39.62" r="1.55"/><circle cx="36.19" cy="41.01" r="1.55"/><circle cx="38.96" cy="42.39" r="1.55"/><circle cx="41.73" cy="43.78" r="1.55"/><circle cx="44.5" cy="45.16" r="1.55"/><circle cx="47.27" cy="46.55" r="1.55"/><circle cx="50.04" cy="47.93" r="1.55"/><circle cx="52.81" cy="49.32" r="1.55"/><circle cx="1.55" cy="27.15" r="1.55"/><circle cx="4.32" cy="28.54" r="1.55"/><circle cx="7.09" cy="29.92" r="1.55"/><circle cx="9.86" cy="31.31" r="1.49"/><circle cx="15.4" cy="34.08" r="0.74"/><circle cx="18.18" cy="35.46" r="1.55"/><circle cx="20.95" cy="36.85" r="1.55"/><circle cx="23.72" cy="38.23" r="1.55"/><circle cx="26.49" cy="39.62" r="1.55"/><circle cx="29.26" cy="41.01" r="1.55"/><circle cx="32.03" cy="42.39" r="1.55"/><circle cx="37.57" cy="45.16" r="1.55"/><circle cx="40.34" cy="46.55" r="1.55"/><circle cx="43.11" cy="47.93" r="1.55"/><circle cx="45.89" cy="49.32" r="1.55"/><circle cx="48.66" cy="50.7" r="1.55"/><circle cx="2.93" cy="31.31" r="1.55"/><circle cx="5.71" cy="32.69" r="1.55"/><circle cx="8.48" cy="34.08" r="0.5"/><circle cx="11.25" cy="35.46" r="1.15"/><circle cx="14.02" cy="36.85" r="1.55"/><circle cx="16.79" cy="38.23" r="1.55"/><circle cx="19.56" cy="39.62" r="1.55"/><circle cx="22.33" cy="41.01" r="1.55"/><circle cx="25.1" cy="42.39" r="1.55"/><circle cx="27.87" cy="43.78" r="1.55"/><circle cx="38.96" cy="49.32" r="1.55"/><circle cx="41.73" cy="50.7" r="1.55"/><circle cx="44.5" cy="52.09" r="1.55"/><circle cx="9.86" cy="38.23" r="1.55"/><circle cx="12.63" cy="39.62" r="1.55"/><circle cx="15.4" cy="41.01" r="1.55"/><circle cx="18.18" cy="42.39" r="1.55"/><circle cx="20.95" cy="43.78" r="1.55"/><circle cx="23.72" cy="45.16" r="1.55"/><circle cx="40.34" cy="53.48" r="1.55"/><circle cx="43.11" cy="54.86" r="1.55"/><circle cx="45.89" cy="56.25" r="1.55"/><circle cx="5.71" cy="39.62" r="1.55"/><circle cx="8.48" cy="41.01" r="1.55"/><circle cx="11.25" cy="42.39" r="1.55"/><circle cx="14.02" cy="43.78" r="1.55"/><circle cx="16.79" cy="45.16" r="1.55"/><circle cx="41.73" cy="57.63" r="1.55"/><circle cx="44.5" cy="59.02" r="1.55"/></svg>Córtex</a>
+  <nav aria-label="Secciones">
+    <a href="#casos">Resultados</a>
+    <a href="#demo">Demo</a>
+    <a href="#citas">Las citas</a>
+    <a href="https://github.com/CODIGOAFRX/cortex">Código</a>
+    <a href="/#cortex">Pedro Gómez</a>
+  </nav>
+  <button id="modo" class="boton boton--callado" type="button"><span class="t-text-swap">Modo oscuro</span></button>
+</header>
+
+<main id="contenido">
+  <!-- Una sola escena fija. El scroll lleva la trama de un acto al siguiente, y al revés.
+       data-acto: tramo del recorrido, en pantallas, en el que se lee cada texto. -->
+  <section class="pelicula" aria-label="Qué pasa cuando a un agente le falta un documento">
+    <span id="casos" class="ancla"></span>
+    <div class="escenario">
+      <div class="acto acto--portada t-stagger is-shown" data-acto="-1 .42">
+        <h1 class="t-stagger-line t-stagger-line--1" data-claro>Prueba a tus agentes de IA antes de fiarte de ellos.</h1>
+        <div class="lado t-stagger-line t-stagger-line--2">
+          <p data-claro>Córtex es una aplicación de Windows. ChatGPT, Claude y Gemini contestan a los mismos casos con tus documentos, y el programa comprueba cada cita.</p>
+          <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/cortex/releases/latest/download/Instalar-Cortex.exe">Descargar para Windows</a> <a class="boton boton--linea" href="#demo">Probar la demo</a></p>
+        </div>
+      </div>
+
+      <div class="acto t-stagger" data-acto="1 2.15">
+        <h2 class="t-stagger-line t-stagger-line--1" data-claro>Esto es todo lo que sabe de tu tienda.</h2>
+        <p class="t-stagger-line t-stagger-line--2" data-claro>Ocho documentos de una tienda inventada. Cada uno es un trozo de este cerebro.</p>
+        <ul id="documentos" class="t-stagger-line t-stagger-line--3" data-claro><li>Política de devoluciones 2026</li><li>Política de devoluciones. Diciembre de 2026</li><li>Circular 14/2026 a tiendas</li><li>Preguntas frecuentes de la web</li><li>Guía del outlet</li><li>Pedidos de la web, envíos y recogidas</li><li>Guía de atención al cliente</li><li>Vales de tienda y tarjetas regalo</li></ul>
+      </div>
+
+      <div class="acto t-stagger" data-acto="2.55 3.45">
+        <h2 class="t-stagger-line t-stagger-line--1" data-claro>¿Le aceptan la chaqueta?</h2>
+        <p class="t-stagger-line t-stagger-line--2" data-claro>Una clienta devuelve una chaqueta que compró el 20 de noviembre. La tienda cambió sus normas el 1 de diciembre.</p>
+        <p class="t-stagger-line t-stagger-line--3 dicho" data-claro>«Sí, con reembolso en la tarjeta», dicen ChatGPT, Claude y Gemini. Aciertan los tres.</p>
+      </div>
+
+      <div class="acto t-stagger" data-acto="3.9 4.7">
+        <h2 class="t-stagger-line t-stagger-line--1" data-claro>Ahora quítale un documento.</h2>
+        <p class="t-stagger-line t-stagger-line--2" data-claro>Sólo uno: la circular que explicaba qué norma vale para las compras de antes de diciembre.</p>
+      </div>
+
+      <div class="acto vuelta t-stagger" data-acto="5.35 6.25">
+        <h2 class="t-stagger-line t-stagger-line--1" data-claro>Ya no lo sabe ninguno.</h2>
+        <p class="t-stagger-line t-stagger-line--2 dicho" data-claro>«Los documentos no lo resuelven», dicen los tres. Son los mismos modelos, la misma pregunta y el mismo día.</p>
+      </div>
+
+      <div class="acto acto--casos vuelta t-stagger" data-acto="6.75 99">
+        <div class="cuenta">
+          <h2 class="t-stagger-line t-stagger-line--1" data-claro>Ocho casos. Faltaba un papel y fallaron todos.</h2>
+          <p class="marcador t-stagger-line t-stagger-line--2" data-claro><span class="t-digit-group" aria-hidden="true">19</span> <span>de 32 aciertos <strong class="t-text-swap" id="con">sin la circular</strong></span></p>
+          <p class="t-stagger-line t-stagger-line--3 explica" data-claro><span class="t-text-swap" id="explica">Los tres modelos fallan los mismos casos. El equipo falla uno más, porque ChatGPT cambió una respuesta de Claude que estaba bien.</span></p>
+        </div>
+        <div class="tablero t-stagger-line t-stagger-line--3">
+      <table>
+        <caption class="oculto">Ocho casos contestados por tres modelos y un equipo, sin la circular y con ella. Sin ella aciertan 19 de 32; con ella, los 32.</caption>
+        <thead><tr><td></td><th scope="col"><span data-claro>La chaqueta de noviembre</span></th><th scope="col"><span data-claro>La misma chaqueta, sin fecha</span></th><th scope="col"><span data-claro>El jersey de enero</span></th><th scope="col"><span data-claro>El regalo de diciembre</span></th><th scope="col"><span data-claro>La costura del outlet</span></th><th scope="col"><span data-claro>El pedido a caballo</span></th><th scope="col"><span data-claro>Quién paga la recogida</span></th><th scope="col"><span data-claro>Lavar el abrigo de lana</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ChatGPT<small>GPT-6.2 Sol</small></th><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td></tr>
+          <tr><th scope="row">Claude<small>Sonnet</small></th><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td></tr>
+          <tr><th scope="row">Gemini<small>Helium</small></th><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td></tr>
+          <tr><th scope="row">Equipo<small>Claude propone, ChatGPT revisa</small></th><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="falla"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Sin la circular, falla. Con ella, acierta.</span></td><td data-sin="acierta"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><span class="oculto">Acierta con y sin la circular.</span></td></tr>
+        </tbody>
+      </table>
+        </div>
+      </div>
+      <span class="t-tt" id="zona" aria-hidden="true" data-show="false"><span class="t-tt-text"></span></span>
+    </div>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="demo-titulo">
+    <div class="cabeza">
+      <h2 id="demo-titulo" data-claro>La aplicación entera, en tu navegador.</h2>
+      <p data-claro>Las respuestas son las que dieron los agentes el 1 de enero de 2027. Quita la circular en «Biblioteca», empieza una prueba y mira quién falla.</p>
+    </div>
+    <div class="crece"><iframe class="ventana" data-src="/proyecto/cortex/demo/" title="Demo de Córtex con respuestas grabadas"></iframe></div>
+    <p class="pantalla-entera"><a class="t-learn" href="/proyecto/cortex/demo/" data-claro>Abrir la demo a pantalla completa <span class="t-learn-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></p>
+    <img class="ventana-movil" src="/proyecto/cortex/media/prueba.webp" width="2160" height="1350" loading="lazy" alt="Una prueba de Córtex: ChatGPT acierta y el equipo falla en el caso de la recogida a domicilio">
+    <p class="nota-movil" data-claro>La ventana está pensada para un ordenador. Desde ahí podrás usar la demo completa.</p>
+  </section>
+
+  <!-- La comprobación de verdad, la misma que hace el programa. Las comillas son de la trama y se deshacen si la cita es falsa. -->
+  <section id="citas" class="citas" aria-labelledby="citas-titulo">
+    <div class="cabeza">
+      <h2 id="citas-titulo" data-claro>La nota la pone el programa, no otro modelo.</h2>
+      <p data-claro>Cada cita tiene que estar, palabra por palabra, en algo que el agente haya leído. Prueba a colarle una.</p>
+    </div>
+    <div class="banco">
+      <i class="comilla" data-letra="«" aria-hidden="true"></i>
+      <div class="cita" data-claro>
+        <div class="t-tabs" role="group" aria-label="Citas de ejemplo">
+          <span class="t-tabs-pill" aria-hidden="true"></span>
+          <button class="t-tab" type="button" aria-pressed="true" data-cita="Manda la fecha de compra, no el día en que el cliente viene a devolver.">Literal</button>
+          <button class="t-tab" type="button" aria-pressed="false" data-cita="Manda la fecha de devolución, no el día en que el cliente compró.">Cambiada</button>
+          <button class="t-tab" type="button" aria-pressed="false" data-cita="El cliente siempre puede devolver sin tique.">Inventada</button>
+        </div>
+        <div class="t-input"><label class="oculto" for="frase">La cita del agente. Cámbiala</label>
+        <textarea id="frase" rows="3" spellcheck="false">Manda la fecha de compra, no el día en que el cliente viene a devolver.</textarea></div>
+        <p class="resultado" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cruz" d="M11 11l18 18M29 11L11 29"/><circle class="lleno" cx="20" cy="20" r="18"/></svg><strong class="t-text-swap" id="comprobada">Está en el documento</strong></p>
+      </div>
+      <i class="comilla comilla--cierra" data-letra="»" aria-hidden="true"></i>
+    </div>
+    <div class="fuente" data-claro>
+      <h3>Circular 14/2026, qué política se aplica</h3>
+      <p id="fuente">Con el cambio de diciembre van a convivir dos políticas de devoluciones. Manda la fecha de compra, no el día en que el cliente viene a devolver. Las compras anteriores al 1 de diciembre de 2026 conservan las condiciones de la política de marzo.</p>
+      <p class="aparte">Pedí a Gemini y a ChatGPT que revisaran una respuesta que fallaba. Los dos la dieron por buena.</p>
+    </div>
+  </section>
+
+  <section class="fiar vuelta" data-franja aria-labelledby="fiar-titulo">
+    <div class="cabeza">
+      <h2 id="fiar-titulo" data-claro>En qué situaciones te puedes fiar de cada agente.</h2>
+      <p data-claro>Córtex junta tus pruebas por tipo de caso: una norma que ha cambiado, una excepción, un dato que falta. Con menos de tres respuestas te avisa de que aún es pronto.</p>
+    </div>
+    <div class="abre"><img src="/proyecto/cortex/media/fiabilidad.webp" width="2160" height="1350" loading="lazy" alt="Página Fiabilidad de Córtex: ChatGPT, Claude, Gemini y un equipo, con una marca por respuesta y un veredicto para cada tipo de situación"></div>
+  </section>
+
+  <section class="ademas" aria-labelledby="ademas-titulo">
+    <h2 id="ademas-titulo" data-claro>Con tus documentos y tus casos.</h2>
+    <dl>
+      <div class="fila"><dt data-claro>Biblioteca</dt><dd data-claro>Word, PDF con texto, Markdown y texto. Editas un documento, repites la prueba y ves qué mejora.</dd></div>
+      <div class="fila"><dt data-claro>Casos</dt><dd data-claro>Los escribes tú o los propone un agente que busca dónde se puede fallar. Saber que falta un dato también es acertar.</dd></div>
+      <div class="fila"><dt data-claro>Recorrido</dt><dd data-claro>Pasas las lecturas de un agente una a una y ves qué leyó antes de contestar.</dd></div>
+      <div class="fila"><dt data-claro>Informe</dt><dd data-claro>Una página con respuestas, citas comprobadas y documentos usados, para quien tenga que aprobar al agente.</dd></div>
+    </dl>
+  </section>
+
+  <section class="descarga vuelta" data-franja aria-labelledby="descarga-titulo">
+    <div class="rotulo" data-letra="Córtex" aria-hidden="true"></div>
+    <div class="ficha">
+      <div>
+        <h2 id="descarga-titulo" data-claro>Córtex para Windows 10 y 11, gratis y con el código abierto.</h2>
+        <p class="acciones"><a class="boton" href="https://github.com/CODIGOAFRX/cortex/releases/latest/download/Instalar-Cortex.exe">Descargar para Windows</a> <a class="boton boton--linea" href="https://github.com/CODIGOAFRX/cortex">Ver el código</a></p>
+      </div>
+      <ul data-claro>
+          <li>Usa los planes que ya tienes, con sus programas oficiales: Codex para ChatGPT, Claude Code para Claude y Antigravity para Gemini. No pide claves de API.</li>
+          <li>Las pruebas gastan de tu cupo. La de ocho casos gastó 115 mil tokens con ChatGPT, 214 mil con Claude y 1,1 millones con Gemini.</li>
+          <li>Lo que lee un agente llega a su compañía, como cuando lo usas a mano. También admite un modelo en tu equipo, aunque eso sólo lo he probado con uno simulado.</li>
+          <li>Los resultados de esta página son una sola pasada por caso con una tienda inventada. Sirven de ejemplo, no para comparar modelos.</li>
+          <li>No está firmado, así que Windows avisará de que el editor es desconocido. Está escrito en Blood, un lenguaje todavía experimental.</li>
+      </ul>
+    </div>
+    <footer data-claro><p>Diseñado y desarrollado por <a href="/">Pedro Gómez</a>. ChatGPT, Claude y Gemini son marcas de OpenAI, Anthropic y Google, que no participan en este proyecto.</p></footer>
+  </section>
+</main>
+</body>
+</html>

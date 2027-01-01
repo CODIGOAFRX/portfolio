@@ -1,0 +1,199 @@
+/* Landing de Córtex: dos tintas y nada más, como en la aplicación. Rojo con negro, o negro con rojo.
+   Las secciones «vuelta» van con las tintas cambiadas, así que en cada modo se ven los dos. */
+:root, [data-modo=rojo] .vuelta .vuelta { --papel: #f03a2f; --tinta: #000; --punto: #000; --apoyo: #000; --grano: #8e1610; --raya: #8e1610; --encima: #ff5a4d; --hueco: #ff6a5e; color-scheme: light; }
+[data-modo=oscuro], [data-modo=rojo] .vuelta { --papel: #000; --tinta: #fff; --punto: #f4402f; --apoyo: #b9b9b6; --grano: #6b1a13; --raya: #3a3a3a; --encima: #1c0705; --hueco: #000; color-scheme: dark; }
+[data-modo=oscuro] .vuelta { --papel: #f03a2f; --tinta: #000; --punto: #000; --apoyo: #000; --grano: #8e1610; --raya: #8e1610; --encima: #ff5a4d; --hueco: #ff6a5e; color-scheme: light; }
+:root {
+  --margen: clamp(20px, 3.2vw, 56px);
+  --granos: radial-gradient(circle, var(--grano) 1.1px, transparent 1.5px) 0 0 / 11.5px 11.5px;
+  font: 400 17px/1.5 Arial, "Liberation Sans", sans-serif;
+  scroll-behavior: smooth; scroll-padding-top: 70px;
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--papel); }
+body { color: var(--tinta); overflow-x: clip; }
+/* Sin la trama, el papel y el grano los pone el CSS. */
+html:not(.con-trama) body { background: var(--granos), var(--papel); }
+html:not(.con-trama) .vuelta { background: var(--granos), var(--papel); }
+.vuelta { color: var(--tinta); }
+::selection { background: var(--tinta); color: var(--papel); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; height: auto; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 16px; top: 12px; z-index: 9; padding: 10px 14px; background: var(--tinta); color: var(--papel); }
+h1, h2 { font: 400 1em/1.02 Georgia, Gelasio, serif; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, min(6.6vw, 11.2svh), 6rem); line-height: .96; }
+h2 { font-size: clamp(2.3rem, min(5vw, 9svh), 5rem); line-height: 1; }
+h3 { font-size: 1.06rem; font-weight: 700; }
+p, dd, li { text-wrap: pretty; }
+
+.barra { position: sticky; top: 0; z-index: 5; color: var(--tinta); display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px); height: 70px; padding-inline: var(--margen); }
+.marca { font: 400 1.7rem/1 Georgia, Gelasio, serif; letter-spacing: -.03em; text-decoration: none; padding-block: 10px; display: flex; align-items: center; gap: 11px; }
+.marca svg { width: 42px; fill: var(--punto); }
+.barra nav { display: flex; gap: clamp(14px, 1.9vw, 30px); margin-right: auto; font-size: .94rem; }
+.barra nav a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--punto); border-radius: 0; background: var(--punto); color: var(--hueco); font: 700 1rem/1.2 Arial, "Liberation Sans", sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.boton--linea { background: none; color: var(--tinta); font-weight: 400; }
+.boton--callado { min-height: 44px; padding: 0 12px; margin-right: -12px; border-color: transparent; background: none; color: var(--tinta); font-weight: 400; font-size: .94rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+
+#trama { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100lvh; pointer-events: none; }
+
+/* Las notas: la forma lo dice y la palabra lo repite */
+svg { overflow: visible; }
+.cruz { fill: none; stroke: var(--punto); stroke-width: 4.4; stroke-linecap: round; }
+.lleno { fill: var(--punto); transform-origin: 50% 50%; transform-box: fill-box; }
+
+/* ---------- La película ---------- */
+.pelicula { position: relative; }
+.ancla { position: absolute; top: 0; }
+.acto { padding: clamp(40px, 8vh, 90px) var(--margen); }
+.acto > p { max-width: 42ch; margin-top: 22px; font-size: clamp(1.06rem, 1.35vw, 1.3rem); }
+.acto > .dicho { font: 400 clamp(1.35rem, 2.1vw, 1.95rem)/1.25 Georgia, Gelasio, serif; letter-spacing: -.015em; max-width: 24em; }
+.lado { max-width: 31rem; }
+.lado p + p { margin-top: 20px; }
+#documentos { list-style: none; padding: 0; margin-top: 30px; max-width: 30rem; }
+#documentos li { padding: 5px 0; font-size: 1rem; }
+.t-tt { display: none; }
+
+.con-trama .pelicula { height: calc(100svh * 9.3); margin-top: -70px; }
+.con-trama .escenario { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.con-trama .ancla { top: calc(100svh * 7.15); }
+.con-trama .acto { position: absolute; inset: 70px 0 0; padding-block: clamp(20px, 4vh, 48px) clamp(28px, 6vh, 64px); display: flex; flex-direction: column; justify-content: center; align-items: start; pointer-events: none; }
+.con-trama .acto.is-shown :is(a, li, button) { pointer-events: auto; }
+.con-trama .acto h2 { max-width: 8.2em; }
+.con-trama .acto--portada { justify-content: space-between; }
+.acto--portada h1 { max-width: 7.2em; }
+.con-trama #documentos li { opacity: .76; transition: opacity var(--duration-fast) var(--ease-in-out), translate var(--duration-slow) var(--ease-smooth-out); }
+.con-trama #documentos li.leido { opacity: 1; }
+.con-trama #documentos li.mirado { font-weight: 700; translate: 10px 0; }
+
+.con-trama .acto--casos { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.acto--casos h2 { font-size: clamp(2.1rem, min(3.9vw, 7.4svh), 4rem); }
+.acto .marcador { display: flex; align-items: center; gap: 16px; max-width: none; margin-top: clamp(18px, 4vh, 40px); }
+.marcador .t-digit-group { font: 400 clamp(4.4rem, 8.4vw, 8rem)/.9 Georgia, Gelasio, serif; letter-spacing: -.05em; font-variant-numeric: lining-nums; }
+.marcador > span:last-child { max-width: 9.5em; font-size: 1.15rem; line-height: 1.3; }
+.marcador strong { display: block; }
+.explica { margin-top: 18px; max-width: 42ch; min-height: 6em; color: var(--apoyo); }
+.tablero { min-width: 0; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+thead td, tbody th { width: 19%; }
+thead th { vertical-align: bottom; padding: 0 6px 12px 0; font-size: .82rem; font-weight: 400; line-height: 1.25; }
+tbody :is(th, td) { height: clamp(66px, 13.5svh, 118px); padding: 0; vertical-align: middle; }
+tbody th { font: 400 1.5rem/1.1 Georgia, Gelasio, serif; padding-right: 12px; }
+tbody small { display: block; margin-top: 5px; font: 400 .8rem/1.25 Arial, "Liberation Sans", sans-serif; color: var(--apoyo); }
+td svg { display: block; width: min(46px, 84%); }
+.con-trama td .lleno { display: none; }
+html:not(.con-trama) .lado { margin-top: 28px; }
+html:not(.con-trama) :is(.citas, .ademas) { padding-bottom: 90px; }
+
+/* Cabeza común de sección */
+.cabeza { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px clamp(28px, 5vw, 96px); align-items: end; margin-bottom: clamp(30px, 6vh, 64px); }
+.cabeza p { max-width: 50ch; font-size: clamp(1.06rem, 1.25vw, 1.2rem); }
+.demo, .citas, .fiar, .ademas { padding: clamp(90px, 16vh, 180px) var(--margen) 0; }
+/* Hueco para que los puntos engorden hasta cambiar el papel */
+.con-trama .demo { padding-top: min(460px, 52vh); }
+.con-trama :is(.citas, .ademas) { padding-bottom: min(360px, 42vh); }
+.con-trama .ademas { padding-top: min(440px, 50vh); }
+.con-trama .demo { scroll-margin-top: calc(-1 * min(400px, 44vh)); }
+
+/* Demo */
+.ventana { display: block; width: calc(100% + 2 * var(--margen)); margin-inline: calc(-1 * var(--margen)); height: min(900px, calc(100svh - 90px)); min-height: 660px; border: 0; border-block: 5px solid var(--punto); background: var(--papel); }
+.ventana-movil, .nota-movil { display: none; }
+.pantalla-entera { margin-top: 14px; }
+.pantalla-entera a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* Las citas */
+.banco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); align-items: center; }
+.comilla { display: block; height: clamp(220px, 27vw, 420px); font-style: normal; }
+html:not(.con-trama) :is(.comilla, .rotulo) { display: none; }
+textarea { display: block; width: 100%; margin-top: 22px; padding: 18px 22px 20px; border: 1px solid var(--punto); border-radius: 0; background: none; color: var(--tinta); caret-color: var(--tinta); font: 400 clamp(1.6rem, 3.3vw, 3.1rem)/1.14 Georgia, Gelasio, serif; letter-spacing: -.025em; resize: none; field-sizing: content; min-height: 3.9em; }
+.resultado { display: flex; align-items: center; gap: 14px; margin-top: 18px; font: 400 clamp(1.5rem, 2.5vw, 2.2rem)/1.15 Georgia, Gelasio, serif; letter-spacing: -.02em; min-height: 1.4em; }
+.resultado svg { width: .95em; flex: none; }
+.resultado strong { font-weight: 400; }
+.fuente { max-width: 62rem; margin: clamp(36px, 7vh, 72px) auto 0; }
+.fuente p { margin-top: 12px; font: 400 clamp(1.2rem, 1.7vw, 1.55rem)/1.45 Georgia, Gelasio, serif; }
+.fuente mark { background: var(--punto); color: var(--hueco); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 1px 3px; }
+.fuente .aparte { margin-top: 28px; font: 700 1.06rem/1.5 Arial, "Liberation Sans", sans-serif; }
+
+/* Fiabilidad */
+.fiar { overflow-x: clip; padding-bottom: clamp(90px, 16vh, 180px); }
+.fiar img { width: 100%; border: 1px solid var(--raya); }
+
+/* Además: cada fila se llena de puntos bajo el ratón */
+.ademas h2 { margin-bottom: clamp(28px, 5vh, 56px); }
+.fila { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 6px clamp(24px, 5vw, 96px); align-items: center; margin-inline: calc(-1 * var(--margen)); padding: clamp(20px, 3.6vh, 38px) var(--margen); border-top: 1px solid var(--raya); }
+.fila:last-child { border-bottom: 1px solid var(--raya); }
+.ademas dt { justify-self: start; font: 400 clamp(2rem, 4.4vw, 4.2rem)/1 Georgia, Gelasio, serif; letter-spacing: -.035em; }
+.ademas dd { max-width: 52ch; font-size: 1.1rem; }
+
+/* Descarga */
+.rotulo { height: clamp(200px, 33vw, 560px); margin-inline: var(--margen); cursor: crosshair; }
+.descarga { padding-top: clamp(90px, 15vh, 160px); }
+.ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(32px, 5vw, 96px); padding: clamp(40px, 8vh, 90px) var(--margen) clamp(60px, 10vh, 110px); }
+.descarga h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.04; }
+.descarga .acciones { margin-top: 28px; }
+.descarga ul { list-style: none; padding: 0; }
+.descarga li { padding: 14px 0; border-top: 1px solid var(--raya); }
+footer { margin-inline: var(--margen); padding: 26px 0 36px; border-top: 1px solid var(--raya); font-size: .9rem; }
+
+/* La barra no tiene fondo: se ve la trama. Lo que sube se corta justo debajo de ella. */
+@supports ((animation-timeline: view()) and (animation-range: exit-crossing)) {
+  main > section:not(.pelicula) { animation: bajo-la-barra linear both; animation-timeline: view(block 70px 0px); animation-range: exit-crossing 0% exit-crossing 100%; }
+  @media (max-width: 760px) { main > section:not(.pelicula) { animation-timeline: view(block 60px 0px); } }
+}
+@keyframes bajo-la-barra { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0); } }
+@supports not ((animation-timeline: view()) and (animation-range: exit-crossing)) { .barra { background: var(--papel); } }
+
+/* La carga y el cambio de modo cruzan la página entera */
+#carga { display: none; }
+.cargando #carga { display: block; position: fixed; inset: 0; z-index: 99; width: 100vw; height: 100vh; background: #000; }
+.cargando[data-modo=oscuro] #carga { background: #f03a2f; }
+#telon { position: fixed; inset: 0; z-index: 9; width: 100vw; height: 100vh; pointer-events: none; }
+
+@media (max-width: 1160px) {
+  .crece, .pantalla-entera { display: none; }
+  .ventana-movil { display: block; width: 100%; border: 1px solid var(--punto); }
+  .nota-movil { display: block; margin-top: 14px; }
+}
+@media (max-width: 1000px) {
+  .cabeza, .ficha, .fila { grid-template-columns: minmax(0, 1fr); }
+  .con-trama .acto { justify-content: start; }
+  .con-trama .acto h2 { max-width: 9.5em; }
+  .con-trama .acto--portada { justify-content: space-between; }
+  .con-trama .acto--casos { grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+  .banco { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .banco .cita { grid-column: 1 / -1; grid-row: 1; }
+  .comilla { height: clamp(110px, 24vw, 220px); }
+}
+@media (max-width: 760px) {
+  :root { font-size: 16px; }
+  .barra { height: 60px; gap: 16px; }
+  .barra nav a:not([href="#demo"]) { display: none; }
+  .con-trama .pelicula { margin-top: -60px; }
+  .con-trama .acto { inset: 60px 0 0; }
+  #documentos { margin-top: 16px; columns: 2; gap: 14px; }
+  #documentos li { font-size: .84rem; line-height: 1.25; break-inside: avoid; }
+  .acciones .boton { flex: 1 1 100%; width: 100%; }
+  .acto--casos h2 { font-size: 1.75rem; }
+  .acto .marcador { margin-top: 10px; gap: 12px; }
+  .marcador .t-digit-group { font-size: 3.4rem; }
+  .marcador > span:last-child { font-size: 1rem; }
+  .explica { margin-top: 8px; font-size: .9rem; line-height: 1.35; min-height: 5.4em; }
+  /* En el móvil la tabla gira: un caso por fila y los agentes en columnas. */
+  .tablero table, .tablero thead, .tablero tbody { display: grid; }
+  .tablero table { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .tablero thead tr, .tablero tbody tr { display: grid; grid-template-rows: 28px repeat(8, clamp(34px, 5.3svh, 46px)); }
+  .tablero tbody { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tablero :is(thead td, thead th, tbody th, tbody td) { width: auto; height: auto; display: flex; align-items: center; padding: 0; }
+  .tablero tbody :is(th, td) { justify-content: center; }
+  .tablero thead th { padding-right: 8px; font-size: .84rem; }
+  .tablero tbody th { font: 400 .74rem/1.2 Arial, "Liberation Sans", sans-serif; }
+  .tablero tbody small { display: none; }
+  td svg { width: 24px; }
+  .fuente { margin-top: 30px; }
+}
