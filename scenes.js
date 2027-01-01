@@ -94,6 +94,9 @@
 
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const mix = (a, b, t) => a + (b - a) * t;
+    // Con la hora del fotograma el scroll se suaviza igual a 60 que a 120 por segundo
+    let dt = 1 / 60;
+    const seguir = (a, b, k) => a + (b - a) * (1 - Math.exp(-dt * k));
     const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
     // ---------- Portal de proyectos: el corte ----------
@@ -169,7 +172,7 @@
             if (!vh || !spacerH) return false;
             const r = scene.getBoundingClientRect();
             const target = clamp(-r.top / spacerH);
-            current = current < 0 ? target : current + (target - current) * 0.25;
+            current = current < 0 ? target : seguir(current, target, 17);
             // Fuera del tramo fijo no se arrastra el suavizado: la escena ya se mueve con la página
             if (Math.abs(target - current) < 0.0005 || target <= 0 || target >= 1) current = target;
             if (current !== drawnAt) { draw(current); drawnAt = current; }
@@ -182,7 +185,7 @@
 
     // ---------- Tecnologías: amanecer sobre el globo y órbitas ----------
     // Toma prestado el globo de puntos de la página (globo.js) en el punto exacto en el que está, lo trae al
-    // centro y amanece en él como en las fases de la luna, con un halo de puntos alrededor. Después cada
+    // centro y amanece en él como en las fases de la luna, con la trama de alrededor apagada. Después cada
     // categoría es una órbita con sus tecnologías como satélites, y el scroll las activa una a una. Al final
     // devuelve el globo a su sitio.
     function orbitScene(section) {
@@ -227,17 +230,17 @@
         label.replaceWith(head);
         const nav = document.createElement('div');
         nav.className = 'orbit-nav';
-        const button = (text, aria, onClick) => {
+        const button = (trazo, aria, onClick) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'orbit-btn';
-            b.textContent = text;
+            b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${trazo}"/></svg>`;
             b.setAttribute('aria-label', aria);
             b.addEventListener('click', onClick);
             return b;
         };
-        const prev = button('↑', 'Categoría anterior', () => goTo(active - 1));
-        const next = button('↓', 'Categoría siguiente', () => goTo(active + 1));
+        const prev = button('M8 13V3M3.5 7.5 8 3l4.5 4.5', 'Categoría anterior', () => goTo(active - 1));
+        const next = button('M8 3v10M3.5 8.5 8 13l4.5-4.5', 'Categoría siguiente', () => goTo(active + 1));
         const count = document.createElement('span');
         count.className = 'orbit-count';
         count.setAttribute('aria-live', 'polite');
@@ -264,6 +267,14 @@
             b.addEventListener('click', () => goTo(i));
             old.replaceWith(b);
             cat.button = b;
+            // El detalle se abre con la receta «accordion» de transitions.dev: una fila de rejilla y su interior
+            const data = cat.row.querySelector('.tech-blueprint-data');
+            cat.panel = document.createElement('div');
+            cat.panel.className = 't-acc-panel-inner';
+            cat.panel.append(...data.childNodes);
+            cat.panel.inert = true;
+            data.classList.add('t-acc-panel');
+            data.append(cat.panel);
         });
 
         const canvas = document.createElement('canvas');
@@ -309,7 +320,7 @@
             const mobile = vw <= 768;
             // El globo tal y como está en el fondo de la página, y su sitio en la escena
             const live = G.base;
-            const R = mobile ? Math.min(vw * 0.2, vh * 0.12) : Math.min(vh * 0.2, vw * 0.13);
+            const R = mobile ? Math.min(vw * 0.2, vh * 0.12) : Math.min(vh * 0.215, vw * 0.135);
             const home = { x: vw * (mobile ? 0.5 : 0.68), y: vh * (mobile ? 0.235 : 0.5), r: R };
 
             const enter = smooth(0, 0.07, p);
@@ -329,7 +340,9 @@
                 x: gx, y: gy, r: gr, brillo,
                 giro: live.giro + Math.sin(Math.PI * p) * 0.9,
                 luz: [-Math.sin(az) * lh, ly, Math.cos(az) * lh],
-                halo: mix(from.brillo * 0.55, 1.15 * lit, k),
+                halo: from.brillo * 0.55 * (1 - k),
+                // La trama de alrededor se retira: sobre ella no se leían ni el globo ni las órbitas
+                solo: k,
             });
 
             clear();
@@ -345,16 +358,16 @@
             orbits.forEach((o, i) => {
                 const drawn = smooth(i / N * 0.5, i / N * 0.5 + 0.5, orbitsIn);
                 if (drawn <= 0) return;
-                const emph = Math.max(smooth(i - 0.12, i + 0.12, cp) * (1 - smooth(i + 0.88, i + 1.12, cp)), 0.55 * finale);
+                const suya = smooth(i - 0.12, i + 0.12, cp) * (1 - smooth(i + 0.88, i + 1.12, cp)), emph = Math.max(suya, 0.55 * finale);
                 const pts = [];
                 const n = Math.max(2, Math.round(segs * drawn));
                 for (let s = 0; s <= n; s++) pts.push(orbitPoint(o, o.phase + (s / segs) * Math.PI * 2, gx, gy, gr));
-                strokes.push({ o, pts, emph, drawn });
+                strokes.push({ o, pts, emph, suya, drawn });
             });
             const strokeOrbits = front => {
                 for (const { pts, emph, drawn } of strokes) {
                     ctx.lineWidth = 1 + 0.6 * emph;
-                    const alpha = (0.14 + 0.76 * emph) * (front ? 1 : 0.45) * Math.min(1, drawn * 1.5);
+                    const alpha = (0.2 + 0.75 * emph) * (front ? 1 : 0.5) * Math.min(1, drawn * 1.5);
                     ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
                     ctx.beginPath();
                     for (let s = 1, seguido = false; s < pts.length; s++) {
@@ -369,7 +382,14 @@
                 }
             };
             strokeOrbits(false);
-
+            // El contorno del globo, fino como las órbitas: los puntos solos no dibujan una circunferencia limpia
+            if (k > 0.5) {
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(0.34 * smooth(0.5, 1, k)).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(gx, gy, gr + 5, 0, Math.PI * 2);
+                ctx.stroke();
+            }
             strokeOrbits(true);
 
             // Primera órbita: el orquestador, el punto rojo, manda señales a los demás agentes por los dos lados
@@ -389,10 +409,11 @@
             }
 
             // Satélites: las tecnologías de cada órbita; la activa lleva sus nombres
-            const fontSize = mobile ? 10.5 : 12;
+            const fontSize = mobile ? 11 : 13;
             ctx.font = `${fontSize}px "Courier New", Courier, monospace`;
             ctx.textBaseline = 'middle';
-            for (const { o, emph, drawn } of strokes) {
+            ctx.lineJoin = 'round';
+            for (const { o, emph, suya, drawn } of strokes) {
                 const count = o.techs.length;
                 o.techs.forEach((tech, j) => {
                     const theta = o.phase + o.dir * spin + (j / count) * Math.PI * 2;
@@ -401,14 +422,14 @@
                     const pt = orbitPoint(o, theta, gx, gy, gr);
                     // Detrás del globo y dentro de su disco: tapado por la esfera
                     if (pt.z < 0 && Math.hypot(pt.x - gx, pt.y - gy) < gr * 1.02) return;
-                    const depth = pt.z >= 0 ? 1 : 0.4;
+                    const depth = pt.z >= 0 ? 1 : 0.62;
                     const lead = j === 0 && emph > 0.5;
                     const alpha = (0.25 + 0.75 * emph) * depth * Math.min(1, drawn * 1.5);
                     ctx.fillStyle = lead ? `rgba(229, 50, 45, ${alpha.toFixed(3)})` : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
                     ctx.beginPath();
                     ctx.arc(pt.x, pt.y, 1.8 + 1.6 * emph, 0, Math.PI * 2);
                     ctx.fill();
-                    const labelAlpha = emph * (1 - finale) * depth;
+                    const labelAlpha = suya * (1 - finale) * depth;
                     if (labelAlpha > 0.02) {
                         const dx = pt.x - gx, dy = pt.y - gy, d = Math.hypot(dx, dy) || 1;
                         // Hacia fuera del globo; si no cabe en pantalla, al otro lado del satélite
@@ -418,7 +439,12 @@
                         else if (!right && pt.x - 13 - width < 6) right = true;
                         ctx.textAlign = right ? 'left' : 'right';
                         ctx.fillStyle = `rgba(255, 255, 255, ${labelAlpha.toFixed(3)})`;
-                        ctx.fillText(tech, pt.x + (right ? 9 : -9), pt.y + (dy / d) * 6);
+                        // Un cerco negro lo separa de la órbita y de los continentes
+                        const tx = pt.x + (right ? 9 : -9), ty = pt.y + (dy / d) * 12;
+                        ctx.lineWidth = 5;
+                        ctx.strokeStyle = `rgba(0, 0, 0, ${(0.85 * labelAlpha).toFixed(3)})`;
+                        ctx.strokeText(tech, tx, ty);
+                        ctx.fillText(tech, tx, ty);
                     }
                 });
             }
@@ -434,6 +460,7 @@
                 cats.forEach((cat, i) => {
                     cat.row.classList.toggle('is-active', i === idx);
                     cat.button.setAttribute('aria-expanded', String(i === idx));
+                    cat.panel.inert = i !== idx;
                 });
                 ticks.forEach((tick, i) => tick.classList.toggle('is-on', i <= idx));
                 count.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
@@ -445,7 +472,7 @@
         const update = () => {
             const r = section.getBoundingClientRect();
             const target = clamp(-r.top / Math.max(1, r.height - vh));
-            current = current < 0 ? target : current + (target - current) * 0.2;
+            current = current < 0 ? target : seguir(current, target, 13);
             // Fuera del tramo fijo el escenario ya se mueve con la página: si el globo siguiera
             // dibujándose en él subiría con la sección y luego saltaría a su sitio. Se devuelve ya.
             if (Math.abs(target - current) < 0.0005 || target <= 0 || target >= 1) current = target;
@@ -868,12 +895,14 @@
         .forEach(s => s && scenes.push(s));
     if (!scenes.length) return;
 
-    let frame = 0;
-    const run = () => {
+    let frame = 0, antes = 0;
+    const run = ahora => {
         frame = 0;
+        dt = ahora && antes && ahora > antes ? Math.min(0.05, (ahora - antes) / 1000) : 1 / 60;
+        antes = ahora || 0;
         let busy = false;
         scenes.forEach(s => { busy = s.update() || busy; });
-        if (busy) frame = requestAnimationFrame(run);
+        if (busy) frame = requestAnimationFrame(run); else antes = 0;
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(run); };
     let lastWidth = window.innerWidth;

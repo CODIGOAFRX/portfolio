@@ -1,12 +1,13 @@
 // El globo de puntos, en números: lo que comparten la carga (carga.js y carga-hilo.js), que lo dibuja con un
 // lienzo 2D, y globo.js, que lo dibuja con WebGL. Tienen que dar los mismos puntos: al acabar la carga uno
 // releva al otro en el mismo sitio. Si cambia la luz o el tamaño de los puntos aquí, cambia también el
-// sombreador de globo.js. Necesita costas.js.
+// sombreador de la noche en trama.js. Necesita costas.js.
 (raiz => {
     const PASO_T = Math.PI / 6, COS = Math.cos(PASO_T), SEN = Math.sin(PASO_T);
     const INCLINACION = 0.36;                   // la cámara mira el hemisferio norte
     const LUZ = [-0.46, 0.5, 0.735];            // de arriba a la izquierda
     const GRANADA = [-3.6 * Math.PI / 180, 37.18 * Math.PI / 180];
+    const ROJO = '#f03a2f', GRANO = '#8e1610';  // el papel rojo y su grano
     const CI = Math.cos(INCLINACION), SI = Math.sin(INCLINACION);
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const suave = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -40,9 +41,18 @@
     }
 
     raiz.Mundo = {
-        COS, SEN, INCLINACION, LUZ, costas,
+        COS, SEN, INCLINACION, LUZ, ROJO, GRANO, costas,
         VUELTA: 0.55,                           // radianes por segundo mientras carga
-        paso: ancho => (ancho <= 900 ? 6.5 : 9),
+        // En pantallas muy grandes los puntos crecen: así nunca hay más de los que se mueven con soltura
+        paso: (ancho, alto = raiz.innerHeight || 900) => (ancho <= 900 ? 6.5 : Math.max(9, Math.sqrt(ancho * alto / 24000))),
+        // Los sitios de la trama alrededor del centro de la pantalla, los mismos para la carga y para la página
+        reticula(ancho, alto, paso, poner) {
+            const n = Math.ceil((ancho + alto) * 0.72 / paso) + 4, mx = ancho / 2 + 30, my = alto / 2 + 30;
+            for (let j = -n; j < n; j++) for (let i = -n; i < n; i++) {
+                const gx = (i + 0.5) * paso, gy = (j + 0.5) * paso, x = gx * COS - gy * SEN, y = gx * SEN + gy * COS;
+                if (x > -mx && x < mx && y > -my && y < my) poner(x, y);
+            }
+        },
         // Tamaño del globo en la carga: pequeño, para que después crezca
         radio: (ancho, alto) => Math.round(Math.min(alto * 0.19, ancho * 0.3)),
         // Altura del líquido que lo llena, desde el centro (v de 0 a 1)
@@ -53,13 +63,14 @@
             return { x: cl * Math.sin(lon), y: -(y * CI - z * SI), z: y * SI + z * CI };
         },
         // Dibuja el globo con el origen del lienzo en su centro. Cada punto es del gris que le toca: se agrupan
-        // en unos pocos trazos, de más oscuro a más claro, para que donde se pisan mande el más claro
-        dibujar(ctx, { r, paso, giro, nivel = -1000, tiempo = 0, halo = 0.55, tonos: TONOS = 14 }) {
+        // en unos pocos trazos, de más oscuro a más claro, para que donde se pisan mande el más claro.
+        // En tinta (la carga) va en negro sobre el papel rojo: los más pequeños son del color del grano
+        dibujar(ctx, { r, paso, giro, nivel = -1000, tiempo = 0, halo = 0.55, tonos: TONOS = 14, tinta = false }) {
             const n = Math.ceil(r * 1.9 / paso), trazos = Array.from({ length: TONOS + 1 }, () => new Path2D());
             for (let j = -n; j < n; j++) for (let i = -n; i < n; i++) {
                 const gx = (i + 0.5) * paso, gy = (j + 0.5) * paso, x = gx * COS - gy * SEN, y = gx * SEN + gy * COS;
                 const qx = x / r, qy = y / r, d = Math.hypot(qx, qy);
-                if (d > 1.85) continue;
+                if (d > (tinta ? 1 : 1.85)) continue;
                 let f = 0, gris = 0.2;
                 const fuera = halo * Math.exp(-(Math.max(d, 1) - 1) * 3.4) * 0.34;
                 if (d < 1) {
@@ -71,15 +82,20 @@
                     gris = 0.34 + 0.3 * canto; gris += (0.36 + 0.64 * luz - gris) * t;
                     const bajo = y - nivel - Math.sin(x * 0.021 + tiempo * 1.3) * 7 - Math.sin(x * 0.009 - tiempo * 0.8) * 9;
                     const lleno = suave(-9, 9, bajo), espuma = nivel > -900 ? lleno * (1 - suave(0, 64, bajo)) : 0;
-                    f = 0.022 + (f - 0.022) * lleno + espuma * 0.42;
+                    const hueco = tinta ? 0.03 + 0.4 * Math.pow(1 - nz, 3) : 0.022;     // vacío, en tinta se ve su canto
+                    f = hueco + (f - hueco) * lleno + espuma * 0.42;
                     gris += (1 - gris) * espuma;
                 }
-                if (d >= 1 || fuera * 0.2 > f * gris) { f = fuera; gris = 0.2; }
+                if (!tinta && (d >= 1 || fuera * 0.2 > f * gris)) { f = fuera; gris = 0.2; }
                 if (f < 0.004) continue;
-                const R = paso * 0.76 * Math.sqrt(Math.min(1, f)), p = trazos[Math.round(gris * TONOS)];
+                const R = paso * 0.76 * Math.sqrt(Math.min(1, f)), p = trazos[Math.round((tinta ? suave(0.1, 0.24, R / paso) : gris) * TONOS)];
                 p.moveTo(x + R, y); p.arc(x, y, R, 0, Math.PI * 2);
             }
-            trazos.forEach((p, k) => { const c = Math.round(k / TONOS * 255); ctx.fillStyle = `rgb(${c},${c},${c})`; ctx.fill(p); });
+            trazos.forEach((p, k) => {
+                const c = k / TONOS, v = n => Math.round(tinta ? n * (1 - c) : c * 255);
+                ctx.fillStyle = `rgb(${v(142)},${v(22)},${v(16)})`;
+                ctx.fill(p);
+            });
         },
     };
 })(self);

@@ -656,8 +656,8 @@ section {
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
+    /* Sin fondo: la trama de puntos llega hasta el final de la página */
     color: var(--text-secondary);
-    background-color: var(--bg-color);
 }
 
 /* Sin JavaScript nadie va a enseñar lo que espera al scroll: se ve desde el principio */
@@ -2701,6 +2701,7 @@ button:focus-visible {
 
 .orbit-on .tech-blueprint-row {
     grid-template-columns: 1fr;
+    gap: 0;
     padding: 0.85rem 0;
     transition: none;
 }
@@ -2729,14 +2730,26 @@ button:focus-visible {
     transition: background-color 0.35s ease, opacity 0.35s ease;
 }
 
-.orbit-on .tech-blueprint-data {
-    display: block;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
+/* Receta «accordion» de transitions.dev (21), sin desenfoque: la altura sale del contenido, no de un tope a ojo */
+.orbit-on .t-acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
     font-size: 1rem;
     line-height: 1.55;
-    transition: max-height 0.5s ease, opacity 0.35s ease, margin-top 0.5s ease;
+    transition: grid-template-rows var(--duration-medium) var(--ease-smooth-out);
+}
+
+.orbit-on .t-acc-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-smooth-out);
+}
+
+.orbit-on .t-acc-panel-inner::before {
+    content: '';
+    display: block;
+    height: 0.75rem;
 }
 
 /* El texto que acompaña a la lista: prosa, no código */
@@ -2799,9 +2812,11 @@ button:focus-visible {
     opacity: 1;
 }
 
-.orbit-on .tech-blueprint-row.is-active .tech-blueprint-data {
-    max-height: 19rem;
-    margin-top: 0.75rem;
+.orbit-on .tech-blueprint-row.is-active .t-acc-panel {
+    grid-template-rows: 1fr;
+}
+
+.orbit-on .tech-blueprint-row.is-active .t-acc-panel-inner {
     opacity: 1;
 }
 
@@ -2848,22 +2863,29 @@ button:focus-visible {
     border: 1px solid #5c5c5a;
     background: transparent;
     color: var(--text-primary);
-    font: inherit;
-    font-size: 0.95rem;
-    line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-smooth-out);
 }
 
-.orbit-btn:hover:not(:disabled) {
-    border-color: var(--text-primary);
-    background: var(--text-primary);
-    color: var(--bg-color);
+.orbit-btn svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .orbit-btn:hover:not(:disabled) {
+        border-color: var(--text-primary);
+        background: var(--text-primary);
+        color: var(--bg-color);
+    }
 }
 
 .orbit-btn:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: scale(0.96);
 }
 
 .orbit-btn:disabled {
@@ -3028,7 +3050,7 @@ blockquote {
 
 /* ---------- Portada (globo.js + intro-boot.js + intro.js) ----------
    Detrás del nombre está el globo de puntos de toda la página. El «Corte transversal»: el scroll parte el nombre y
-   el globo, por la abertura pasan cuatro figuras de puntos y todo se vuelve a cerrar. Sin JS o con movimiento
+   el globo, por la abertura sale el rojo con el cerebro de puntos y todo se vuelve a cerrar. Sin JS o con movimiento
    reducido queda la cabecera ya colocada. */
 .hero-stage {
     position: relative;
@@ -3047,7 +3069,7 @@ blockquote {
     }
 }
 
-/* ---------- Carga inicial (carga.js): la Tierra se llena de puntos ---------- */
+/* ---------- Carga inicial (carga.js): la Tierra se llena de tinta sobre el papel rojo ---------- */
 .carga {
     display: none;
 }
@@ -3060,7 +3082,7 @@ html.carga-fuera .carga {
     display: block;
     overflow: hidden;
     /* Un pelo de transparencia: si fuera opaco del todo, el navegador no pintaría el ensayo de detrás */
-    background: rgba(0, 0, 0, 0.996);
+    background: rgba(240, 58, 47, 0.996);
     /* Por si carga.js no llegara a quitarla */
     animation: carga-tope 0.4s 10s forwards;
 }
@@ -3084,6 +3106,31 @@ html.carga-fuera .carga {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+}
+
+/* El papel deja pasar lo mismo que el telón, por la misma razón */
+.carga-papel {
+    opacity: 0.996;
+}
+
+.carga-cifra {
+    position: absolute;
+    left: var(--padding-x);
+    bottom: calc(2.5svh + env(safe-area-inset-bottom));
+}
+
+/* Con la noche saliendo del globo sólo queda la cifra, negra, que se pierde en cuanto la alcanza */
+html.naciendo:not(.cargando) .carga {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: block;
+    pointer-events: none;
+}
+
+html.naciendo:not(.cargando) .carga-cifra {
+    opacity: 0;
+    transition: opacity 0.3s linear 0.75s;
 }
 
 .carga-voz {
@@ -3113,11 +3160,11 @@ html.cargando {
 
 /* Después del globo: el nombre se abre desde la línea del corte y entra la barra */
 html.naciendo .cut-word {
-    animation: nace-nombre 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+    animation: nace-nombre 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.02s both;
 }
 
 html.naciendo .navbar {
-    animation: nace-barra 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+    animation: nace-barra 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.45s both;
 }
 
 html.has-intro.cargando .scroll-cue {
@@ -3126,7 +3173,7 @@ html.has-intro.cargando .scroll-cue {
 }
 
 html.has-intro.naciendo:not(.cargando) .scroll-cue {
-    animation-delay: 1.6s;
+    animation-delay: 1.8s;
 }
 
 @keyframes nace-nombre {
@@ -3153,14 +3200,24 @@ html.has-intro.naciendo:not(.cargando) .scroll-cue {
     backdrop-filter: none;
 }
 
+/* Cuando el rojo de la intro llega arriba, los enlaces pasan a negro */
+.navbar.sobre-portada.sobre-rojo:not(.con-fondo) {
+    --text-primary: #000000;
+}
+
+.navbar.sobre-portada a {
+    transition: color var(--duration-fast) var(--ease-smooth-out), opacity 0.3s ease;
+}
+
 .navbar.sobre-portada.con-fondo {
     --border-color: #292929;
     background-color: #000000;
 }
 
 html.has-intro .hero {
-    height: calc(100vh + 380vh);
-    height: calc(100lvh + 380lvh);
+    /* Las pantallas de más son las de RECORRIDO en intro.js */
+    height: calc(100vh + 660vh);
+    height: calc(100lvh + 660lvh);
     min-height: 0;
     overflow: visible;
 }
@@ -3228,33 +3285,35 @@ html.has-intro:not(.intro-ready) .hero .name {
     mix-blend-mode: difference;
 }
 
-/* La abertura entre las dos mitades: recorta las figuras, que quedan centradas en ella */
-.cut-gap {
+/* El rojo lo dibuja la trama (trama.js); esto es lo que se ve si el navegador no tiene WebGL */
+.cut-fondo {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: -1;
     width: 100%;
     height: 0;
-    overflow: hidden;
-    background: #000000;
-}
-
-.cut-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 64%;
+    background: #f03a2f;
 }
 
 .cut-textos,
-.cut-vista,
 .cut-oficio {
     display: grid;
+}
+
+/* Texto negro sobre el rojo, a la izquierda del cerebro */
+.cut-textos {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(44rem, 45%);
+    color: #000000;
 }
 
 .cut-oficio {
     grid-area: 1 / 1;
     align-content: center;
     justify-items: start;
-    padding: 0 clamp(1.5rem, 2.6vw, 3rem) 0 var(--padding-x);
+    padding: 0 0 0 var(--padding-x);
     visibility: hidden;
 }
 
@@ -3268,36 +3327,23 @@ html.has-intro:not(.intro-ready) .hero .name {
 
 .cut-nombre {
     font-family: var(--font-heading);
-    font-size: clamp(2.4rem, 4vw, 4.6rem);
-    line-height: 0.95;
+    font-size: clamp(2.8rem, min(5.4vw, 9.4svh), 5.6rem);
+    line-height: 0.98;
     letter-spacing: -0.04em;
+    text-wrap: balance;
 }
 
 .cut-texto {
     max-width: 30ch;
-    margin-top: 1.1rem;
-    font-size: clamp(1.05rem, 1.45vw, 1.6rem);
+    margin-top: 1.5rem;
+    font-size: clamp(1.1rem, 1.45vw, 1.6rem);
     line-height: 1.38;
     text-wrap: pretty;
 }
 
 .cut-con {
-    margin-top: 0.7rem;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-}
-
-.cut-vista {
-    min-width: 0;
-    min-height: 0;
-}
-
-.cut-figuras {
-    grid-area: 1 / 1;
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
+    margin-top: 1.1rem;
+    font-size: 1rem;
 }
 
 @media (max-width: 768px) {
@@ -3306,39 +3352,36 @@ html.has-intro:not(.intro-ready) .hero .name {
         min-height: 780px;
     }
 
-    .cut-stack {
-        grid-template-columns: none;
-        grid-template-rows: minmax(0, 1fr) auto;
-    }
-
-    .cut-vista {
-        order: -1;
+    .cut-textos {
+        inset: auto 0 calc(100lvh - 100svh + 7svh);
+        width: auto;
     }
 
     .cut-oficio {
-        align-content: start;
-        padding: 1.1rem var(--padding-x) 0.9rem;
+        align-content: end;
+        padding: 0 var(--padding-x);
     }
 
     .cut-nombre {
-        font-size: 2.1rem;
+        font-size: 2.6rem;
     }
 
     .cut-texto {
-        max-width: none;
-        margin-top: 0.5rem;
-        font-size: 1rem;
+        max-width: 36ch;
+        margin-top: 0.8rem;
+        font-size: 1.05rem;
     }
 
     .cut-con {
-        margin-top: 0.3rem;
-        font-size: 0.875rem;
+        margin-top: 0.6rem;
+        font-size: 0.95rem;
     }
 }
 
 /* Receta de transitions.dev: texts reveal (18) */
 :root {
     --duration-fast: 250ms;
+    --duration-medium: 350ms;
     --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
     --stagger-dur: 500ms;
     --stagger-distance: 12px;
@@ -3382,6 +3425,13 @@ html.has-intro:not(.intro-ready) .hero .name {
 
 @media (prefers-reduced-motion: reduce) {
     .t-stagger-line { transition: none !important; }
+}
+
+/* Los textos de la intro entran sin desenfoque: cada grado de blur() es un efecto que el navegador compila en
+   plena escena, y eso se notaba como un tirón la primera vez */
+.cut-oficio .t-stagger-line {
+    filter: none !important;
+    will-change: transform, opacity;
 }
 
 /* El resto de la cabecera entra con el scroll (--k lo pone intro.js) y es texto normal */

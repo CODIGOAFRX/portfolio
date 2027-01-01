@@ -29,16 +29,16 @@
     <meta name="twitter:description"
         content="Productos completos con agentes de IA, de la idea al despliegue: sistemas multiagente, automatización y aplicaciones en producción.">
     <meta name="twitter:image" content="https://www.pedrogomez.dev/og.png?v=20261228-agentic">
-    <link rel="stylesheet" href="styles.css?v=20270101-cortex">
+    <link rel="stylesheet" href="styles.css?v=20270101-pie">
     <script src="intro-boot.js?v=20261227-carga"></script>
 </head>
 
 <body>
-    <!-- Carga inicial: la Tierra se llena de puntos (carga.js). Sólo se ve si intro-boot.js lo decide -->
+    <!-- Carga inicial: la Tierra se llena de tinta sobre rojo (carga.js). Sólo se ve si intro-boot.js lo decide -->
     <div class="carga" role="status"><span class="carga-voz">Cargando</span><div class="carga-trama" aria-hidden="true"></div></div>
-    <script src="costas.js?v=20261228-trayecto"></script>
-    <script src="mundo.js?v=20261228-og"></script>
-    <script src="carga.js?v=20261228-trayecto"></script>
+    <script src="costas.js?v=20270101-trama"></script>
+    <script src="mundo.js?v=20270101-trama"></script>
+    <script src="carga.js?v=20270101-trama"></script>
     <a class="skip-link" href="#about">Saltar al contenido</a>
     <nav class="navbar hidden-element sobre-portada" aria-label="Navegación principal">
         <!-- Mientras el nombre grande de la cabecera está a la vista, el logo dice «Desarrollador.»;
@@ -63,7 +63,8 @@
         <!-- Hero Section -->
         <section id="hero" class="hero">
             <!-- Globo de puntos (globo.js) y «corte transversal» (intro.js): con el scroll el nombre se parte, por la
-                 abertura pasan cuatro figuras (figuras.js) y después entra el resto. El texto de la cabecera es HTML real. -->
+                 abertura sale el rojo con un cerebro de puntos (cerebro.js y trama.js) y después entra el resto. El texto
+                 de la cabecera es HTML real. -->
             <div class="hero-stage">
                 <!-- Indicador de scroll de la intro: se recoge en cuanto se hace scroll -->
                 <div class="scroll-cue" aria-hidden="true"><span>Desliza</span><i></i></div>
@@ -97,10 +98,11 @@
             </div>
         </section>
 
-        <!-- La portada arranca aquí, sin esperar al resto de la página: por eso estos tres van sin defer y en este orden -->
-        <script src="figuras.js?v=20261227-carga"></script>
-        <script src="intro.js?v=20261228-trayecto"></script>
-        <script src="globo.js?v=20261228-trayecto"></script>
+        <!-- La portada arranca aquí, sin esperar al resto de la página: por eso estos cinco van sin defer y en este orden -->
+        <script src="trama.js?v=20270101-trama"></script>
+        <script src="cerebro.js?v=20270101-trama"></script>
+        <script src="intro.js?v=20270101-trama"></script>
+        <script src="globo.js?v=20270101-trama"></script>
 
         <!-- About Section -->
         <section id="about" class="about">
@@ -2182,9 +2184,9 @@ codigos_misiles.enc
     <script src="/media/caseflow/tarjeta.js?v=20261225d" type="module"></script>
     <script src="hilo.js?v=20270101-cortex" defer></script>
     <script src="/proyecto/cortex/ficha.js?v=20270101" defer></script>
-    <script src="scenes.js?v=20261228-trayecto" defer></script>
-    <script src="horizonte.js?v=20261228-trayecto" defer></script>
-    <script src="trayecto.js?v=20261228-trayecto" defer></script>
+    <script src="scenes.js?v=20270101-trama" defer></script>
+    <script src="horizonte.js?v=20270101-trama" defer></script>
+    <script src="trayecto.js?v=20270101-trama" defer></script>
 </body>
 
 </html>

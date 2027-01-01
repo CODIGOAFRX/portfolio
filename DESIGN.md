@@ -18,6 +18,8 @@ colors:
   ink-tertiary: "#707070"
   rule: "#e2e2de"
   accent: "#e5322d"
+  red-paper: "#f03a2f"
+  red-grain: "#8e1610"
   pera-green: "#13261b"
 typography:
   display:
@@ -67,8 +69,9 @@ components:
 
 Una sola noche hecha con puntos de imprenta: fondo negro de principio a fin, una serif grande para los titulares
 y una sans neutra para el texto. Todo gira alrededor de un solo globo de puntos: se llena en la
-carga, crece detrás del nombre, se parte con él, acompaña de fondo por la página y responde al ratón donde queda
-a la vista. Ninguna sección vuelve al blanco: Pedro
+carga, espera pequeño detrás del nombre, se parte con él, acompaña de fondo por la página y responde al ratón donde queda
+a la vista. La única otra tinta es el rojo de la intro, que sale de dentro del nombre
+con un cerebro de puntos negros, y el de la carga. Ninguna sección vuelve al blanco: Pedro
 lo vivía como «dos páginas web distintas». El color está racionado: un único rojo (`accent`) marca lo que importa en cada
 escena (el punto de «en producción», el trazo de una petición, la etapa «Hoy»). Los proyectos destacados
 tienen su propio mundo (el verde de Cuadro, el papel antiguo de Catábasis, el blanco de FinanX) y
@@ -87,6 +90,8 @@ nunca animaciones que se disparan solas.
 - Puntos: del `#333333` del fondo al blanco de la tierra iluminada, en una trama girada 30° (9 px; 6,5 px en el móvil).
   El tamaño lleva la luz: mar pequeño y gris, tierra grande y clara. Detrás del nombre bajan hasta que se lee.
 - `accent` (#e5322d): sólo para un elemento por escena. Nunca en fondos grandes ni en texto largo.
+- `red-paper` (#f03a2f) con tinta negra y grano `red-grain`: sólo en la intro, al abrirse el nombre, y en la carga. Entra y
+  sale siempre deshecho en puntos que engordan hasta tapar el negro, nunca con un corte seco. Encima, todo el texto va en negro.
 
 ## Typography
 
